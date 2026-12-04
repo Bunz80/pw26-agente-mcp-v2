@@ -5,10 +5,10 @@ Generata da `pw26.mcp_server.documenta` sugli schemi effettivi dei due server, c
 | Tool | Server | Tipo | Descrizione |
 |---|---|---|---|
 | `veicolo` | golfo-biglietteria | lettura | Categoria, tariffa e cliente di un veicolo dall'archivio targhe, con il numero di viaggi. |
-| `viaggi_veicolo` | golfo-biglietteria | lettura | Corse di un veicolo in un periodo: data, ora, tratta, nave, numero di biglietto, imbarcato sì/no. |
+| `viaggi_veicolo` | golfo-biglietteria | lettura | Corse di un veicolo in un periodo (senza al: un solo giorno): data, ora, tratta, nave, numero di biglietto, imbarcato sì/no. |
 | `imbarcati_corsa` | golfo-biglietteria | lettura | Persone e veicoli per categoria imbarcati su una corsa (data e ora di partenza; porto se più corse alla stessa ora). |
-| `incassi` | golfo-biglietteria | lettura | Incassi della biglietteria in un periodo (IVA inclusa, al netto degli annullamenti), per nave facoltativa, con dettaglio facoltativo. |
-| `confronta_incassi` | golfo-biglietteria | lettura | Confronta gli incassi di un periodo con le stesse date di un altro anno (default: l'anno precedente). |
+| `incassi` | golfo-biglietteria | lettura | Incassi della biglietteria in un periodo (senza al: un solo giorno), IVA inclusa, al netto degli annullamenti; nave e dettaglio facoltativi. |
+| `confronta_incassi` | golfo-biglietteria | lettura | Confronta gli incassi di un periodo (senza al: un solo giorno) con le stesse date di un altro anno (default: l'anno precedente). |
 | `cerca_sinistri` | golfo-erp | lettura | Sinistri protocollati o avvenuti in un periodo, oppure per targa, nave o stato. |
 | `equipaggio` | golfo-erp | lettura | Equipaggio di turno su una nave in una data: mansione, dipendente, orario; assenti a parte. |
 | `costo_personale` | golfo-erp | lettura | Costo del personale dai turni e dai contratti (ore ordinarie, straordinarie, notturne, buoni pasto) per nave o ufficio. |
@@ -102,7 +102,7 @@ Categoria, tariffa e cliente di un veicolo dall'archivio targhe, con il numero d
   "biglietto": "COMM FINO 4.50 MT",
   "tariffa": "Residente (RES)",
   "residente": true,
-  "lunghezza_m": 8.98,
+  "lunghezza_m": 4.36,
   "cliente": "Caracciolo, Asmundo e Leone e figli",
   "viaggi": 3,
   "ultimo_viaggio": "2026-11-16 06:20"
@@ -111,7 +111,7 @@ Categoria, tariffa e cliente di un veicolo dall'archivio targhe, con il numero d
 
 ## `viaggi_veicolo` (golfo-biglietteria)
 
-Corse di un veicolo in un periodo: data, ora, tratta, nave, numero di biglietto, imbarcato sì/no.
+Corse di un veicolo in un periodo (senza al: un solo giorno): data, ora, tratta, nave, numero di biglietto, imbarcato sì/no.
 
 **Effetti sui dati:** Nessuno (sola lettura).
 
@@ -130,14 +130,21 @@ Corse di un veicolo in un periodo: data, ora, tratta, nave, numero di biglietto,
       "type": "string"
     },
     "al": {
-      "title": "Al",
-      "type": "string"
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Al"
     }
   },
   "required": [
     "targa",
-    "dal",
-    "al"
+    "dal"
   ],
   "title": "viaggi_veicoloArguments"
 }
@@ -350,7 +357,7 @@ Persone e veicoli per categoria imbarcati su una corsa (data e ora di partenza; 
 
 ## `incassi` (golfo-biglietteria)
 
-Incassi della biglietteria in un periodo (IVA inclusa, al netto degli annullamenti), per nave facoltativa, con dettaglio facoltativo.
+Incassi della biglietteria in un periodo (senza al: un solo giorno), IVA inclusa, al netto degli annullamenti; nave e dettaglio facoltativi.
 
 **Effetti sui dati:** Nessuno (sola lettura).
 
@@ -365,8 +372,16 @@ Incassi della biglietteria in un periodo (IVA inclusa, al netto degli annullamen
       "type": "string"
     },
     "al": {
-      "title": "Al",
-      "type": "string"
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Al"
     },
     "nave": {
       "anyOf": [
@@ -402,8 +417,7 @@ Incassi della biglietteria in un periodo (IVA inclusa, al netto degli annullamen
     }
   },
   "required": [
-    "dal",
-    "al"
+    "dal"
   ],
   "title": "incassiArguments"
 }
@@ -494,7 +508,7 @@ Incassi della biglietteria in un periodo (IVA inclusa, al netto degli annullamen
 
 ## `confronta_incassi` (golfo-biglietteria)
 
-Confronta gli incassi di un periodo con le stesse date di un altro anno (default: l'anno precedente).
+Confronta gli incassi di un periodo (senza al: un solo giorno) con le stesse date di un altro anno (default: l'anno precedente).
 
 **Effetti sui dati:** Nessuno (sola lettura).
 
@@ -509,8 +523,16 @@ Confronta gli incassi di un periodo con le stesse date di un altro anno (default
       "type": "string"
     },
     "al": {
-      "title": "Al",
-      "type": "string"
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Al"
     },
     "anno_confronto": {
       "anyOf": [
@@ -526,8 +548,7 @@ Confronta gli incassi di un periodo con le stesse date di un altro anno (default
     }
   },
   "required": [
-    "dal",
-    "al"
+    "dal"
   ],
   "title": "confronta_incassiArguments"
 }

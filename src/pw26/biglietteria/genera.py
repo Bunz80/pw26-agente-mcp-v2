@@ -153,6 +153,9 @@ class Generatore:
 
     def targa(self, tipo: int, id_biglietto: int, id_tariffa: int, residente: bool, id_cliente: int | None, testo: str | None = None) -> int:
         lmin, lmax = LUNGHEZZE[tipo]
+        fascia = self.db.execute("SELECT lunghezza_min, lunghezza_max FROM biglietti WHERE id_biglietto = ?", (id_biglietto,)).fetchone()
+        if fascia and fascia[1] and float(fascia[1]) > 0:  # lunghezza coerente con la fascia del biglietto ("fino a 4,50 m")
+            lmin, lmax = max(float(fascia[0] or 0), lmax / 3), float(fascia[1])
         if testo and (esiste := self.db.execute("SELECT id_targa FROM targhe WHERE targa = ?", (testo,)).fetchone()):
             return esiste[0]
         while True:

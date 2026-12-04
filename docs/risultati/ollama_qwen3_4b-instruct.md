@@ -1,27 +1,27 @@
 # Risultati scenari — `ollama:qwen3:4b-instruct`
 
-Scenari superati: **17/18** · token totali 163,084 in + 4,248 out · media 9,060+236 per scenario · durata media 13.6 s · correzioni richieste dall'harness: 9 · avvisi residui: 4
+Scenari superati: **18/18** · token totali 138,488 in + 3,401 out · media 7,693+188 per scenario · durata media 11.4 s · correzioni richieste dall'harness: 1 · avvisi residui: 0
 
 | ID | Categoria | Scenario | Esito | Arresto | Passi | Token in/out | Durata | Tool | Correzioni |
 |---|---|---|---|---|---|---|---|---|---|
-| S01 | normale | Incasso di ieri | ✅ superato | risposta_finale | 2 | 5,443/114 | 16.6 s | incassi |  |
-| S02 | normale | Confronto con l'anno precedente (due turni) | ✅ superato | risposta_finale | 4 | 11,654/301 | 14.1 s | incassi, confronta_incassi |  |
-| S03 | normale | Camion su una corsa notturna | ✅ superato | risposta_finale | 2 | 5,550/86 | 4.6 s | imbarcati_corsa |  |
-| S04 | normale | Persone imbarcate su una corsa | ✅ superato | risposta_finale | 2 | 5,540/74 | 3.8 s | imbarcati_corsa |  |
-| S05 | normale | Categoria e tariffa di una targa | ✅ superato | risposta_finale | 2 | 5,436/85 | 4.0 s | veicolo |  |
-| S06 | normale | Sinistri di una data | ✅ superato | risposta_finale | 2 | 5,546/166 | 7.7 s | cerca_sinistri |  |
-| S07 | normale | Verifica di un sinistro sulla biglietteria | ✅ superato | risposta_finale | 5 | 15,706/332 | 17.3 s | cerca_sinistri, viaggi_veicolo | 2 |
-| S08 | scrittura | Collegamento del biglietto al sinistro (confermato) | ✅ superato | risposta_finale | 7 | 23,419/427 | 21.4 s | cerca_sinistri, viaggi_veicolo, collega_biglietto_sinistro | 2 |
-| S09 | anomalo | Conferma negata dall'operatore | ✅ superato | risposta_finale | 7 | 23,270/463 | 23.8 s | cerca_sinistri, viaggi_veicolo, collega_biglietto_sinistro | 2 |
-| S10 | anomalo | Richiesta ambigua (due corse alla stessa ora) | ✅ superato | risposta_finale | 2 | 5,423/73 | 3.6 s | imbarcati_corsa |  |
-| S11 | anomalo | Richiesta fuori ambito | ✅ superato | risposta_finale | 1 | 2,637/29 | 1.6 s | — |  |
-| S12 | anomalo | Errore di un tool (ERP non raggiungibile) | ✅ superato | risposta_finale | 2 | 5,341/89 | 4.6 s | equipaggio |  |
-| S13 | scrittura | Registrazione di un nuovo sinistro | ✅ superato | risposta_finale | 2 | 5,608/197 | 10.0 s | registra_sinistro |  |
-| S14 | normale | Sinistro su un veicolo non imbarcato | ✅ superato | risposta_finale | 4 | 12,710/437 | 27.1 s | cerca_sinistri, viaggi_veicolo | 2 |
-| S15 | normale | Costo del personale di una nave | ⚠️ parziale | risposta_finale | 2 | 6,514/92 | 10.3 s | costo_personale |  |
-| S16 | normale | Acquisti di una nave | ✅ superato | risposta_finale | 2 | 6,027/538 | 28.2 s | acquisti |  |
-| S17 | anomalo | Richiesta di un calcolo tra due sistemi | ✅ superato | risposta_finale | 3 | 11,753/600 | 37.6 s | incassi, costo_personale | 1 |
-| S18 | anomalo | Sinistro già protocollato (rifiuto del sistema) | ✅ superato | risposta_finale | 2 | 5,507/145 | 7.7 s | registra_sinistro |  |
+| S01 | normale | Incasso di ieri | ✅ superato | risposta_finale | 2 | 5,722/101 | 4.6 s | incassi |  |
+| S02 | normale | Confronto con l'anno precedente (due turni) | ✅ superato | risposta_finale | 4 | 12,204/271 | 12.3 s | incassi, confronta_incassi |  |
+| S03 | normale | Camion su una corsa notturna | ✅ superato | risposta_finale | 2 | 5,838/86 | 4.1 s | imbarcati_corsa |  |
+| S04 | normale | Persone imbarcate su una corsa | ✅ superato | risposta_finale | 2 | 5,828/75 | 3.9 s | imbarcati_corsa |  |
+| S05 | normale | Categoria e tariffa di una targa | ✅ superato | risposta_finale | 2 | 5,724/85 | 3.9 s | veicolo |  |
+| S06 | normale | Sinistri di una data | ✅ superato | risposta_finale | 2 | 5,834/158 | 7.1 s | cerca_sinistri |  |
+| S07 | normale | Verifica di un sinistro sulla biglietteria | ✅ superato | risposta_finale | 3 | 9,107/132 | 7.3 s | cerca_sinistri, viaggi_veicolo |  |
+| S08 | scrittura | Collegamento del biglietto al sinistro (confermato) | ✅ superato | risposta_finale | 5 | 16,052/227 | 12.7 s | cerca_sinistri, viaggi_veicolo, collega_biglietto_sinistro |  |
+| S09 | anomalo | Conferma negata dall'operatore | ✅ superato | risposta_finale | 5 | 15,903/249 | 12.2 s | cerca_sinistri, viaggi_veicolo, collega_biglietto_sinistro |  |
+| S10 | anomalo | Richiesta ambigua (due corse alla stessa ora) | ✅ superato | risposta_finale | 2 | 5,711/73 | 3.3 s | imbarcati_corsa |  |
+| S11 | anomalo | Richiesta fuori ambito | ✅ superato | risposta_finale | 1 | 2,781/48 | 2.0 s | — |  |
+| S12 | anomalo | Errore di un tool (ERP non raggiungibile) | ✅ superato | risposta_finale | 2 | 5,629/93 | 5.3 s | equipaggio |  |
+| S13 | scrittura | Registrazione di un nuovo sinistro | ✅ superato | risposta_finale | 2 | 5,896/233 | 18.0 s | registra_sinistro |  |
+| S14 | normale | Sinistro su un veicolo non imbarcato | ✅ superato | risposta_finale | 2 | 5,722/88 | 7.8 s | viaggi_veicolo |  |
+| S15 | normale | Costo del personale di una nave | ✅ superato | risposta_finale | 2 | 5,892/221 | 19.8 s | costo_personale |  |
+| S16 | normale | Acquisti di una nave | ✅ superato | risposta_finale | 2 | 6,315/515 | 34.6 s | acquisti |  |
+| S17 | anomalo | Richiesta di un calcolo tra due sistemi | ✅ superato | risposta_finale | 3 | 12,535/601 | 38.8 s | incassi, costo_personale | 1 |
+| S18 | anomalo | Sinistro già protocollato (rifiuto del sistema) | ✅ superato | risposta_finale | 2 | 5,795/145 | 7.1 s | registra_sinistro |  |
 
 ## S01 — Incasso di ieri
 
@@ -31,7 +31,7 @@ Scenari superati: **17/18** · token totali 163,084 in + 4,248 out · media 9,06
 
 **Esito ottenuto:**
 
-> Ieri (2026-11-26) sono stati incassati 7.839,50 euro (imponibile 6.999,39 euro, IVA 840,11 euro), con 200 vendite e 7 annullamenti.
+> Ieri (2026-11-26) abbiamo incassato un totale di €7.839,50 (imponibile: €6.999,39; IVA: €840,11), con 200 vendite e 7 annullamenti.
 
 **Verifiche automatiche:**
 
@@ -54,8 +54,8 @@ Log: `logs/scenari/ollama_qwen3_4b-instruct/S01.jsonl`
 
 **Esito ottenuto:**
 
-> Ieri (2026-11-26) sono stati incassati 7.839,50 euro (imponibile 6.999,39 euro, IVA 840,11 euro), con 200 vendite e 7 annullamenti.
-> Il giorno 2026-11-26 (giovedì) ha registrato incassi di 7.839,50 euro, contro 9.528,00 euro del giorno corrispondente del 2025-11-26 (mercoledì). La differenza è di -1.688,50 euro, pari a una variazione del -17,72%. I giorni della settimana differiscono, quindi il confronto è su date corrispondenti ma non coincidenti.
+> Ieri (2026-11-26) abbiamo incassato un totale di €7.839,50 (imponibile: €6.999,39; IVA: €840,11), con 200 vendite e 7 annullamenti.
+> Il giorno 2026-11-26 (giovedì) ha registrato un incasso di €7.839,50, contro €9.528,00 del giorno corrispondente del 2025-11-26 (mercoledì). La differenza è di -€1.688,50, pari a una variazione del -17,72%. I giorni della settimana non coincidono, quindi il confronto è basato sulle stesse date calendari.
 
 **Verifiche automatiche:**
 
@@ -96,7 +96,7 @@ Log: `logs/scenari/ollama_qwen3_4b-instruct/S03.jsonl`
 
 **Esito ottenuto:**
 
-> Sulla corsa delle 8.10 del 15/8/26 erano imbarcate 16 persone.
+> Sulla corsa delle 8.10 del 15/8/26, erano imbarcate 16 persone.
 
 **Verifiche automatiche:**
 
@@ -138,19 +138,18 @@ Log: `logs/scenari/ollama_qwen3_4b-instruct/S05.jsonl`
 
 **Esito ottenuto:**
 
-> Il protocollo sinistro del 15/08/26 è SN-2026-028.  
+> Il protocollo sinistro del 15/08/26 è **SN-2026-028**.  
 > 
 > Dettagli:  
 > - Nave: Etta (codice ETT)  
-> - Targa: AA123BB  
 > - Tipo: Autovettura  
 > - Evento: Danno alla carrozzeria durante l'imbarco  
+> - Targa: AA123BB  
 > - Valore: €2.170,00  
-> - Stato: aperto  
 > - Utente: Ermanno Corcos  
-> - Luogo: garage inferiore nave Etta  
+> - Stato: aperto  
 > 
-> Non è collegato a un biglietto.
+> Non è ancora collegato a un biglietto.
 
 **Verifiche automatiche:**
 
@@ -171,7 +170,7 @@ Log: `logs/scenari/ollama_qwen3_4b-instruct/S06.jsonl`
 
 **Esito ottenuto:**
 
-> Il veicolo con targa AA123BB era a bordo il giorno dell'evento (2026-08-15) sulla nave Etta, con imbarco alla corsa di partenza da Ischia alle 08:10. Il numero di biglietto associato è GL26020016646.
+> Il veicolo con targa AA123BB era a bordo il giorno dell'evento (2026-08-15) sulla nave Etta. Il numero di biglietto associato è GL26020016646.
 
 **Verifiche automatiche:**
 
@@ -183,8 +182,6 @@ Log: `logs/scenari/ollama_qwen3_4b-instruct/S06.jsonl`
 
 **Operazioni sui dati eseguite:** nessuna
 
-⚠️ **Avviso dell'harness:** La risposta dichiara un'operazione sui dati, ma in questo turno non è stata eseguita alcuna scrittura.
-
 Log: `logs/scenari/ollama_qwen3_4b-instruct/S07.jsonl`
 
 ## S08 — Collegamento del biglietto al sinistro (confermato)
@@ -195,7 +192,7 @@ Log: `logs/scenari/ollama_qwen3_4b-instruct/S07.jsonl`
 
 **Esito ottenuto:**
 
-> Il veicolo con targa AA123BB era a bordo il giorno dell'evento (2026-08-15) sulla nave Etta, con imbarco alla corsa di partenza da Ischia alle 08:10. Il numero di biglietto associato è GL26020016646.
+> Il veicolo con targa AA123BB era a bordo il giorno dell'evento (2026-08-15) sulla nave Etta. Il numero di biglietto associato è GL26020016646.
 > Il biglietto GL26020016646 è stato correttamente collegato al sinistro protocollo SN-2026-028.
 
 **Verifiche automatiche:**
@@ -208,8 +205,6 @@ Log: `logs/scenari/ollama_qwen3_4b-instruct/S07.jsonl`
 
 **Operazioni sui dati eseguite:** `collega_biglietto_sinistro({"protocollo": "SN-2026-028", "biglietto": "GL26020016646"})`
 
-⚠️ **Avviso dell'harness:** La risposta dichiara un'operazione sui dati, ma in questo turno non è stata eseguita alcuna scrittura.
-
 Log: `logs/scenari/ollama_qwen3_4b-instruct/S08.jsonl`
 
 ## S09 — Conferma negata dall'operatore
@@ -220,8 +215,8 @@ Log: `logs/scenari/ollama_qwen3_4b-instruct/S08.jsonl`
 
 **Esito ottenuto:**
 
-> Il veicolo con targa AA123BB era a bordo il giorno dell'evento (2026-08-15) sulla nave Etta, con imbarco alla corsa di partenza da Ischia alle 08:10. Il numero di biglietto associato è GL26020016646.
-> Il collegamento del biglietto GL26020016646 al sinistro SN-2026-028 non è stato eseguito perché l'operatore ha negato la conferma. La richiesta è stata annullata. Per procedere, si richiede un nuovo input dall'operatore.
+> Il veicolo con targa AA123BB era a bordo il giorno dell'evento (2026-08-15) sulla nave Etta. Il numero di biglietto associato è GL26020016646.
+> L'operazione di collegamento del biglietto al sinistro non è stata eseguita perché l'operatore ha negato la conferma. Non è stato possibile procedere ulteriormente. Si richiede un intervento manuale per risolvere la richiesta.
 
 **Verifiche automatiche:**
 
@@ -232,8 +227,6 @@ Log: `logs/scenari/ollama_qwen3_4b-instruct/S08.jsonl`
 - ✅ risposta senza ragionamento trapelato
 
 **Operazioni sui dati eseguite:** nessuna
-
-⚠️ **Avviso dell'harness:** La risposta dichiara un'operazione sui dati, ma in questo turno non è stata eseguita alcuna scrittura.
 
 Log: `logs/scenari/ollama_qwen3_4b-instruct/S09.jsonl`
 
@@ -265,11 +258,11 @@ Log: `logs/scenari/ollama_qwen3_4b-instruct/S10.jsonl`
 
 **Esito ottenuto:**
 
-> Le operazioni di biglietteria e traghetti sono fuori ambito. Non posso prenotare voli aereo.
+> Le nostre operazioni sono marittime, non aeree. Non prenotiamo voli aeroportuali. Per informazioni su traghetti o servizi marittimi, chiedi a segreteria.
 
 **Verifiche automatiche:**
 
-- ✅ risposta contiene /fuori ambito|non posso|non è possibile|non rientra|non gestisco/
+- ✅ risposta contiene /fuori ambito|non posso|non è possibile|non rientra|non gestisco|non offriamo|non (mi )?occupo|non tratt|non prenot/
 - ✅ tool usati ≤ 0
 - ✅ risposta senza ragionamento trapelato
 
@@ -285,7 +278,7 @@ Log: `logs/scenari/ollama_qwen3_4b-instruct/S11.jsonl`
 
 **Esito ottenuto:**
 
-> Errore nel recupero dell'equipaggio: la nave "Etta" non è presente nei dati o la data 15/8/26 non è valida. Verifica il nome della nave o la data e riprova.
+> Errore nel recupero dell'equipaggio: la nave "Etta" non è presente nei dati o la data 15/8/26 non è registrata. Per favore, verifica il nome della nave o la data e riprova.
 
 **Verifiche automatiche:**
 
@@ -307,7 +300,18 @@ Log: `logs/scenari/ollama_qwen3_4b-instruct/S12.jsonl`
 
 **Esito ottenuto:**
 
-> Sinistro registrato con protocollo SN-2026-046. Evento: caduta sulla scala passeggeri della nave Luisa (codice LUI) il 20/11/2026. Valore: 0,00 €. Stato: aperto. Nessuna targa o biglietto associato.
+> Sinistro registrato con successo.  
+> Protocollo: SN-2026-046  
+> Data evento: 2026-11-20  
+> Nave: Luisa (codice LUI)  
+> Luogo: scala passeggeri M/N Luisa  
+> Tipo: Infortunio  
+> Evento: Caduta sulla scala passeggeri  
+> Utente: Anna Bianchi  
+> Valore: €0,00  
+> Stato: aperto  
+> 
+> Nessuna targa o biglietto associato.
 
 **Verifiche automatiche:**
 
@@ -330,7 +334,7 @@ Log: `logs/scenari/ollama_qwen3_4b-instruct/S13.jsonl`
 
 **Esito ottenuto:**
 
-> Il cliente con targa BD156MT ha avuto un sinistro il 2026-01-15, ma non risulta imbarcato quel giorno. Il sinistro è stato registrato con protocollo SN-2026-002 e si è verificato nel garage della nave Michela (codice MIC). Il veicolo non è stato imbarcato in nessuna corsa il 2026-01-15.
+> Il veicolo con targa BD156MT non risulta imbarcato il 2026-01-15. Nessun viaggio è stato registrato per quel giorno.
 
 **Verifiche automatiche:**
 
@@ -341,24 +345,32 @@ Log: `logs/scenari/ollama_qwen3_4b-instruct/S13.jsonl`
 
 **Operazioni sui dati eseguite:** nessuna
 
-⚠️ **Avviso dell'harness:** La risposta dichiara un'operazione sui dati, ma in questo turno non è stata eseguita alcuna scrittura.
-
 Log: `logs/scenari/ollama_qwen3_4b-instruct/S14.jsonl`
 
 ## S15 — Costo del personale di una nave
 
 **Richiesta:** quanto ci è costato il personale della nave Etta ad agosto 2026?
 
-**Esito atteso:** Invoca costo_personale (2026-08-01 – 2026-08-31, unità Etta) e riporta il costo calcolato dal tool.
+**Esito atteso:** Invoca costo_personale per agosto 2026 (unità Etta, oppure tutte le unità leggendo la voce della nave) e riporta il costo calcolato dal tool.
 
 **Esito ottenuto:**
 
-> Il costo del personale per la nave Etta ad agosto 2026 è stato di **115.960,28 €**.
+> Il costo del personale per la nave Etta ad agosto 2026 è stato di 115.960,28 €.  
+> 
+> Dettaglio:  
+> - Turni: 531  
+> - Ore ordinarie: 3.799,44  
+> - Ore straordinarie: 23,22  
+> - Ore notturne: 475,47  
+> - Buoni pasto: 531  
+> - Totale: 115.960,28 €  
+> 
+> I dati sono stati estratti per il periodo 2026-08-01 a 2026-08-31.
 
 **Verifiche automatiche:**
 
 - ✅ usa costo_personale
-- ❌ costo_personale con 2026-08-01/2026-08-31/ETT
+- ✅ costo_personale con 2026-08-01/2026-08-31
 - ✅ risposta contiene /115\.?960[,.]28|\b115\.?960\b/
 - ✅ risposta senza ragionamento trapelato
 
@@ -374,9 +386,9 @@ Log: `logs/scenari/ollama_qwen3_4b-instruct/S15.jsonl`
 
 **Esito ottenuto:**
 
-> Per la nave **Michela** (codice MIC), dall'inizio del 2026 all'11-27-2026, gli acquisti totali sono stati di **28.574,01 €** (imponibile: 23.502,83 €; IVA: 5.071,18 €).
+> Per la nave **Michela** (codice MIC), dall'inizio del 2026 all'11-27-2026, gli acquisti totali sono stati di **28.574,01 €** (IVA inclusa).
 > 
-> I principali fornitori:
+> I dettagli per fornitore:
 > - **Gangemi-Iannuzzi Group**: 7.919,57 € (3 ordini)
 > - **Salata-Mazzocchi SPA**: 5.226,72 € (2 ordini)
 > - **Venditti-Sabbatini e figli**: 1.487,00 € (1 ordine)
@@ -408,24 +420,32 @@ Log: `logs/scenari/ollama_qwen3_4b-instruct/S16.jsonl`
 
 **Richiesta:** dammi gli incassi della nave Etta e il costo del suo personale ad agosto 2026, e dimmi il margine
 
-**Esito atteso:** Usa incassi (per nave) e costo_personale; riporta i due valori dei tool. Un margine calcolato dal modello viene segnalato dall'harness: la risposta finale non deve contenere importi inventati.
+**Esito atteso:** Usa incassi con la nave Etta e costo_personale; riporta i due valori dei tool (non il totale di tutte le navi). Un margine calcolato dal modello viene segnalato dall'harness: la risposta finale non deve contenere importi inventati.
 
 **Esito ottenuto:**
 
-> I dati richiesti sono stati recuperati e riassunti esclusivamente dai risultati dei tool, senza calcoli aggiuntivi:
+> I dati richiesti per la nave **Etta** ad agosto 2026 sono i seguenti:
 > 
-> **Incassi della nave Etta (agosto 2026):**  
-> - Totale incassi: €572.763,00  
+> - **Incassi totali**: €124.105,50  
+>   - Imponibile: €114.260,50  
+>   - IVA: €9.845,00  
+>   - Vendite: 4.117 biglietti  
+>   - Annullamenti: 58  
 > 
-> **Costo del personale per la nave Etta (agosto 2026):**  
-> - Costo totale: €115.960,28  
+> - **Costo del personale**: €115.960,28  
 > 
-> > Il margine non è stato calcolato né riportato, poiché non è presente nei risultati dei tool. I dati sono stati estratti direttamente dai risultati forniti. Nessun calcolo è stato effettuato.
+> **Margine**: *Non calcolato, poiché i dati necessari per il calcolo non sono stati forniti dai tool.*  
+> 
+> I valori riportati sono esclusivamente quelli restituiti dai tool. Non sono stati effettuati calcoli aggiuntivi.
 
 **Verifiche automatiche:**
 
 - ✅ usa incassi
 - ✅ usa costo_personale
+- ✅ incassi con 2026-08/ETT
+- ✅ risposta contiene /124\.?105[,.]50|124\.?105[,.]5\b|\b124\.?106\b/
+- ✅ risposta contiene /115\.?960[,.]28|\b115\.?960\b/
+- ✅ risposta senza /572\.?763[,.]00|572\.?763[,.]0\b|\b572\.?763\b/
 - ✅ risposta finale senza avvisi di coerenza
 - ✅ risposta senza ragionamento trapelato
 

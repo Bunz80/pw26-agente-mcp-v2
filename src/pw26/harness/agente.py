@@ -45,6 +45,7 @@ Regole:
 - Usa sempre i tool per dati, numeri e importi: non inventare valori e non fare calcoli tuoi; riporta i totali e le variazioni restituiti dai tool.
 - Date nel formato AAAA-MM-GG, orari HH:MM. "Ieri" è il giorno prima di oggi. Se mancano dati essenziali (data, nave, targa) chiedili invece di indovinare.
 - Le navi hanno un codice e un nome comuni a biglietteria ed ERP: usa quelli restituiti dai tool.
+- Se la domanda riguarda una nave o un ufficio, indicalo nel parametro del tool (nave o unita): senza filtro i totali sono di tutta l'azienda.
 - Per verificare un sinistro su un veicolo: cerca il sinistro, poi i viaggi della targa nei giorni dell'evento; riporta se risulta imbarcato e con quale biglietto.
 - Quando i dati sono completi invoca direttamente registra_sinistro o collega_biglietto_sinistro: NON chiedere conferma a parole, perché il sistema mostra già all'operatore una richiesta di conferma obbligatoria.
 - Collega a un sinistro solo un numero di biglietto restituito da viaggi_veicolo.
@@ -70,14 +71,19 @@ COORDINATA = re.compile(r"\be\s+(registrat|protocollat|collegat|associat|inserit
 TOOL_PER_VERBO = {"registrat": "registra_sinistro", "protocollat": "registra_sinistro", "creat": "registra_sinistro",
                   "collegat": "collega_biglietto_sinistro", "associat": "collega_biglietto_sinistro"}
 # Il modello annuncia un'operazione e si ferma senza invocare il tool ("Procedo a registrare il sinistro.")
-ANNUNCIA_AZIONE = re.compile(r"\b(procedo|vado a|sto per|adesso|ora)\b[^.\n]{0,40}\b(regist|protocoll|colleg|cerc|verific|invoc)\w*"
+ANNUNCIA_AZIONE = re.compile(r"\b(riprovo|ritento)\b|\brichiedo\s+(i|il|la|le|gli)\s+(dati|dettagl|list|elenc)\w*"
+                             r"|\b(procedo|vado a|sto per|adesso|ora)\b[^.\n]{0,40}\b(regist|protocoll|colleg|cerc|verific|invoc)\w*"
                              r"|\b(registro|protocollo|collego|verifico|cerco)\s+(ora|adesso|subito|il sinistro|il biglietto|i viaggi)", re.I)
+# "l'operazione è stata eseguita", "ha registrato": esito dichiarato in forma generica
+OPERAZIONE_ESEGUITA = re.compile(r"\boperazione\s+(è\s+stata\s+)?(eseguit|completat|conclus)\w*|\b(l'|lo\s+|la\s+)ha(nno)?\s+(registrat|protocollat|collegat)\w*", re.I)
 URL = re.compile(r"https?://[^\s)\]>\"']+", re.I)
 PROTOCOLLO = re.compile(r"\bSN-\d{4}-\d{3}\b", re.I)
 BIGLIETTO = re.compile(r"\bGL\d{11}\b", re.I)
 ORARIO = re.compile(r"\b([01]?\d|2[0-3]):([0-5]\d)\b")
 # importo in euro nella risposta: "7.839,50 €", "€ 7839.5", "1.688 euro"
-IMPORTO = re.compile(r"(?:€\s*(\d[\d.,]*\d|\d))|(?:(\d[\d.,]*\d|\d)\s*(?:€|euro\b))", re.I)
+IMPORTO = re.compile(r"(?:€\s*(\d[\d.,]*\d|\d))|(?:(\d[\d.,]*\d|\d)\s*(?:€|euro\b))"
+                     # anche senza simbolo, se scritto come un importo: "8.145,22", "124,105.50" (non percentuali né ore)
+                     r"|(?<![\d.,])(\d{1,3}(?:\.\d{3})+,\d{2}|\d{1,3}(?:,\d{3})+\.\d{2})(?![\d.,]|\s*(?:%|ore\b|h\b))", re.I)
 NUMERO_JSON = re.compile(r"-?\d+(?:\.\d+)?")
 NEGAZIONE = re.compile(r"\b(non|nessun[oa]?|né|mai|ancora da)\b[^.;:!?\n]{0,25}$", re.I)
 OPERAZIONE_NON_ESEGUITA = re.compile(r"\boperazion[ei]\b[^.;:!?\n]{0,40}\b(annullat|interrott|rifiutat)\w*", re.I)
@@ -104,7 +110,11 @@ def _fatto_letto(m: re.Match[str], testo: str, protocolli_letti: set[str]) -> bo
 def importo(testo: str) -> Decimal | None:
     """'7.839,50' → 7839.50; '7839.5' → 7839.5; '1.688' → 1688 (punto come separatore delle migliaia se seguito da 3 cifre)."""
     t = testo.strip()
-    if "," in t:
+    if "," in t and "." in t:  # il separatore decimale è l'ultimo: "7.839,50" oppure "124,105.50"
+        t = t.replace(".", "").replace(",", ".") if t.rfind(",") > t.rfind(".") else t.replace(",", "")
+    elif re.fullmatch(r"\d{1,3}(,\d{3})+", t):
+        t = t.replace(",", "")
+    elif "," in t:
         t = t.replace(".", "").replace(",", ".")
     elif re.fullmatch(r"\d{1,3}(\.\d{3})+", t):
         t = t.replace(".", "")
@@ -120,7 +130,7 @@ def importi_inventati(risposta: str, fonti: str) -> list[str]:
     noti_abs = {abs(n) for n in noti}
     inventati = []
     for m in IMPORTO.finditer(risposta):
-        testo = m.group(1) or m.group(2)
+        testo = m.group(1) or m.group(2) or m.group(3)
         v = importo(testo)
         if v is None or v in noti_abs:
             continue
@@ -139,6 +149,8 @@ def verifica_risposta(risposta: str, richiesta: str, risultati: list[str], scrit
     letti = {n.upper() for n in PROTOCOLLO.findall(fonti)}
     dichiarate = [m for m in _affermate(DICHIARA_SCRITTURA, risposta) + _affermate(DICHIARA_SCRITTURA_NOMINALE, risposta)
                   if not _fatto_letto(m, risposta, letti)]
+    if not scritture and _affermate(OPERAZIONE_ESEGUITA, risposta) and not dichiarate:
+        avvisi.append("La risposta dice che l'operazione è stata eseguita, ma in questo turno non è stata eseguita alcuna scrittura.")
     if not scritture and dichiarate:
         avvisi.append("La risposta dichiara un'operazione sui dati, ma in questo turno non è stata eseguita alcuna scrittura.")
     elif scritture:
@@ -303,6 +315,12 @@ class Agente:
                 annuncio = ANNUNCIA_AZIONE.search(r.testo)
                 if not avvisi and annuncio and not NEGAZIONE.search(r.testo[:annuncio.start()][-40:]):
                     avvisi = ["La risposta annuncia un'operazione ma non invoca alcun tool: invocalo ora, oppure spiega perché non si può fare."]
+                gia_usati = set(esito.tool_invocati)
+                citati = [t for t in self.instradamento if t not in gia_usati
+                          and re.search(rf"`{t}`|\b{t}\s*\(|\btool\s+[`\"']?{t}\b", r.testo, re.I)]
+                if not avvisi and citati:
+                    avvisi = [f"La risposta descrive il tool {citati[0]} invece di invocarlo: invocalo ora con i parametri, "
+                              "oppure rispondi all'operatore senza nominare i tool."]
                 if avvisi and correzioni < self.max_correzioni and passo < self.max_iterazioni:
                     correzioni += 1
                     self.registro.scrivi("correzione_richiesta", passo=passo, avvisi=avvisi)

@@ -43,9 +43,9 @@ def crea_server(percorso_db: str | Path | None = None, guasti: set[str] | None =
 
     @mcp.tool(annotations=LETTURA)
     @dominio
-    def viaggi_veicolo(targa: str, dal: str, al: str) -> ViaggiVeicolo:
-        """Corse di un veicolo in un periodo: data, ora, tratta, nave, numero di biglietto, imbarcato sì/no."""
-        return b.viaggi_veicolo(targa, dal, al)
+    def viaggi_veicolo(targa: str, dal: str, al: str | None = None) -> ViaggiVeicolo:
+        """Corse di un veicolo in un periodo (senza al: un solo giorno): data, ora, tratta, nave, numero di biglietto, imbarcato sì/no."""
+        return b.viaggi_veicolo(targa, dal, al or dal)
 
     @mcp.tool(annotations=LETTURA)
     @dominio
@@ -55,15 +55,15 @@ def crea_server(percorso_db: str | Path | None = None, guasti: set[str] | None =
 
     @mcp.tool(annotations=LETTURA)
     @dominio
-    def incassi(dal: str, al: str, nave: str | None = None, raggruppa_per: Raggruppamento | None = None) -> Incassi:
-        """Incassi della biglietteria in un periodo (IVA inclusa, al netto degli annullamenti), per nave facoltativa, con dettaglio facoltativo."""
-        return b.incassi(dal, al, nave, raggruppa_per)
+    def incassi(dal: str, al: str | None = None, nave: str | None = None, raggruppa_per: Raggruppamento | None = None) -> Incassi:
+        """Incassi della biglietteria in un periodo (senza al: un solo giorno), IVA inclusa, al netto degli annullamenti; nave e dettaglio facoltativi."""
+        return b.incassi(dal, al or dal, nave, raggruppa_per)
 
     @mcp.tool(annotations=LETTURA)
     @dominio
-    def confronta_incassi(dal: str, al: str, anno_confronto: int | None = None) -> ConfrontoIncassi:
-        """Confronta gli incassi di un periodo con le stesse date di un altro anno (default: l'anno precedente)."""
-        return b.confronta_incassi(dal, al, anno_confronto)
+    def confronta_incassi(dal: str, al: str | None = None, anno_confronto: int | None = None) -> ConfrontoIncassi:
+        """Confronta gli incassi di un periodo (senza al: un solo giorno) con le stesse date di un altro anno (default: l'anno precedente)."""
+        return b.confronta_incassi(dal, al or dal, anno_confronto)
 
     return mcp
 

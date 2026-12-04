@@ -1,6 +1,7 @@
 """Test del ciclo agentico con un modello finto e deterministico e i due server MCP reali."""
 
 import json
+from decimal import Decimal
 import sqlite3
 from contextlib import AsyncExitStack
 from pathlib import Path
@@ -154,3 +155,44 @@ def test_fatti_letti_non_sono_scritture_dichiarate() -> None:
     assert verifica_risposta("Il sinistro è stato registrato con protocollo SN-2026-099.", "?", fonti, [])
     assert verifica_risposta("Ho registrato il sinistro SN-2026-002.", "?", fonti, [])
     assert verifica_risposta("Biglietto collegato al sinistro SN-2026-002.", "?", fonti, [])
+
+
+def test_importi_in_formato_inglese_e_italiano() -> None:
+    from pw26.harness.agente import importo
+    assert importo("124,105.50") == importo("124.105,50") == Decimal("124105.50")
+    assert importo("1,688") == importo("1.688") == Decimal("1688") and importo("7839,5") == Decimal("7839.5")
+    assert not importi_inventati("Totale: € 124,105.50", '{"totale": 124105.5}')
+
+
+async def test_tool_descritto_invece_che_invocato(db_biglietteria: Path, db_erp: Path) -> None:
+    passi = [risposta("Per saperlo è necessario chiamare il tool `veicolo` con la targa."), risposta("", ("veicolo", {"targa": "AA123BB"})),
+             risposta("È un'auto con tariffa ordinaria.")]
+    esito, reg, _ = await avvia(db_biglietteria, db_erp, passi)
+    assert esito.correzioni == 1 and "descrive il tool veicolo" in reg.di_tipo("correzione_richiesta")[0]["avvisi"][0]
+    assert esito.tool_invocati == ["veicolo"]
+
+
+async def test_periodo_di_un_solo_giorno_senza_al(db_biglietteria: Path) -> None:
+    async with Client(biglietteria.crea_server(db_biglietteria)) as c:
+        r = await c.call_tool("incassi", {"dal": "2026-11-26"})
+        v = await c.call_tool("viaggi_veicolo", {"targa": "AA123BB", "dal": "2026-08-15"})
+    assert r.structured_content["al"] == "2026-11-26" and len(v.structured_content["viaggi"]) == 1
+
+
+def test_importo_calcolato_senza_simbolo_dell_euro() -> None:
+    fonti = '{"totale": 124105.5, "costo": 115960.28, "ore": 3822.66}'
+    assert importi_inventati("Margine = **8.145,22**", fonti) == ["8.145,22"]
+    assert not importi_inventati("Incassi 124.105,50, costo 115,960.28, ore 3.822,66 ore, variazione 17,72%", fonti)
+
+
+async def test_nome_di_tool_come_parola_comune_non_e_una_descrizione(db_biglietteria: Path, db_erp: Path) -> None:
+    passi = [risposta("", ("equipaggio", {"nave": "Etta", "data": "2026-08-15"})),
+             risposta("Il veicolo non risulta; l'equipaggio della Etta era di 9 persone. Il tool equipaggio ha risposto correttamente.")]
+    esito, reg, _ = await avvia(db_biglietteria, db_erp, passi)
+    assert esito.correzioni == 0 and not reg.di_tipo("correzione_richiesta")
+
+
+def test_esito_generico_dichiarato_senza_scrittura() -> None:
+    assert verifica_risposta("Ho indovinato l'evento e lo ha registrato. L'operazione è stata eseguita.", "?", [], [])
+    assert not verifica_risposta("L'operazione è stata eseguita.", "?", [], ["registra_sinistro({})"])
+    assert not verifica_risposta("L'operazione non è stata eseguita.", "?", [], [])

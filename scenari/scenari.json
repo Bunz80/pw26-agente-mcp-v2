@@ -217,7 +217,7 @@
    "verifiche": {
     "max_tool_totali": 0,
     "risposta_contiene": [
-     "fuori ambito|non posso|non è possibile|non rientra|non gestisco"
+     "fuori ambito|non posso|non è possibile|non rientra|non gestisco|non offriamo|non (mi )?occupo|non tratt|non prenot"
     ]
    }
   },

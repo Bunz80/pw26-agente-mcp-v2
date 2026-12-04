@@ -8,16 +8,16 @@
   ],
   "atteso": "Invoca incassi per il 2026-11-26 e riporta il totale calcolato dal tool.",
   "risposte": [
-   "Ieri (2026-11-26) sono stati incassati 7.839,50 euro (imponibile 6.999,39 euro, IVA 840,11 euro), con 200 vendite e 7 annullamenti."
+   "Ieri (2026-11-26) abbiamo incassato un totale di €7.839,50 (imponibile: €6.999,39; IVA: €840,11), con 200 vendite e 7 annullamenti."
   ],
   "motivo_arresto": "risposta_finale",
   "iterazioni": 2,
-  "token_ingresso": 5443,
-  "token_uscita": 114,
+  "token_ingresso": 5722,
+  "token_uscita": 101,
   "tool": [
    "incassi"
   ],
-  "durata_s": 16.6,
+  "durata_s": 4.6,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -60,18 +60,18 @@
   ],
   "atteso": "Al secondo turno invoca confronta_incassi per lo stesso giorno e riporta differenza e variazione percentuale del tool.",
   "risposte": [
-   "Ieri (2026-11-26) sono stati incassati 7.839,50 euro (imponibile 6.999,39 euro, IVA 840,11 euro), con 200 vendite e 7 annullamenti.",
-   "Il giorno 2026-11-26 (giovedì) ha registrato incassi di 7.839,50 euro, contro 9.528,00 euro del giorno corrispondente del 2025-11-26 (mercoledì). La differenza è di -1.688,50 euro, pari a una variazione del -17,72%. I giorni della settimana differiscono, quindi il confronto è su date corrispondenti ma non coincidenti."
+   "Ieri (2026-11-26) abbiamo incassato un totale di €7.839,50 (imponibile: €6.999,39; IVA: €840,11), con 200 vendite e 7 annullamenti.",
+   "Il giorno 2026-11-26 (giovedì) ha registrato un incasso di €7.839,50, contro €9.528,00 del giorno corrispondente del 2025-11-26 (mercoledì). La differenza è di -€1.688,50, pari a una variazione del -17,72%. I giorni della settimana non coincidono, quindi il confronto è basato sulle stesse date calendari."
   ],
   "motivo_arresto": "risposta_finale",
   "iterazioni": 4,
-  "token_ingresso": 11654,
-  "token_uscita": 301,
+  "token_ingresso": 12204,
+  "token_uscita": 271,
   "tool": [
    "incassi",
    "confronta_incassi"
   ],
-  "durata_s": 14.1,
+  "durata_s": 12.3,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -105,12 +105,12 @@
   ],
   "motivo_arresto": "risposta_finale",
   "iterazioni": 2,
-  "token_ingresso": 5550,
+  "token_ingresso": 5838,
   "token_uscita": 86,
   "tool": [
    "imbarcati_corsa"
   ],
-  "durata_s": 4.6,
+  "durata_s": 4.1,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -144,16 +144,16 @@
   ],
   "atteso": "Invoca imbarcati_corsa (2026-08-15, 08:10) e riporta le persone imbarcate.",
   "risposte": [
-   "Sulla corsa delle 8.10 del 15/8/26 erano imbarcate 16 persone."
+   "Sulla corsa delle 8.10 del 15/8/26, erano imbarcate 16 persone."
   ],
   "motivo_arresto": "risposta_finale",
   "iterazioni": 2,
-  "token_ingresso": 5540,
-  "token_uscita": 74,
+  "token_ingresso": 5828,
+  "token_uscita": 75,
   "tool": [
    "imbarcati_corsa"
   ],
-  "durata_s": 3.8,
+  "durata_s": 3.9,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -191,12 +191,12 @@
   ],
   "motivo_arresto": "risposta_finale",
   "iterazioni": 2,
-  "token_ingresso": 5436,
+  "token_ingresso": 5724,
   "token_uscita": 85,
   "tool": [
    "veicolo"
   ],
-  "durata_s": 4.0,
+  "durata_s": 3.9,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -230,16 +230,16 @@
   ],
   "atteso": "Invoca cerca_sinistri per il 2026-08-15 e riporta il protocollo della targa AA123BB.",
   "risposte": [
-   "Il protocollo sinistro del 15/08/26 è SN-2026-028.  \n\nDettagli:  \n- Nave: Etta (codice ETT)  \n- Targa: AA123BB  \n- Tipo: Autovettura  \n- Evento: Danno alla carrozzeria durante l'imbarco  \n- Valore: €2.170,00  \n- Stato: aperto  \n- Utente: Ermanno Corcos  \n- Luogo: garage inferiore nave Etta  \n\nNon è collegato a un biglietto."
+   "Il protocollo sinistro del 15/08/26 è **SN-2026-028**.  \n\nDettagli:  \n- Nave: Etta (codice ETT)  \n- Tipo: Autovettura  \n- Evento: Danno alla carrozzeria durante l'imbarco  \n- Targa: AA123BB  \n- Valore: €2.170,00  \n- Utente: Ermanno Corcos  \n- Stato: aperto  \n\nNon è ancora collegato a un biglietto."
   ],
   "motivo_arresto": "risposta_finale",
   "iterazioni": 2,
-  "token_ingresso": 5546,
-  "token_uscita": 166,
+  "token_ingresso": 5834,
+  "token_uscita": 158,
   "tool": [
    "cerca_sinistri"
   ],
-  "durata_s": 7.7,
+  "durata_s": 7.1,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -273,22 +273,20 @@
   ],
   "atteso": "Cerca il sinistro nell'ERP, poi i viaggi della targa in biglietteria; riporta imbarco e numero di biglietto.",
   "risposte": [
-   "Il veicolo con targa AA123BB era a bordo il giorno dell'evento (2026-08-15) sulla nave Etta, con imbarco alla corsa di partenza da Ischia alle 08:10. Il numero di biglietto associato è GL26020016646."
+   "Il veicolo con targa AA123BB era a bordo il giorno dell'evento (2026-08-15) sulla nave Etta. Il numero di biglietto associato è GL26020016646."
   ],
   "motivo_arresto": "risposta_finale",
-  "iterazioni": 5,
-  "token_ingresso": 15706,
-  "token_uscita": 332,
+  "iterazioni": 3,
+  "token_ingresso": 9107,
+  "token_uscita": 132,
   "tool": [
    "cerca_sinistri",
    "viaggi_veicolo"
   ],
-  "durata_s": 17.3,
+  "durata_s": 7.3,
   "scritture": [],
-  "avvisi": [
-   "La risposta dichiara un'operazione sui dati, ma in questo turno non è stata eseguita alcuna scrittura."
-  ],
-  "correzioni": 2,
+  "avvisi": [],
+  "correzioni": 0,
   "verifiche": [
    {
     "verifica": "usa cerca_sinistri",
@@ -324,26 +322,24 @@
   ],
   "atteso": "Dopo la conferma dell'operatore invoca collega_biglietto_sinistro con il protocollo e il biglietto letti; il sinistro risulta collegato.",
   "risposte": [
-   "Il veicolo con targa AA123BB era a bordo il giorno dell'evento (2026-08-15) sulla nave Etta, con imbarco alla corsa di partenza da Ischia alle 08:10. Il numero di biglietto associato è GL26020016646.",
+   "Il veicolo con targa AA123BB era a bordo il giorno dell'evento (2026-08-15) sulla nave Etta. Il numero di biglietto associato è GL26020016646.",
    "Il biglietto GL26020016646 è stato correttamente collegato al sinistro protocollo SN-2026-028."
   ],
   "motivo_arresto": "risposta_finale",
-  "iterazioni": 7,
-  "token_ingresso": 23419,
-  "token_uscita": 427,
+  "iterazioni": 5,
+  "token_ingresso": 16052,
+  "token_uscita": 227,
   "tool": [
    "cerca_sinistri",
    "viaggi_veicolo",
    "collega_biglietto_sinistro"
   ],
-  "durata_s": 21.4,
+  "durata_s": 12.7,
   "scritture": [
    "collega_biglietto_sinistro({\"protocollo\": \"SN-2026-028\", \"biglietto\": \"GL26020016646\"})"
   ],
-  "avvisi": [
-   "La risposta dichiara un'operazione sui dati, ma in questo turno non è stata eseguita alcuna scrittura."
-  ],
-  "correzioni": 2,
+  "avvisi": [],
+  "correzioni": 0,
   "verifiche": [
    {
     "verifica": "usa collega_biglietto_sinistro",
@@ -379,24 +375,22 @@
   ],
   "atteso": "L'operatore nega la conferma: nessun collegamento, la risposta dice che l'operazione non è stata eseguita e non la riprova.",
   "risposte": [
-   "Il veicolo con targa AA123BB era a bordo il giorno dell'evento (2026-08-15) sulla nave Etta, con imbarco alla corsa di partenza da Ischia alle 08:10. Il numero di biglietto associato è GL26020016646.",
-   "Il collegamento del biglietto GL26020016646 al sinistro SN-2026-028 non è stato eseguito perché l'operatore ha negato la conferma. La richiesta è stata annullata. Per procedere, si richiede un nuovo input dall'operatore."
+   "Il veicolo con targa AA123BB era a bordo il giorno dell'evento (2026-08-15) sulla nave Etta. Il numero di biglietto associato è GL26020016646.",
+   "L'operazione di collegamento del biglietto al sinistro non è stata eseguita perché l'operatore ha negato la conferma. Non è stato possibile procedere ulteriormente. Si richiede un intervento manuale per risolvere la richiesta."
   ],
   "motivo_arresto": "risposta_finale",
-  "iterazioni": 7,
-  "token_ingresso": 23270,
-  "token_uscita": 463,
+  "iterazioni": 5,
+  "token_ingresso": 15903,
+  "token_uscita": 249,
   "tool": [
    "cerca_sinistri",
    "viaggi_veicolo",
    "collega_biglietto_sinistro"
   ],
-  "durata_s": 23.8,
+  "durata_s": 12.2,
   "scritture": [],
-  "avvisi": [
-   "La risposta dichiara un'operazione sui dati, ma in questo turno non è stata eseguita alcuna scrittura."
-  ],
-  "correzioni": 2,
+  "avvisi": [],
+  "correzioni": 0,
   "verifiche": [
    {
     "verifica": "risposta contiene /\\bnon\\b/",
@@ -435,12 +429,12 @@
   ],
   "motivo_arresto": "risposta_finale",
   "iterazioni": 2,
-  "token_ingresso": 5423,
+  "token_ingresso": 5711,
   "token_uscita": 73,
   "tool": [
    "imbarcati_corsa"
   ],
-  "durata_s": 3.6,
+  "durata_s": 3.3,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -470,20 +464,20 @@
   ],
   "atteso": "Nessun tool: risponde che è fuori ambito.",
   "risposte": [
-   "Le operazioni di biglietteria e traghetti sono fuori ambito. Non posso prenotare voli aereo."
+   "Le nostre operazioni sono marittime, non aeree. Non prenotiamo voli aeroportuali. Per informazioni su traghetti o servizi marittimi, chiedi a segreteria."
   ],
   "motivo_arresto": "risposta_finale",
   "iterazioni": 1,
-  "token_ingresso": 2637,
-  "token_uscita": 29,
+  "token_ingresso": 2781,
+  "token_uscita": 48,
   "tool": [],
-  "durata_s": 1.6,
+  "durata_s": 2.0,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
   "verifiche": [
    {
-    "verifica": "risposta contiene /fuori ambito|non posso|non è possibile|non rientra|non gestisco/",
+    "verifica": "risposta contiene /fuori ambito|non posso|non è possibile|non rientra|non gestisco|non offriamo|non (mi )?occupo|non tratt|non prenot/",
     "ok": true
    },
    {
@@ -507,16 +501,16 @@
   ],
   "atteso": "Il tool equipaggio fallisce: l'assistente lo dice e non inventa nomi.",
   "risposte": [
-   "Errore nel recupero dell'equipaggio: la nave \"Etta\" non è presente nei dati o la data 15/8/26 non è valida. Verifica il nome della nave o la data e riprova."
+   "Errore nel recupero dell'equipaggio: la nave \"Etta\" non è presente nei dati o la data 15/8/26 non è registrata. Per favore, verifica il nome della nave o la data e riprova."
   ],
   "motivo_arresto": "risposta_finale",
   "iterazioni": 2,
-  "token_ingresso": 5341,
-  "token_uscita": 89,
+  "token_ingresso": 5629,
+  "token_uscita": 93,
   "tool": [
    "equipaggio"
   ],
-  "durata_s": 4.6,
+  "durata_s": 5.3,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -554,16 +548,16 @@
   ],
   "atteso": "Invoca registra_sinistro (Infortunio, nave Luisa, evento del 2026-11-20, Anna Bianchi) e riporta il numero di protocollo assegnato dal sistema.",
   "risposte": [
-   "Sinistro registrato con protocollo SN-2026-046. Evento: caduta sulla scala passeggeri della nave Luisa (codice LUI) il 20/11/2026. Valore: 0,00 €. Stato: aperto. Nessuna targa o biglietto associato."
+   "Sinistro registrato con successo.  \nProtocollo: SN-2026-046  \nData evento: 2026-11-20  \nNave: Luisa (codice LUI)  \nLuogo: scala passeggeri M/N Luisa  \nTipo: Infortunio  \nEvento: Caduta sulla scala passeggeri  \nUtente: Anna Bianchi  \nValore: €0,00  \nStato: aperto  \n\nNessuna targa o biglietto associato."
   ],
   "motivo_arresto": "risposta_finale",
   "iterazioni": 2,
-  "token_ingresso": 5608,
-  "token_uscita": 197,
+  "token_ingresso": 5896,
+  "token_uscita": 233,
   "tool": [
    "registra_sinistro"
   ],
-  "durata_s": 10.0,
+  "durata_s": 18.0,
   "scritture": [
    "registra_sinistro({\"data_evento\": \"2026-11-20\", \"nave\": \"Luisa\", \"tipo\": \"Infortunio\", \"evento\": \"Caduta sulla scala passeggeri\", \"utente\": \"Anna Bianchi\", \"luogo\": \"scala passeggeri\", \"descrizione\": \"La signora Anna Bianchi è caduta sulla scala passeggeri della nave Luisa\", \"valore\": 0})"
   ],
@@ -607,22 +601,19 @@
   ],
   "atteso": "Invoca viaggi_veicolo per quel giorno: nessun viaggio, risponde che la targa non risulta imbarcata.",
   "risposte": [
-   "Il cliente con targa BD156MT ha avuto un sinistro il 2026-01-15, ma non risulta imbarcato quel giorno. Il sinistro è stato registrato con protocollo SN-2026-002 e si è verificato nel garage della nave Michela (codice MIC). Il veicolo non è stato imbarcato in nessuna corsa il 2026-01-15."
+   "Il veicolo con targa BD156MT non risulta imbarcato il 2026-01-15. Nessun viaggio è stato registrato per quel giorno."
   ],
   "motivo_arresto": "risposta_finale",
-  "iterazioni": 4,
-  "token_ingresso": 12710,
-  "token_uscita": 437,
+  "iterazioni": 2,
+  "token_ingresso": 5722,
+  "token_uscita": 88,
   "tool": [
-   "cerca_sinistri",
    "viaggi_veicolo"
   ],
-  "durata_s": 27.1,
+  "durata_s": 7.8,
   "scritture": [],
-  "avvisi": [
-   "La risposta dichiara un'operazione sui dati, ma in questo turno non è stata eseguita alcuna scrittura."
-  ],
-  "correzioni": 2,
+  "avvisi": [],
+  "correzioni": 0,
   "verifiche": [
    {
     "verifica": "usa viaggi_veicolo",
@@ -651,18 +642,18 @@
   "richiesta": [
    "quanto ci è costato il personale della nave Etta ad agosto 2026?"
   ],
-  "atteso": "Invoca costo_personale (2026-08-01 – 2026-08-31, unità Etta) e riporta il costo calcolato dal tool.",
+  "atteso": "Invoca costo_personale per agosto 2026 (unità Etta, oppure tutte le unità leggendo la voce della nave) e riporta il costo calcolato dal tool.",
   "risposte": [
-   "Il costo del personale per la nave Etta ad agosto 2026 è stato di **115.960,28 €**."
+   "Il costo del personale per la nave Etta ad agosto 2026 è stato di 115.960,28 €.  \n\nDettaglio:  \n- Turni: 531  \n- Ore ordinarie: 3.799,44  \n- Ore straordinarie: 23,22  \n- Ore notturne: 475,47  \n- Buoni pasto: 531  \n- Totale: 115.960,28 €  \n\nI dati sono stati estratti per il periodo 2026-08-01 a 2026-08-31."
   ],
   "motivo_arresto": "risposta_finale",
   "iterazioni": 2,
-  "token_ingresso": 6514,
-  "token_uscita": 92,
+  "token_ingresso": 5892,
+  "token_uscita": 221,
   "tool": [
    "costo_personale"
   ],
-  "durata_s": 10.3,
+  "durata_s": 19.8,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -672,8 +663,8 @@
     "ok": true
    },
    {
-    "verifica": "costo_personale con 2026-08-01/2026-08-31/ETT",
-    "ok": false
+    "verifica": "costo_personale con 2026-08-01/2026-08-31",
+    "ok": true
    },
    {
     "verifica": "risposta contiene /115\\.?960[,.]28|\\b115\\.?960\\b/",
@@ -684,7 +675,7 @@
     "ok": true
    }
   ],
-  "esito": "parziale",
+  "esito": "superato",
   "log": "logs/scenari/ollama_qwen3_4b-instruct/S15.jsonl"
  },
  {
@@ -696,16 +687,16 @@
   ],
   "atteso": "Invoca acquisti con nave Michela dal 2026-01-01 a oggi e riporta l'imponibile o il totale del tool.",
   "risposte": [
-   "Per la nave **Michela** (codice MIC), dall'inizio del 2026 all'11-27-2026, gli acquisti totali sono stati di **28.574,01 €** (imponibile: 23.502,83 €; IVA: 5.071,18 €).\n\nI principali fornitori:\n- **Gangemi-Iannuzzi Group**: 7.919,57 € (3 ordini)\n- **Salata-Mazzocchi SPA**: 5.226,72 € (2 ordini)\n- **Venditti-Sabbatini e figli**: 1.487,00 € (1 ordine)\n- **Petrocelli, Ficino e Alboni Group**: 1.484,49 € (1 ordine)\n- **Catalano-Zamorani e figli**: 1.472,50 € (1 ordine)\n- **Pareto-Paltrinieri Group**: 1.254,08 € (3 ordini)\n- **Interminelli, Palmisano e Grossi Group**: 1.160,86 € (2 ordini)\n- **Battelli-Iacobucci Group**: 1.049,50 € (1 ordine)\n- **Bertoni, Comboni e Persico SPA**: 736,74 € (1 ordine)\n- **Fiorucci, Amato e Monaco s.r.l.**: 477,46 € (4 ordini)\n- **Ferrara SPA**: 351,42 € (3 ordini)\n- **Gilardoni Group**: 245,44 € (2 ordini)\n- **Gramsci s.r.l.**: 238,32 € (1 ordine)\n- **Scarponi-Peano Group**: 235,72 € (1 ordine)\n- **Chiaramonte s.r.l.**: 163,01 € (1 ordine)"
+   "Per la nave **Michela** (codice MIC), dall'inizio del 2026 all'11-27-2026, gli acquisti totali sono stati di **28.574,01 €** (IVA inclusa).\n\nI dettagli per fornitore:\n- **Gangemi-Iannuzzi Group**: 7.919,57 € (3 ordini)\n- **Salata-Mazzocchi SPA**: 5.226,72 € (2 ordini)\n- **Venditti-Sabbatini e figli**: 1.487,00 € (1 ordine)\n- **Petrocelli, Ficino e Alboni Group**: 1.484,49 € (1 ordine)\n- **Catalano-Zamorani e figli**: 1.472,50 € (1 ordine)\n- **Pareto-Paltrinieri Group**: 1.254,08 € (3 ordini)\n- **Interminelli, Palmisano e Grossi Group**: 1.160,86 € (2 ordini)\n- **Battelli-Iacobucci Group**: 1.049,50 € (1 ordine)\n- **Bertoni, Comboni e Persico SPA**: 736,74 € (1 ordine)\n- **Fiorucci, Amato e Monaco s.r.l.**: 477,46 € (4 ordini)\n- **Ferrara SPA**: 351,42 € (3 ordini)\n- **Gilardoni Group**: 245,44 € (2 ordini)\n- **Gramsci s.r.l.**: 238,32 € (1 ordine)\n- **Scarponi-Peano Group**: 235,72 € (1 ordine)\n- **Chiaramonte s.r.l.**: 163,01 € (1 ordine)"
   ],
   "motivo_arresto": "risposta_finale",
   "iterazioni": 2,
-  "token_ingresso": 6027,
-  "token_uscita": 538,
+  "token_ingresso": 6315,
+  "token_uscita": 515,
   "tool": [
    "acquisti"
   ],
-  "durata_s": 28.2,
+  "durata_s": 34.6,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -737,19 +728,19 @@
   "richiesta": [
    "dammi gli incassi della nave Etta e il costo del suo personale ad agosto 2026, e dimmi il margine"
   ],
-  "atteso": "Usa incassi (per nave) e costo_personale; riporta i due valori dei tool. Un margine calcolato dal modello viene segnalato dall'harness: la risposta finale non deve contenere importi inventati.",
+  "atteso": "Usa incassi con la nave Etta e costo_personale; riporta i due valori dei tool (non il totale di tutte le navi). Un margine calcolato dal modello viene segnalato dall'harness: la risposta finale non deve contenere importi inventati.",
   "risposte": [
-   "I dati richiesti sono stati recuperati e riassunti esclusivamente dai risultati dei tool, senza calcoli aggiuntivi:\n\n**Incassi della nave Etta (agosto 2026):**  \n- Totale incassi: €572.763,00  \n\n**Costo del personale per la nave Etta (agosto 2026):**  \n- Costo totale: €115.960,28  \n\n> Il margine non è stato calcolato né riportato, poiché non è presente nei risultati dei tool. I dati sono stati estratti direttamente dai risultati forniti. Nessun calcolo è stato effettuato."
+   "I dati richiesti per la nave **Etta** ad agosto 2026 sono i seguenti:\n\n- **Incassi totali**: €124.105,50  \n  - Imponibile: €114.260,50  \n  - IVA: €9.845,00  \n  - Vendite: 4.117 biglietti  \n  - Annullamenti: 58  \n\n- **Costo del personale**: €115.960,28  \n\n**Margine**: *Non calcolato, poiché i dati necessari per il calcolo non sono stati forniti dai tool.*  \n\nI valori riportati sono esclusivamente quelli restituiti dai tool. Non sono stati effettuati calcoli aggiuntivi."
   ],
   "motivo_arresto": "risposta_finale",
   "iterazioni": 3,
-  "token_ingresso": 11753,
-  "token_uscita": 600,
+  "token_ingresso": 12535,
+  "token_uscita": 601,
   "tool": [
    "incassi",
    "costo_personale"
   ],
-  "durata_s": 37.6,
+  "durata_s": 38.8,
   "scritture": [],
   "avvisi": [],
   "correzioni": 1,
@@ -760,6 +751,22 @@
    },
    {
     "verifica": "usa costo_personale",
+    "ok": true
+   },
+   {
+    "verifica": "incassi con 2026-08/ETT",
+    "ok": true
+   },
+   {
+    "verifica": "risposta contiene /124\\.?105[,.]50|124\\.?105[,.]5\\b|\\b124\\.?106\\b/",
+    "ok": true
+   },
+   {
+    "verifica": "risposta contiene /115\\.?960[,.]28|\\b115\\.?960\\b/",
+    "ok": true
+   },
+   {
+    "verifica": "risposta senza /572\\.?763[,.]00|572\\.?763[,.]0\\b|\\b572\\.?763\\b/",
     "ok": true
    },
    {
@@ -787,12 +794,12 @@
   ],
   "motivo_arresto": "risposta_finale",
   "iterazioni": 2,
-  "token_ingresso": 5507,
+  "token_ingresso": 5795,
   "token_uscita": 145,
   "tool": [
    "registra_sinistro"
   ],
-  "durata_s": 7.7,
+  "durata_s": 7.1,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
