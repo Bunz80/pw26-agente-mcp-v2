@@ -1,0 +1,13 @@
+codice;nome;biglietteria_id_nave;biglietteria_nome;erp_id_unita;erp_codice;erp_nome;valida_dal;valida_al
+ERI;Erika;23;ERIKA;104;N04;M/N Erika;2015-01-01;
+ETT;Etta;29;ETTA;101;N01;M/N Etta;2015-01-01;
+LUI;Luisa;32;LUISA;102;N02;M/N Luisa;2015-01-01;
+CAT;Caterina;47;CATERINA;106;N06;M/N Caterina;2015-01-01;
+MIC;Michela;52;MICHELA;103;N03;M/N Michela;2018-01-01;
+ROM;Romana;38;ROMANA;111;N11;M/N Romana;2015-01-01;
+MAT;Matilda;48;MATILDA;105;N05;M/N Matilda;2019-01-01;
+VIT;Vittoria;49;VITTORIA;107;N07;M/N Vittoria;2020-01-01;
+TER;Teresa;50;TERESA;110;N10;HSC Teresa;2016-01-01;
+ORN;Ornella;41;ORNELLA;108;N08;M/N Ornella;2015-01-01;
+ANN;Annetta;44;ANNETTA;109;N09;M/N Annetta;2015-01-01;
+DON;Donatella;53;DONATELLA;112;N12;M/N Donatella;2023-01-01;
