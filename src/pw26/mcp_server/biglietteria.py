@@ -55,9 +55,9 @@ def crea_server(percorso_db: str | Path | None = None, guasti: set[str] | None =
 
     @mcp.tool(annotations=LETTURA)
     @dominio
-    def incassi(dal: str, al: str, raggruppa_per: Raggruppamento | None = None) -> Incassi:
-        """Incassi della biglietteria in un periodo (IVA inclusa, al netto degli annullamenti), con dettaglio facoltativo."""
-        return b.incassi(dal, al, raggruppa_per)
+    def incassi(dal: str, al: str, nave: str | None = None, raggruppa_per: Raggruppamento | None = None) -> Incassi:
+        """Incassi della biglietteria in un periodo (IVA inclusa, al netto degli annullamenti), per nave facoltativa, con dettaglio facoltativo."""
+        return b.incassi(dal, al, nave, raggruppa_per)
 
     @mcp.tool(annotations=LETTURA)
     @dominio

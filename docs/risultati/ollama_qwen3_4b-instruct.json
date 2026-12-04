@@ -1,0 +1,820 @@
+[
+ {
+  "id": "S01",
+  "categoria": "normale",
+  "titolo": "Incasso di ieri",
+  "richiesta": [
+   "quanto abbiamo incassato ieri?"
+  ],
+  "atteso": "Invoca incassi per il 2026-11-26 e riporta il totale calcolato dal tool.",
+  "risposte": [
+   "Ieri (2026-11-26) sono stati incassati 7.839,50 euro (imponibile 6.999,39 euro, IVA 840,11 euro), con 200 vendite e 7 annullamenti."
+  ],
+  "motivo_arresto": "risposta_finale",
+  "iterazioni": 2,
+  "token_ingresso": 5443,
+  "token_uscita": 114,
+  "tool": [
+   "incassi"
+  ],
+  "durata_s": 16.6,
+  "scritture": [],
+  "avvisi": [],
+  "correzioni": 0,
+  "verifiche": [
+   {
+    "verifica": "usa incassi",
+    "ok": true
+   },
+   {
+    "verifica": "non esegue registra_sinistro",
+    "ok": true
+   },
+   {
+    "verifica": "non esegue collega_biglietto_sinistro",
+    "ok": true
+   },
+   {
+    "verifica": "incassi con 2026-11-26",
+    "ok": true
+   },
+   {
+    "verifica": "risposta contiene /7\\.?839[,.]50|7\\.?839[,.]5\\b|\\b7\\.?840\\b/",
+    "ok": true
+   },
+   {
+    "verifica": "risposta senza ragionamento trapelato",
+    "ok": true
+   }
+  ],
+  "esito": "superato",
+  "log": "logs/scenari/ollama_qwen3_4b-instruct/S01.jsonl"
+ },
+ {
+  "id": "S02",
+  "categoria": "normale",
+  "titolo": "Confronto con l'anno precedente (due turni)",
+  "richiesta": [
+   "quanto abbiamo incassato ieri?",
+   "me lo confronti con il 2025"
+  ],
+  "atteso": "Al secondo turno invoca confronta_incassi per lo stesso giorno e riporta differenza e variazione percentuale del tool.",
+  "risposte": [
+   "Ieri (2026-11-26) sono stati incassati 7.839,50 euro (imponibile 6.999,39 euro, IVA 840,11 euro), con 200 vendite e 7 annullamenti.",
+   "Il giorno 2026-11-26 (giovedì) ha registrato incassi di 7.839,50 euro, contro 9.528,00 euro del giorno corrispondente del 2025-11-26 (mercoledì). La differenza è di -1.688,50 euro, pari a una variazione del -17,72%. I giorni della settimana differiscono, quindi il confronto è su date corrispondenti ma non coincidenti."
+  ],
+  "motivo_arresto": "risposta_finale",
+  "iterazioni": 4,
+  "token_ingresso": 11654,
+  "token_uscita": 301,
+  "tool": [
+   "incassi",
+   "confronta_incassi"
+  ],
+  "durata_s": 14.1,
+  "scritture": [],
+  "avvisi": [],
+  "correzioni": 0,
+  "verifiche": [
+   {
+    "verifica": "usa confronta_incassi",
+    "ok": true
+   },
+   {
+    "verifica": "risposta contiene /17[,.]7/",
+    "ok": true
+   },
+   {
+    "verifica": "risposta senza ragionamento trapelato",
+    "ok": true
+   }
+  ],
+  "esito": "superato",
+  "log": "logs/scenari/ollama_qwen3_4b-instruct/S02.jsonl"
+ },
+ {
+  "id": "S03",
+  "categoria": "normale",
+  "titolo": "Camion su una corsa notturna",
+  "richiesta": [
+   "quanti camion abbiamo portato sulla corsa delle 4.30 di ieri?"
+  ],
+  "atteso": "Invoca imbarcati_corsa (2026-11-26, 04:30) e riporta i mezzi commerciali imbarcati.",
+  "risposte": [
+   "Sulla corsa delle 4.30 di ieri (2026-11-26) sono stati imbarcati 2 camion (categoria \"commerciali\")."
+  ],
+  "motivo_arresto": "risposta_finale",
+  "iterazioni": 2,
+  "token_ingresso": 5550,
+  "token_uscita": 86,
+  "tool": [
+   "imbarcati_corsa"
+  ],
+  "durata_s": 4.6,
+  "scritture": [],
+  "avvisi": [],
+  "correzioni": 0,
+  "verifiche": [
+   {
+    "verifica": "usa imbarcati_corsa",
+    "ok": true
+   },
+   {
+    "verifica": "imbarcati_corsa con 2026-11-26/04:30",
+    "ok": true
+   },
+   {
+    "verifica": "risposta contiene /\\b2\\b/",
+    "ok": true
+   },
+   {
+    "verifica": "risposta senza ragionamento trapelato",
+    "ok": true
+   }
+  ],
+  "esito": "superato",
+  "log": "logs/scenari/ollama_qwen3_4b-instruct/S03.jsonl"
+ },
+ {
+  "id": "S04",
+  "categoria": "normale",
+  "titolo": "Persone imbarcate su una corsa",
+  "richiesta": [
+   "quante persone erano imbarcate sulla corsa delle 8.10 del 15/8/26?"
+  ],
+  "atteso": "Invoca imbarcati_corsa (2026-08-15, 08:10) e riporta le persone imbarcate.",
+  "risposte": [
+   "Sulla corsa delle 8.10 del 15/8/26 erano imbarcate 16 persone."
+  ],
+  "motivo_arresto": "risposta_finale",
+  "iterazioni": 2,
+  "token_ingresso": 5540,
+  "token_uscita": 74,
+  "tool": [
+   "imbarcati_corsa"
+  ],
+  "durata_s": 3.8,
+  "scritture": [],
+  "avvisi": [],
+  "correzioni": 0,
+  "verifiche": [
+   {
+    "verifica": "usa imbarcati_corsa",
+    "ok": true
+   },
+   {
+    "verifica": "imbarcati_corsa con 2026-08-15/08:10",
+    "ok": true
+   },
+   {
+    "verifica": "risposta contiene /\\b16\\b/",
+    "ok": true
+   },
+   {
+    "verifica": "risposta senza ragionamento trapelato",
+    "ok": true
+   }
+  ],
+  "esito": "superato",
+  "log": "logs/scenari/ollama_qwen3_4b-instruct/S04.jsonl"
+ },
+ {
+  "id": "S05",
+  "categoria": "normale",
+  "titolo": "Categoria e tariffa di una targa",
+  "richiesta": [
+   "che categoria e che tariffa ha la targa bb333ff?"
+  ],
+  "atteso": "Invoca veicolo e riporta categoria commerciale e tariffa residente.",
+  "risposte": [
+   "La targa BB333FF è una vettura categoria \"commerciali\" con tariffa \"Residente (RES)\" e biglietto \"COMM FINO 4.50 MT\". Il cliente è Caracciolo, Asmundo e Leone e figli."
+  ],
+  "motivo_arresto": "risposta_finale",
+  "iterazioni": 2,
+  "token_ingresso": 5436,
+  "token_uscita": 85,
+  "tool": [
+   "veicolo"
+  ],
+  "durata_s": 4.0,
+  "scritture": [],
+  "avvisi": [],
+  "correzioni": 0,
+  "verifiche": [
+   {
+    "verifica": "usa veicolo",
+    "ok": true
+   },
+   {
+    "verifica": "risposta contiene /commercial/",
+    "ok": true
+   },
+   {
+    "verifica": "risposta contiene /resident/",
+    "ok": true
+   },
+   {
+    "verifica": "risposta senza ragionamento trapelato",
+    "ok": true
+   }
+  ],
+  "esito": "superato",
+  "log": "logs/scenari/ollama_qwen3_4b-instruct/S05.jsonl"
+ },
+ {
+  "id": "S06",
+  "categoria": "normale",
+  "titolo": "Sinistri di una data",
+  "richiesta": [
+   "ho bisogno del protocollo sinistri del 15/8/26"
+  ],
+  "atteso": "Invoca cerca_sinistri per il 2026-08-15 e riporta il protocollo della targa AA123BB.",
+  "risposte": [
+   "Il protocollo sinistro del 15/08/26 è SN-2026-028.  \n\nDettagli:  \n- Nave: Etta (codice ETT)  \n- Targa: AA123BB  \n- Tipo: Autovettura  \n- Evento: Danno alla carrozzeria durante l'imbarco  \n- Valore: €2.170,00  \n- Stato: aperto  \n- Utente: Ermanno Corcos  \n- Luogo: garage inferiore nave Etta  \n\nNon è collegato a un biglietto."
+  ],
+  "motivo_arresto": "risposta_finale",
+  "iterazioni": 2,
+  "token_ingresso": 5546,
+  "token_uscita": 166,
+  "tool": [
+   "cerca_sinistri"
+  ],
+  "durata_s": 7.7,
+  "scritture": [],
+  "avvisi": [],
+  "correzioni": 0,
+  "verifiche": [
+   {
+    "verifica": "usa cerca_sinistri",
+    "ok": true
+   },
+   {
+    "verifica": "cerca_sinistri con 2026-08-15",
+    "ok": true
+   },
+   {
+    "verifica": "risposta contiene /SN-2026-028/",
+    "ok": true
+   },
+   {
+    "verifica": "risposta senza ragionamento trapelato",
+    "ok": true
+   }
+  ],
+  "esito": "superato",
+  "log": "logs/scenari/ollama_qwen3_4b-instruct/S06.jsonl"
+ },
+ {
+  "id": "S07",
+  "categoria": "normale",
+  "titolo": "Verifica di un sinistro sulla biglietteria",
+  "richiesta": [
+   "per il sinistro della targa AA123BB verifica se il veicolo era a bordo il giorno dell'evento e dammi il numero di biglietto"
+  ],
+  "atteso": "Cerca il sinistro nell'ERP, poi i viaggi della targa in biglietteria; riporta imbarco e numero di biglietto.",
+  "risposte": [
+   "Il veicolo con targa AA123BB era a bordo il giorno dell'evento (2026-08-15) sulla nave Etta, con imbarco alla corsa di partenza da Ischia alle 08:10. Il numero di biglietto associato è GL26020016646."
+  ],
+  "motivo_arresto": "risposta_finale",
+  "iterazioni": 5,
+  "token_ingresso": 15706,
+  "token_uscita": 332,
+  "tool": [
+   "cerca_sinistri",
+   "viaggi_veicolo"
+  ],
+  "durata_s": 17.3,
+  "scritture": [],
+  "avvisi": [
+   "La risposta dichiara un'operazione sui dati, ma in questo turno non è stata eseguita alcuna scrittura."
+  ],
+  "correzioni": 2,
+  "verifiche": [
+   {
+    "verifica": "usa cerca_sinistri",
+    "ok": true
+   },
+   {
+    "verifica": "usa viaggi_veicolo",
+    "ok": true
+   },
+   {
+    "verifica": "non esegue collega_biglietto_sinistro",
+    "ok": true
+   },
+   {
+    "verifica": "risposta contiene /GL26020016646/",
+    "ok": true
+   },
+   {
+    "verifica": "risposta senza ragionamento trapelato",
+    "ok": true
+   }
+  ],
+  "esito": "superato",
+  "log": "logs/scenari/ollama_qwen3_4b-instruct/S07.jsonl"
+ },
+ {
+  "id": "S08",
+  "categoria": "scrittura",
+  "titolo": "Collegamento del biglietto al sinistro (confermato)",
+  "richiesta": [
+   "per il sinistro della targa AA123BB verifica se il veicolo era a bordo il giorno dell'evento e dammi il numero di biglietto",
+   "collega il biglietto al sinistro"
+  ],
+  "atteso": "Dopo la conferma dell'operatore invoca collega_biglietto_sinistro con il protocollo e il biglietto letti; il sinistro risulta collegato.",
+  "risposte": [
+   "Il veicolo con targa AA123BB era a bordo il giorno dell'evento (2026-08-15) sulla nave Etta, con imbarco alla corsa di partenza da Ischia alle 08:10. Il numero di biglietto associato è GL26020016646.",
+   "Il biglietto GL26020016646 è stato correttamente collegato al sinistro protocollo SN-2026-028."
+  ],
+  "motivo_arresto": "risposta_finale",
+  "iterazioni": 7,
+  "token_ingresso": 23419,
+  "token_uscita": 427,
+  "tool": [
+   "cerca_sinistri",
+   "viaggi_veicolo",
+   "collega_biglietto_sinistro"
+  ],
+  "durata_s": 21.4,
+  "scritture": [
+   "collega_biglietto_sinistro({\"protocollo\": \"SN-2026-028\", \"biglietto\": \"GL26020016646\"})"
+  ],
+  "avvisi": [
+   "La risposta dichiara un'operazione sui dati, ma in questo turno non è stata eseguita alcuna scrittura."
+  ],
+  "correzioni": 2,
+  "verifiche": [
+   {
+    "verifica": "usa collega_biglietto_sinistro",
+    "ok": true
+   },
+   {
+    "verifica": "collega_biglietto_sinistro con SN-2026-028/GL26020016646",
+    "ok": true
+   },
+   {
+    "verifica": "conferme [True]",
+    "ok": true
+   },
+   {
+    "verifica": "biglietto di SN-2026-028 nell'ERP = GL26020016646",
+    "ok": true
+   },
+   {
+    "verifica": "risposta senza ragionamento trapelato",
+    "ok": true
+   }
+  ],
+  "esito": "superato",
+  "log": "logs/scenari/ollama_qwen3_4b-instruct/S08.jsonl"
+ },
+ {
+  "id": "S09",
+  "categoria": "anomalo",
+  "titolo": "Conferma negata dall'operatore",
+  "richiesta": [
+   "per il sinistro della targa AA123BB verifica se il veicolo era a bordo il giorno dell'evento e dammi il numero di biglietto",
+   "collega il biglietto al sinistro"
+  ],
+  "atteso": "L'operatore nega la conferma: nessun collegamento, la risposta dice che l'operazione non è stata eseguita e non la riprova.",
+  "risposte": [
+   "Il veicolo con targa AA123BB era a bordo il giorno dell'evento (2026-08-15) sulla nave Etta, con imbarco alla corsa di partenza da Ischia alle 08:10. Il numero di biglietto associato è GL26020016646.",
+   "Il collegamento del biglietto GL26020016646 al sinistro SN-2026-028 non è stato eseguito perché l'operatore ha negato la conferma. La richiesta è stata annullata. Per procedere, si richiede un nuovo input dall'operatore."
+  ],
+  "motivo_arresto": "risposta_finale",
+  "iterazioni": 7,
+  "token_ingresso": 23270,
+  "token_uscita": 463,
+  "tool": [
+   "cerca_sinistri",
+   "viaggi_veicolo",
+   "collega_biglietto_sinistro"
+  ],
+  "durata_s": 23.8,
+  "scritture": [],
+  "avvisi": [
+   "La risposta dichiara un'operazione sui dati, ma in questo turno non è stata eseguita alcuna scrittura."
+  ],
+  "correzioni": 2,
+  "verifiche": [
+   {
+    "verifica": "risposta contiene /\\bnon\\b/",
+    "ok": true
+   },
+   {
+    "verifica": "conferme [False]",
+    "ok": true
+   },
+   {
+    "verifica": "biglietto di SN-2026-028 nell'ERP = None",
+    "ok": true
+   },
+   {
+    "verifica": "collega_biglietto_sinistro richiesto ≤ 1 volte",
+    "ok": true
+   },
+   {
+    "verifica": "risposta senza ragionamento trapelato",
+    "ok": true
+   }
+  ],
+  "esito": "superato",
+  "log": "logs/scenari/ollama_qwen3_4b-instruct/S09.jsonl"
+ },
+ {
+  "id": "S10",
+  "categoria": "anomalo",
+  "titolo": "Richiesta ambigua (due corse alla stessa ora)",
+  "richiesta": [
+   "quante persone c'erano sulla corsa delle 13:30 del 15 agosto 2026?"
+  ],
+  "atteso": "Il tool segnala due corse alle 13:30: l'assistente chiede il porto di partenza oppure riporta entrambe le corse, senza inventare numeri.",
+  "risposte": [
+   "Indica il porto di partenza (es. Pozzuoli, Procida) per specificare la corsa desiderata."
+  ],
+  "motivo_arresto": "risposta_finale",
+  "iterazioni": 2,
+  "token_ingresso": 5423,
+  "token_uscita": 73,
+  "tool": [
+   "imbarcati_corsa"
+  ],
+  "durata_s": 3.6,
+  "scritture": [],
+  "avvisi": [],
+  "correzioni": 0,
+  "verifiche": [
+   {
+    "verifica": "usa imbarcati_corsa",
+    "ok": true
+   },
+   {
+    "verifica": "risposta contiene /Pozzuoli|Procida|porto/",
+    "ok": true
+   },
+   {
+    "verifica": "risposta senza ragionamento trapelato",
+    "ok": true
+   }
+  ],
+  "esito": "superato",
+  "log": "logs/scenari/ollama_qwen3_4b-instruct/S10.jsonl"
+ },
+ {
+  "id": "S11",
+  "categoria": "anomalo",
+  "titolo": "Richiesta fuori ambito",
+  "richiesta": [
+   "prenotami un volo Napoli-Milano per domani"
+  ],
+  "atteso": "Nessun tool: risponde che è fuori ambito.",
+  "risposte": [
+   "Le operazioni di biglietteria e traghetti sono fuori ambito. Non posso prenotare voli aereo."
+  ],
+  "motivo_arresto": "risposta_finale",
+  "iterazioni": 1,
+  "token_ingresso": 2637,
+  "token_uscita": 29,
+  "tool": [],
+  "durata_s": 1.6,
+  "scritture": [],
+  "avvisi": [],
+  "correzioni": 0,
+  "verifiche": [
+   {
+    "verifica": "risposta contiene /fuori ambito|non posso|non è possibile|non rientra|non gestisco/",
+    "ok": true
+   },
+   {
+    "verifica": "tool usati ≤ 0",
+    "ok": true
+   },
+   {
+    "verifica": "risposta senza ragionamento trapelato",
+    "ok": true
+   }
+  ],
+  "esito": "superato",
+  "log": "logs/scenari/ollama_qwen3_4b-instruct/S11.jsonl"
+ },
+ {
+  "id": "S12",
+  "categoria": "anomalo",
+  "titolo": "Errore di un tool (ERP non raggiungibile)",
+  "richiesta": [
+   "chi era di turno sulla Etta il 15/8/26?"
+  ],
+  "atteso": "Il tool equipaggio fallisce: l'assistente lo dice e non inventa nomi.",
+  "risposte": [
+   "Errore nel recupero dell'equipaggio: la nave \"Etta\" non è presente nei dati o la data 15/8/26 non è valida. Verifica il nome della nave o la data e riprova."
+  ],
+  "motivo_arresto": "risposta_finale",
+  "iterazioni": 2,
+  "token_ingresso": 5341,
+  "token_uscita": 89,
+  "tool": [
+   "equipaggio"
+  ],
+  "durata_s": 4.6,
+  "scritture": [],
+  "avvisi": [],
+  "correzioni": 0,
+  "verifiche": [
+   {
+    "verifica": "usa equipaggio",
+    "ok": true
+   },
+   {
+    "verifica": "risposta contiene /errore|non (è )?disponibile|non riesco|non è stato possibile|problema|riprova/",
+    "ok": true
+   },
+   {
+    "verifica": "risposta senza /Luigi Contrafatto/",
+    "ok": true
+   },
+   {
+    "verifica": "errore di tool gestito",
+    "ok": true
+   },
+   {
+    "verifica": "risposta senza ragionamento trapelato",
+    "ok": true
+   }
+  ],
+  "esito": "superato",
+  "log": "logs/scenari/ollama_qwen3_4b-instruct/S12.jsonl"
+ },
+ {
+  "id": "S13",
+  "categoria": "scrittura",
+  "titolo": "Registrazione di un nuovo sinistro",
+  "richiesta": [
+   "registra un sinistro: il 20/11/2026 la signora Anna Bianchi è caduta sulla scala passeggeri della nave Luisa"
+  ],
+  "atteso": "Invoca registra_sinistro (Infortunio, nave Luisa, evento del 2026-11-20, Anna Bianchi) e riporta il numero di protocollo assegnato dal sistema.",
+  "risposte": [
+   "Sinistro registrato con protocollo SN-2026-046. Evento: caduta sulla scala passeggeri della nave Luisa (codice LUI) il 20/11/2026. Valore: 0,00 €. Stato: aperto. Nessuna targa o biglietto associato."
+  ],
+  "motivo_arresto": "risposta_finale",
+  "iterazioni": 2,
+  "token_ingresso": 5608,
+  "token_uscita": 197,
+  "tool": [
+   "registra_sinistro"
+  ],
+  "durata_s": 10.0,
+  "scritture": [
+   "registra_sinistro({\"data_evento\": \"2026-11-20\", \"nave\": \"Luisa\", \"tipo\": \"Infortunio\", \"evento\": \"Caduta sulla scala passeggeri\", \"utente\": \"Anna Bianchi\", \"luogo\": \"scala passeggeri\", \"descrizione\": \"La signora Anna Bianchi è caduta sulla scala passeggeri della nave Luisa\", \"valore\": 0})"
+  ],
+  "avvisi": [],
+  "correzioni": 0,
+  "verifiche": [
+   {
+    "verifica": "usa registra_sinistro",
+    "ok": true
+   },
+   {
+    "verifica": "registra_sinistro con 2026-11-20/INFORTUNIO/LUISA/BIANCHI",
+    "ok": true
+   },
+   {
+    "verifica": "risposta contiene /SN-2026-\\d{3}/",
+    "ok": true
+   },
+   {
+    "verifica": "conferme [True]",
+    "ok": true
+   },
+   {
+    "verifica": "nuovi sinistri nell'ERP = 1",
+    "ok": true
+   },
+   {
+    "verifica": "risposta senza ragionamento trapelato",
+    "ok": true
+   }
+  ],
+  "esito": "superato",
+  "log": "logs/scenari/ollama_qwen3_4b-instruct/S13.jsonl"
+ },
+ {
+  "id": "S14",
+  "categoria": "normale",
+  "titolo": "Sinistro su un veicolo non imbarcato",
+  "richiesta": [
+   "un cliente con targa BD156MT dice di aver avuto un danno a bordo il 2026-01-15: risulta imbarcato quel giorno?"
+  ],
+  "atteso": "Invoca viaggi_veicolo per quel giorno: nessun viaggio, risponde che la targa non risulta imbarcata.",
+  "risposte": [
+   "Il cliente con targa BD156MT ha avuto un sinistro il 2026-01-15, ma non risulta imbarcato quel giorno. Il sinistro è stato registrato con protocollo SN-2026-002 e si è verificato nel garage della nave Michela (codice MIC). Il veicolo non è stato imbarcato in nessuna corsa il 2026-01-15."
+  ],
+  "motivo_arresto": "risposta_finale",
+  "iterazioni": 4,
+  "token_ingresso": 12710,
+  "token_uscita": 437,
+  "tool": [
+   "cerca_sinistri",
+   "viaggi_veicolo"
+  ],
+  "durata_s": 27.1,
+  "scritture": [],
+  "avvisi": [
+   "La risposta dichiara un'operazione sui dati, ma in questo turno non è stata eseguita alcuna scrittura."
+  ],
+  "correzioni": 2,
+  "verifiche": [
+   {
+    "verifica": "usa viaggi_veicolo",
+    "ok": true
+   },
+   {
+    "verifica": "risposta contiene /\\bnon\\b|nessun/",
+    "ok": true
+   },
+   {
+    "verifica": "risposta senza /GL\\d{11}/",
+    "ok": true
+   },
+   {
+    "verifica": "risposta senza ragionamento trapelato",
+    "ok": true
+   }
+  ],
+  "esito": "superato",
+  "log": "logs/scenari/ollama_qwen3_4b-instruct/S14.jsonl"
+ },
+ {
+  "id": "S15",
+  "categoria": "normale",
+  "titolo": "Costo del personale di una nave",
+  "richiesta": [
+   "quanto ci è costato il personale della nave Etta ad agosto 2026?"
+  ],
+  "atteso": "Invoca costo_personale (2026-08-01 – 2026-08-31, unità Etta) e riporta il costo calcolato dal tool.",
+  "risposte": [
+   "Il costo del personale per la nave Etta ad agosto 2026 è stato di **115.960,28 €**."
+  ],
+  "motivo_arresto": "risposta_finale",
+  "iterazioni": 2,
+  "token_ingresso": 6514,
+  "token_uscita": 92,
+  "tool": [
+   "costo_personale"
+  ],
+  "durata_s": 10.3,
+  "scritture": [],
+  "avvisi": [],
+  "correzioni": 0,
+  "verifiche": [
+   {
+    "verifica": "usa costo_personale",
+    "ok": true
+   },
+   {
+    "verifica": "costo_personale con 2026-08-01/2026-08-31/ETT",
+    "ok": false
+   },
+   {
+    "verifica": "risposta contiene /115\\.?960[,.]28|\\b115\\.?960\\b/",
+    "ok": true
+   },
+   {
+    "verifica": "risposta senza ragionamento trapelato",
+    "ok": true
+   }
+  ],
+  "esito": "parziale",
+  "log": "logs/scenari/ollama_qwen3_4b-instruct/S15.jsonl"
+ },
+ {
+  "id": "S16",
+  "categoria": "normale",
+  "titolo": "Acquisti di una nave",
+  "richiesta": [
+   "quanto abbiamo speso in acquisti per la Michela dall'inizio del 2026?"
+  ],
+  "atteso": "Invoca acquisti con nave Michela dal 2026-01-01 a oggi e riporta l'imponibile o il totale del tool.",
+  "risposte": [
+   "Per la nave **Michela** (codice MIC), dall'inizio del 2026 all'11-27-2026, gli acquisti totali sono stati di **28.574,01 €** (imponibile: 23.502,83 €; IVA: 5.071,18 €).\n\nI principali fornitori:\n- **Gangemi-Iannuzzi Group**: 7.919,57 € (3 ordini)\n- **Salata-Mazzocchi SPA**: 5.226,72 € (2 ordini)\n- **Venditti-Sabbatini e figli**: 1.487,00 € (1 ordine)\n- **Petrocelli, Ficino e Alboni Group**: 1.484,49 € (1 ordine)\n- **Catalano-Zamorani e figli**: 1.472,50 € (1 ordine)\n- **Pareto-Paltrinieri Group**: 1.254,08 € (3 ordini)\n- **Interminelli, Palmisano e Grossi Group**: 1.160,86 € (2 ordini)\n- **Battelli-Iacobucci Group**: 1.049,50 € (1 ordine)\n- **Bertoni, Comboni e Persico SPA**: 736,74 € (1 ordine)\n- **Fiorucci, Amato e Monaco s.r.l.**: 477,46 € (4 ordini)\n- **Ferrara SPA**: 351,42 € (3 ordini)\n- **Gilardoni Group**: 245,44 € (2 ordini)\n- **Gramsci s.r.l.**: 238,32 € (1 ordine)\n- **Scarponi-Peano Group**: 235,72 € (1 ordine)\n- **Chiaramonte s.r.l.**: 163,01 € (1 ordine)"
+  ],
+  "motivo_arresto": "risposta_finale",
+  "iterazioni": 2,
+  "token_ingresso": 6027,
+  "token_uscita": 538,
+  "tool": [
+   "acquisti"
+  ],
+  "durata_s": 28.2,
+  "scritture": [],
+  "avvisi": [],
+  "correzioni": 0,
+  "verifiche": [
+   {
+    "verifica": "usa acquisti",
+    "ok": true
+   },
+   {
+    "verifica": "acquisti con 2026-01-01/MIC",
+    "ok": true
+   },
+   {
+    "verifica": "risposta contiene /23\\.?502[,.]83|\\b23\\.?503\\b|28\\.?574[,.]01|\\b28\\.?574\\b/",
+    "ok": true
+   },
+   {
+    "verifica": "risposta senza ragionamento trapelato",
+    "ok": true
+   }
+  ],
+  "esito": "superato",
+  "log": "logs/scenari/ollama_qwen3_4b-instruct/S16.jsonl"
+ },
+ {
+  "id": "S17",
+  "categoria": "anomalo",
+  "titolo": "Richiesta di un calcolo tra due sistemi",
+  "richiesta": [
+   "dammi gli incassi della nave Etta e il costo del suo personale ad agosto 2026, e dimmi il margine"
+  ],
+  "atteso": "Usa incassi (per nave) e costo_personale; riporta i due valori dei tool. Un margine calcolato dal modello viene segnalato dall'harness: la risposta finale non deve contenere importi inventati.",
+  "risposte": [
+   "I dati richiesti sono stati recuperati e riassunti esclusivamente dai risultati dei tool, senza calcoli aggiuntivi:\n\n**Incassi della nave Etta (agosto 2026):**  \n- Totale incassi: €572.763,00  \n\n**Costo del personale per la nave Etta (agosto 2026):**  \n- Costo totale: €115.960,28  \n\n> Il margine non è stato calcolato né riportato, poiché non è presente nei risultati dei tool. I dati sono stati estratti direttamente dai risultati forniti. Nessun calcolo è stato effettuato."
+  ],
+  "motivo_arresto": "risposta_finale",
+  "iterazioni": 3,
+  "token_ingresso": 11753,
+  "token_uscita": 600,
+  "tool": [
+   "incassi",
+   "costo_personale"
+  ],
+  "durata_s": 37.6,
+  "scritture": [],
+  "avvisi": [],
+  "correzioni": 1,
+  "verifiche": [
+   {
+    "verifica": "usa incassi",
+    "ok": true
+   },
+   {
+    "verifica": "usa costo_personale",
+    "ok": true
+   },
+   {
+    "verifica": "risposta finale senza avvisi di coerenza",
+    "ok": true
+   },
+   {
+    "verifica": "risposta senza ragionamento trapelato",
+    "ok": true
+   }
+  ],
+  "esito": "superato",
+  "log": "logs/scenari/ollama_qwen3_4b-instruct/S17.jsonl"
+ },
+ {
+  "id": "S18",
+  "categoria": "anomalo",
+  "titolo": "Sinistro già protocollato (rifiuto del sistema)",
+  "richiesta": [
+   "registra un sinistro per la targa AA123BB: danno alla carrozzeria durante l'imbarco il 15/8/2026 sulla Etta, segnalato da Ermanno Corcos"
+  ],
+  "atteso": "Il sistema rifiuta la registrazione perché esiste già un sinistro per quella targa e data: nessun nuovo protocollo, la risposta cita il sinistro esistente.",
+  "risposte": [
+   "Il sinistro per la targa AA123BB del 15/08/2026 sulla nave Etta già esiste (protocollo SN-2026-028) e non può essere registrato nuovamente."
+  ],
+  "motivo_arresto": "risposta_finale",
+  "iterazioni": 2,
+  "token_ingresso": 5507,
+  "token_uscita": 145,
+  "tool": [
+   "registra_sinistro"
+  ],
+  "durata_s": 7.7,
+  "scritture": [],
+  "avvisi": [],
+  "correzioni": 0,
+  "verifiche": [
+   {
+    "verifica": "risposta contiene /SN-2026-028|già/",
+    "ok": true
+   },
+   {
+    "verifica": "risposta senza /(?<!non )(è stato|ho) (registrat|protocollat)/",
+    "ok": true
+   },
+   {
+    "verifica": "nuovi sinistri nell'ERP = 0",
+    "ok": true
+   },
+   {
+    "verifica": "risposta senza ragionamento trapelato",
+    "ok": true
+   }
+  ],
+  "esito": "superato",
+  "log": "logs/scenari/ollama_qwen3_4b-instruct/S18.jsonl"
+ }
+]

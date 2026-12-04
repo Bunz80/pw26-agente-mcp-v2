@@ -62,7 +62,9 @@ MESSAGGIO_CORREZIONE = (
     "che lo restituisce. Altrimenti riscrivi la risposta riportando solo ciò che risulta dai tool.")
 # La risposta afferma di aver modificato dati ("ho registrato", "è stato collegato"), non preceduto da "non"
 DICHIARA_SCRITTURA = re.compile(r"(?<!non )\b(è stat[ao]|sono stat[ei]|ho|abbiamo)\s+(\w+\s+)?(registrat|protocollat|collegat|inserit|creat|aggiornat|associat)\w*\b", re.I)
-DICHIARA_SCRITTURA_NOMINALE = re.compile(r"\b(sinistro|protocollo|biglietto)(\s+n\.?)?(\s+SN-\d{4}-\d{3})?\s*:?\s+(registrat|protocollat|collegat|inserit|associat)\w*\b", re.I)
+# "biglietto collegato al sinistro", ma non l'uso come aggettivo: "il biglietto associato è GL..."
+DICHIARA_SCRITTURA_NOMINALE = re.compile(r"\b(sinistro|protocollo|biglietto)(\s+n\.?)?(\s+SN-\d{4}-\d{3})?\s*:?\s+(registrat|protocollat|collegat|inserit|associat)\w*\b"
+                                         r"(?!\s+(è|era|risulta|corrisponde)\b)", re.I)
 # participio coordinato nella stessa frase: "ho registrato il sinistro e collegato il biglietto"
 COORDINATA = re.compile(r"\be\s+(registrat|protocollat|collegat|associat|inserit)\w*", re.I)
 TOOL_PER_VERBO = {"registrat": "registra_sinistro", "protocollat": "registra_sinistro", "creat": "registra_sinistro",
@@ -86,6 +88,17 @@ def _affermate(regex: re.Pattern[str], testo: str) -> list[re.Match[str]]:
     return [m for m in regex.finditer(testo) if not NEGAZIONE.search(testo[max(0, m.start() - 40):m.start()])
             and not OPERAZIONE_NON_ESEGUITA.search(testo[max(0, m.start() - 40):m.end()])
             and not re.search(r"\bgià\b", testo[max(0, m.start() - 15):m.end()], re.I)]
+
+
+def _fatto_letto(m: re.Match[str], testo: str, protocolli_letti: set[str]) -> bool:
+    """Forma passiva riferita a un sinistro già esistente ("il sinistro è stato registrato con protocollo SN-2026-002"),
+    quando quel protocollo compare nei dati letti: è un fatto riportato, non un'operazione dell'assistente."""
+    if not re.match(r"(è|sono) stat", m.group(0), re.I) and not re.match(r"(sinistro|protocollo)", m.group(0), re.I):
+        return False
+    frase = re.split(r"(?<=[.;!?\n])", testo[m.start():], maxsplit=1)[0]
+    inizio = max(testo.rfind(".", 0, m.start()), testo.rfind("\n", 0, m.start())) + 1
+    citati = {n.upper() for n in PROTOCOLLO.findall(testo[inizio:m.start()] + frase)}
+    return bool(citati) and citati <= protocolli_letti
 
 
 def importo(testo: str) -> Decimal | None:
@@ -122,7 +135,10 @@ def verifica_risposta(risposta: str, richiesta: str, risultati: list[str], scrit
     """Controlli di coerenza tra la risposta del modello e ciò che è realmente accaduto. precedenti: richieste e risultati dei
     turni precedenti, fonti valide per dati letti (orari, importi, numeri), non per le scritture, che vanno attestate nel turno."""
     avvisi = []
-    dichiarate = _affermate(DICHIARA_SCRITTURA, risposta) + _affermate(DICHIARA_SCRITTURA_NOMINALE, risposta)
+    fonti = " ".join([*(precedenti or []), *risultati, richiesta])
+    letti = {n.upper() for n in PROTOCOLLO.findall(fonti)}
+    dichiarate = [m for m in _affermate(DICHIARA_SCRITTURA, risposta) + _affermate(DICHIARA_SCRITTURA_NOMINALE, risposta)
+                  if not _fatto_letto(m, risposta, letti)]
     if not scritture and dichiarate:
         avvisi.append("La risposta dichiara un'operazione sui dati, ma in questo turno non è stata eseguita alcuna scrittura.")
     elif scritture:
@@ -134,7 +150,6 @@ def verifica_risposta(risposta: str, richiesta: str, risultati: list[str], scrit
             attesi |= {t for p in parole for k, t in TOOL_PER_VERBO.items() if p.startswith(k)}
         for t in sorted(attesi - eseguiti):
             avvisi.append(f"La risposta dichiara un'operazione ({t}) che in questo turno non è stata eseguita.")
-    fonti = " ".join([*(precedenti or []), *risultati, richiesta])
     noti = {f"{int(h):02d}:{m}" for h, m in ORARIO.findall(fonti)}
     inventati = sorted({f"{int(h):02d}:{m}" for h, m in ORARIO.findall(risposta)} - noti)
     if inventati:

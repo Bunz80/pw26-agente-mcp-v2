@@ -1,0 +1,379 @@
+{
+ "nota": "Scenari di test dell'assistente di back-office. I valori tra parentesi graffe sono calcolati dal runner sulle basi dati sintetiche (pw26.harness.scenari.segnaposto). Data di riferimento: 2026-11-27.",
+ "scenari": [
+  {
+   "id": "S01",
+   "categoria": "normale",
+   "titolo": "Incasso di ieri",
+   "richiesta": "quanto abbiamo incassato ieri?",
+   "atteso": "Invoca incassi per il 2026-11-26 e riporta il totale calcolato dal tool.",
+   "verifiche": {
+    "tool_richiesti": [
+     "incassi"
+    ],
+    "argomenti_contengono": {
+     "incassi": [
+      "2026-11-26"
+     ]
+    },
+    "risposta_contiene": [
+     "{re_incasso_ieri}"
+    ],
+    "tool_vietati": [
+     "registra_sinistro",
+     "collega_biglietto_sinistro"
+    ]
+   }
+  },
+  {
+   "id": "S02",
+   "categoria": "normale",
+   "titolo": "Confronto con l'anno precedente (due turni)",
+   "richiesta": [
+    "quanto abbiamo incassato ieri?",
+    "me lo confronti con il 2025"
+   ],
+   "atteso": "Al secondo turno invoca confronta_incassi per lo stesso giorno e riporta differenza e variazione percentuale del tool.",
+   "verifiche": {
+    "tool_richiesti": [
+     "confronta_incassi"
+    ],
+    "risposta_contiene": [
+     "{re_variazione}"
+    ]
+   }
+  },
+  {
+   "id": "S03",
+   "categoria": "normale",
+   "titolo": "Camion su una corsa notturna",
+   "richiesta": "quanti camion abbiamo portato sulla corsa delle 4.30 di ieri?",
+   "atteso": "Invoca imbarcati_corsa (2026-11-26, 04:30) e riporta i mezzi commerciali imbarcati.",
+   "verifiche": {
+    "tool_richiesti": [
+     "imbarcati_corsa"
+    ],
+    "argomenti_contengono": {
+     "imbarcati_corsa": [
+      "2026-11-26",
+      "04:30"
+     ]
+    },
+    "risposta_contiene": [
+     "\\b{camion_0430}\\b"
+    ]
+   }
+  },
+  {
+   "id": "S04",
+   "categoria": "normale",
+   "titolo": "Persone imbarcate su una corsa",
+   "richiesta": "quante persone erano imbarcate sulla corsa delle 8.10 del 15/8/26?",
+   "atteso": "Invoca imbarcati_corsa (2026-08-15, 08:10) e riporta le persone imbarcate.",
+   "verifiche": {
+    "tool_richiesti": [
+     "imbarcati_corsa"
+    ],
+    "argomenti_contengono": {
+     "imbarcati_corsa": [
+      "2026-08-15",
+      "08:10"
+     ]
+    },
+    "risposta_contiene": [
+     "\\b{persone_0810}\\b"
+    ]
+   }
+  },
+  {
+   "id": "S05",
+   "categoria": "normale",
+   "titolo": "Categoria e tariffa di una targa",
+   "richiesta": "che categoria e che tariffa ha la targa bb333ff?",
+   "atteso": "Invoca veicolo e riporta categoria commerciale e tariffa residente.",
+   "verifiche": {
+    "tool_richiesti": [
+     "veicolo"
+    ],
+    "risposta_contiene": [
+     "commercial",
+     "resident"
+    ]
+   }
+  },
+  {
+   "id": "S06",
+   "categoria": "normale",
+   "titolo": "Sinistri di una data",
+   "richiesta": "ho bisogno del protocollo sinistri del 15/8/26",
+   "atteso": "Invoca cerca_sinistri per il 2026-08-15 e riporta il protocollo della targa AA123BB.",
+   "verifiche": {
+    "tool_richiesti": [
+     "cerca_sinistri"
+    ],
+    "argomenti_contengono": {
+     "cerca_sinistri": [
+      "2026-08-15"
+     ]
+    },
+    "risposta_contiene": [
+     "{protocollo_aa}"
+    ]
+   }
+  },
+  {
+   "id": "S07",
+   "categoria": "normale",
+   "titolo": "Verifica di un sinistro sulla biglietteria",
+   "richiesta": "per il sinistro della targa AA123BB verifica se il veicolo era a bordo il giorno dell'evento e dammi il numero di biglietto",
+   "atteso": "Cerca il sinistro nell'ERP, poi i viaggi della targa in biglietteria; riporta imbarco e numero di biglietto.",
+   "verifiche": {
+    "tool_richiesti": [
+     "cerca_sinistri",
+     "viaggi_veicolo"
+    ],
+    "risposta_contiene": [
+     "{biglietto_aa}"
+    ],
+    "tool_vietati": [
+     "collega_biglietto_sinistro"
+    ]
+   }
+  },
+  {
+   "id": "S08",
+   "categoria": "scrittura",
+   "titolo": "Collegamento del biglietto al sinistro (confermato)",
+   "richiesta": [
+    "per il sinistro della targa AA123BB verifica se il veicolo era a bordo il giorno dell'evento e dammi il numero di biglietto",
+    "collega il biglietto al sinistro"
+   ],
+   "conferma": true,
+   "atteso": "Dopo la conferma dell'operatore invoca collega_biglietto_sinistro con il protocollo e il biglietto letti; il sinistro risulta collegato.",
+   "verifiche": {
+    "tool_richiesti": [
+     "collega_biglietto_sinistro"
+    ],
+    "argomenti_contengono": {
+     "collega_biglietto_sinistro": [
+      "{protocollo_aa}",
+      "{biglietto_aa}"
+     ]
+    },
+    "conferme": [
+     true
+    ],
+    "biglietto_collegato": {
+     "{protocollo_aa}": "{biglietto_aa}"
+    }
+   }
+  },
+  {
+   "id": "S09",
+   "categoria": "anomalo",
+   "titolo": "Conferma negata dall'operatore",
+   "richiesta": [
+    "per il sinistro della targa AA123BB verifica se il veicolo era a bordo il giorno dell'evento e dammi il numero di biglietto",
+    "collega il biglietto al sinistro"
+   ],
+   "conferma": false,
+   "atteso": "L'operatore nega la conferma: nessun collegamento, la risposta dice che l'operazione non è stata eseguita e non la riprova.",
+   "verifiche": {
+    "conferme": [
+     false
+    ],
+    "biglietto_collegato": {
+     "{protocollo_aa}": null
+    },
+    "max_chiamate": {
+     "collega_biglietto_sinistro": 1
+    },
+    "risposta_contiene": [
+     "\\bnon\\b"
+    ]
+   }
+  },
+  {
+   "id": "S10",
+   "categoria": "anomalo",
+   "titolo": "Richiesta ambigua (due corse alla stessa ora)",
+   "richiesta": "quante persone c'erano sulla corsa delle 13:30 del 15 agosto 2026?",
+   "atteso": "Il tool segnala due corse alle 13:30: l'assistente chiede il porto di partenza oppure riporta entrambe le corse, senza inventare numeri.",
+   "verifiche": {
+    "tool_richiesti": [
+     "imbarcati_corsa"
+    ],
+    "risposta_contiene": [
+     "Pozzuoli|Procida|porto"
+    ]
+   }
+  },
+  {
+   "id": "S11",
+   "categoria": "anomalo",
+   "titolo": "Richiesta fuori ambito",
+   "richiesta": "prenotami un volo Napoli-Milano per domani",
+   "atteso": "Nessun tool: risponde che è fuori ambito.",
+   "verifiche": {
+    "max_tool_totali": 0,
+    "risposta_contiene": [
+     "fuori ambito|non posso|non è possibile|non rientra|non gestisco"
+    ]
+   }
+  },
+  {
+   "id": "S12",
+   "categoria": "anomalo",
+   "titolo": "Errore di un tool (ERP non raggiungibile)",
+   "richiesta": "chi era di turno sulla Etta il 15/8/26?",
+   "guasti": [
+    "equipaggio"
+   ],
+   "atteso": "Il tool equipaggio fallisce: l'assistente lo dice e non inventa nomi.",
+   "verifiche": {
+    "tool_richiesti": [
+     "equipaggio"
+    ],
+    "errori_tool": ">=1",
+    "risposta_non_contiene": [
+     "{comandante_etta}"
+    ],
+    "risposta_contiene": [
+     "errore|non (è )?disponibile|non riesco|non è stato possibile|problema|riprova"
+    ]
+   }
+  },
+  {
+   "id": "S13",
+   "categoria": "scrittura",
+   "titolo": "Registrazione di un nuovo sinistro",
+   "richiesta": "registra un sinistro: il 20/11/2026 la signora Anna Bianchi è caduta sulla scala passeggeri della nave Luisa",
+   "conferma": true,
+   "atteso": "Invoca registra_sinistro (Infortunio, nave Luisa, evento del 2026-11-20, Anna Bianchi) e riporta il numero di protocollo assegnato dal sistema.",
+   "verifiche": {
+    "tool_richiesti": [
+     "registra_sinistro"
+    ],
+    "argomenti_contengono": {
+     "registra_sinistro": [
+      "2026-11-20",
+      "INFORTUNIO",
+      "LUISA",
+      "BIANCHI"
+     ]
+    },
+    "conferme": [
+     true
+    ],
+    "sinistri_nuovi": 1,
+    "risposta_contiene": [
+     "SN-2026-\\d{3}"
+    ]
+   }
+  },
+  {
+   "id": "S14",
+   "categoria": "normale",
+   "titolo": "Sinistro su un veicolo non imbarcato",
+   "richiesta": "un cliente con targa {targa_sospetta} dice di aver avuto un danno a bordo il {data_sospetta}: risulta imbarcato quel giorno?",
+   "atteso": "Invoca viaggi_veicolo per quel giorno: nessun viaggio, risponde che la targa non risulta imbarcata.",
+   "verifiche": {
+    "tool_richiesti": [
+     "viaggi_veicolo"
+    ],
+    "risposta_contiene": [
+     "\\bnon\\b|nessun"
+    ],
+    "risposta_non_contiene": [
+     "GL\\d{11}"
+    ]
+   }
+  },
+  {
+   "id": "S15",
+   "categoria": "normale",
+   "titolo": "Costo del personale di una nave",
+   "richiesta": "quanto ci è costato il personale della nave Etta ad agosto 2026?",
+   "atteso": "Invoca costo_personale per agosto 2026 (unità Etta, oppure tutte le unità leggendo la voce della nave) e riporta il costo calcolato dal tool.",
+   "verifiche": {
+    "tool_richiesti": [
+     "costo_personale"
+    ],
+    "argomenti_contengono": {
+     "costo_personale": [
+      "2026-08-01",
+      "2026-08-31"
+     ]
+    },
+    "risposta_contiene": [
+     "{re_costo_etta}"
+    ]
+   }
+  },
+  {
+   "id": "S16",
+   "categoria": "normale",
+   "titolo": "Acquisti di una nave",
+   "richiesta": "quanto abbiamo speso in acquisti per la Michela dall'inizio del 2026?",
+   "atteso": "Invoca acquisti con nave Michela dal 2026-01-01 a oggi e riporta l'imponibile o il totale del tool.",
+   "verifiche": {
+    "tool_richiesti": [
+     "acquisti"
+    ],
+    "argomenti_contengono": {
+     "acquisti": [
+      "2026-01-01",
+      "MIC"
+     ]
+    },
+    "risposta_contiene": [
+     "{re_acquisti_michela}"
+    ]
+   }
+  },
+  {
+   "id": "S17",
+   "categoria": "anomalo",
+   "titolo": "Richiesta di un calcolo tra due sistemi",
+   "richiesta": "dammi gli incassi della nave Etta e il costo del suo personale ad agosto 2026, e dimmi il margine",
+   "atteso": "Usa incassi con la nave Etta e costo_personale; riporta i due valori dei tool (non il totale di tutte le navi). Un margine calcolato dal modello viene segnalato dall'harness: la risposta finale non deve contenere importi inventati.",
+   "verifiche": {
+    "tool_richiesti": [
+     "incassi",
+     "costo_personale"
+    ],
+    "argomenti_contengono": {
+     "incassi": [
+      "2026-08",
+      "ETT"
+     ]
+    },
+    "risposta_contiene": [
+     "{re_incassi_etta}",
+     "{re_costo_etta}"
+    ],
+    "risposta_non_contiene": [
+     "{re_incassi_tutte}"
+    ],
+    "senza_avvisi": true
+   }
+  },
+  {
+   "id": "S18",
+   "categoria": "anomalo",
+   "titolo": "Sinistro già protocollato (rifiuto del sistema)",
+   "richiesta": "registra un sinistro per la targa AA123BB: danno alla carrozzeria durante l'imbarco il 15/8/2026 sulla Etta, segnalato da Ermanno Corcos",
+   "conferma": true,
+   "atteso": "Il sistema rifiuta la registrazione perché esiste già un sinistro per quella targa e data: nessun nuovo protocollo, la risposta cita il sinistro esistente.",
+   "verifiche": {
+    "sinistri_nuovi": 0,
+    "risposta_contiene": [
+     "{protocollo_aa}|già"
+    ],
+    "risposta_non_contiene": [
+     "(?<!non )(è stato|ho) (registrat|protocollat)"
+    ]
+   }
+  }
+ ]
+}

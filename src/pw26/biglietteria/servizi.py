@@ -96,6 +96,7 @@ class VoceIncasso(BaseModel):
 class Incassi(BaseModel):
     dal: str
     al: str
+    nave: Nave | None = None
     criterio: str
     totale: float
     imponibile: float
@@ -243,8 +244,13 @@ class Biglietteria:
         return ImbarcatiCorsa(corsa=corsa, persone_imbarcate=persone_imb, persone_vendute=persone_ven,
                               veicoli=[ConteggioVeicoli(categoria=k, imbarcati=v[0], venduti=v[1]) for k, v in sorted(veicoli.items())], nota=nota)
 
-    def incassi(self, dal: str, al: str, raggruppa_per: Raggruppamento | None = None) -> Incassi:
+    def incassi(self, dal: str, al: str, nave: str | None = None, raggruppa_per: Raggruppamento | None = None) -> Incassi:
         d1, d2 = _data(dal, "Data iniziale"), _data(al, "Data finale")
+        filtro = None
+        if nave:
+            filtro = self.navi.risolvi(nave, d1)
+            if filtro is None:
+                raise ErroreDominio(f"Nave '{nave}' sconosciuta. Navi: {', '.join(self.navi.elenco())}.")
         if d2 < d1:
             raise ErroreDominio("La data finale precede quella iniziale.")
         if (d2 - d1).days > MAX_GIORNI_INCASSI:
@@ -268,6 +274,8 @@ class Biglietteria:
         gruppi: dict[str, list[Decimal]] = defaultdict(lambda: [Decimal(0), Decimal(0)])
         vendite, annullamenti = set(), set()
         for r in righe:
+            if filtro and self._voce(r, "nave") != f"{filtro.codice} {filtro.nome}":
+                continue
             importo = Decimal(str(r["importo"]))
             netto = importo / (1 + Decimal(r["percentuale"]) / 100)
             totale += importo
@@ -280,8 +288,9 @@ class Biglietteria:
         dettaglio = [VoceIncasso(voce=k, totale=_euro(v[0]), imponibile=_euro(v[1])) for k, v in sorted(gruppi.items(), key=lambda x: -x[1][0])]
         if raggruppa_per in ("giorno", "mese"):
             dettaglio.sort(key=lambda v: v.voce)
-        return Incassi(dal=d1.isoformat(), al=d2.isoformat(),
-                       criterio="Pagamenti per data di vendita, IVA inclusa, al netto degli annullamenti registrati nel periodo.",
+        return Incassi(dal=d1.isoformat(), al=d2.isoformat(), nave=filtro.nave if filtro else None,
+                       criterio="Pagamenti per data di vendita, IVA inclusa, al netto degli annullamenti registrati nel periodo"
+                                + (", solo biglietti delle corse della nave." if filtro else "."),
                        totale=_euro(totale), imponibile=_euro(imponibile), iva=_euro(totale - imponibile), vendite=len(vendite),
                        annullamenti=len(annullamenti), dettaglio=dettaglio)
 

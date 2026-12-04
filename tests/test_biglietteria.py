@@ -52,7 +52,7 @@ def test_corsa_futura_non_ha_imbarcati(b: Biglietteria) -> None:
 
 
 def test_incassi_uguali_alla_somma_dei_pagamenti(b: Biglietteria, db_biglietteria: Path) -> None:
-    r = b.incassi("2026-08-01", "2026-08-31", "categoria")
+    r = b.incassi("2026-08-01", "2026-08-31", raggruppa_per="categoria")
     with sqlite3.connect(db_biglietteria) as c:
         atteso = c.execute("SELECT SUM(prezzo) FROM movimenti_biglietti_pagamenti WHERE data >= '2026-08-01' AND data < '2026-09-01'").fetchone()[0]
         storni = c.execute("SELECT COUNT(*) FROM movimenti_biglietti WHERE id_movimento_master IS NOT NULL AND data >= '2026-08-01' AND data < '2026-09-01'").fetchone()[0]
@@ -78,3 +78,11 @@ def test_confronto_stesse_date_anno_precedente(b: Biglietteria) -> None:
 def test_connessione_in_sola_lettura(b: Biglietteria) -> None:
     with pytest.raises(sqlite3.OperationalError, match="readonly"):
         b.db.execute("UPDATE targhe SET modello = 'x'")
+
+
+def test_incassi_di_una_nave_uguali_alla_voce_del_raggruppamento(b: Biglietteria) -> None:
+    per_nave = {v.voce: v.totale for v in b.incassi("2026-08-01", "2026-08-31", raggruppa_per="nave").dettaglio}
+    etta = b.incassi("2026-08-01", "2026-08-31", "M/N Etta")
+    assert etta.nave.codice == "ETT" and etta.totale == pytest.approx(per_nave["ETT Etta"], abs=0.01) and "nave" in etta.criterio
+    with pytest.raises(ErroreDominio, match="sconosciuta"):
+        b.incassi("2026-08-01", "2026-08-31", "Titanic")
