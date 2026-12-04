@@ -822,5 +822,5 @@ Siti consultati l'ultima volta il 30/11/2026.
 
 - **A.** Documentazione completa dei tool (`docs/tool.md`), generata dagli schemi effettivi dei due server.
 - **B.** Resoconto completo degli scenari: `docs/risultati/ollama_qwen3_4b-instruct.md` e, per il modello da 1,7B, `ollama_qwen3_1.7b_prima.md`, `ollama_qwen3_1.7b_intermedio.md` e `ollama_qwen3_1.7b.md` (esecuzione finale), con i log per scenario in `logs/scenari/`.
-- **C.** Repository del codice: [[DA COMPLETARE: URL del repository]], con README per installazione ed esecuzione.
+- **C.** Repository del codice: https://github.com/Bunz80/pw26-agente-mcp-v2, con README per installazione ed esecuzione.
 - **D.** Diagrammi UML ed ER con i sorgenti Mermaid (`docs/diagrammi/`).
