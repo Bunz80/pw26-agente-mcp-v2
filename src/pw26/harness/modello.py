@@ -191,12 +191,12 @@ def risposta(testo: str = "", *chiamate: tuple[str, dict[str, Any]], token: tupl
 def crea_fornitore(spec: str | None = None) -> FornitoreModello:
     """Crea il fornitore da una stringa 'tipo:modello' o dalla variabile PW26_MODELLO.
 
-    Esempi: 'ollama:qwen3:8b', 'openai:llama-3.3-70b-versatile' (con PW26_OPENAI_URL e PW26_OPENAI_KEY).
+    Esempi: 'ollama:qwen3:4b-instruct', 'openai:llama-3.3-70b-versatile' (con PW26_OPENAI_URL e PW26_OPENAI_KEY).
     """
-    spec = spec or os.environ.get("PW26_MODELLO", "ollama:qwen3:8b")
+    spec = spec or os.environ.get("PW26_MODELLO", "ollama:qwen3:4b-instruct")
     tipo, _, modello = spec.partition(":")
     if tipo == "ollama":
-        return OllamaFornitore(modello or "qwen3:8b", os.environ.get("PW26_OLLAMA_URL", "http://127.0.0.1:11434"),
+        return OllamaFornitore(modello or "qwen3:4b-instruct", os.environ.get("PW26_OLLAMA_URL", "http://127.0.0.1:11434"),
                                contesto=int(os.environ.get("PW26_CONTESTO", "8192")), pensa=os.environ.get("PW26_PENSA", "0") == "1")
     if tipo == "openai":
         url = os.environ.get("PW26_OPENAI_URL")

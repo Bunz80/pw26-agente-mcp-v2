@@ -65,7 +65,7 @@ class Turno(BaseModel):
     dipendente: str
     inizio: str | None
     fine: str | None
-    ore: float | None
+    durata: str | None  # "10 h 35 min": le ore decimali (10.58) vengono lette male dai modelli
     causale: str
 
 
@@ -130,6 +130,13 @@ def _periodo(dal: str, al: str) -> tuple[date, date]:
     if d2 < d1:
         raise ErroreDominio("La data finale precede quella iniziale.")
     return d1, d2
+
+
+def _durata(ore: float | None) -> str | None:
+    if ore is None:
+        return None
+    minuti = round(ore * 60)
+    return f"{minuti // 60} h {minuti % 60:02d} min"
 
 
 def notturne(inizio: datetime, fine: datetime) -> float:
@@ -280,7 +287,8 @@ class Erp:
         righe = self.db.execute(f"{self.SQL_TURNI} AND ws.work_unit_id = ? AND ws.shift_date = ? ORDER BY ws.time_start, q.id", (v.erp_id_unita, giorno.isoformat())).fetchall()
         if not righe:
             raise ErroreDominio(f"Nessun turno registrato per la M/N {v.nome} il {giorno.isoformat()}: la nave non era in servizio o i turni non sono stati inseriti.")
-        turno = lambda r: Turno(mansione=r["mansione"], dipendente=r["dipendente"], inizio=r["time_start"], fine=r["time_end"], ore=r["time_duration"], causale=r["causale"])  # noqa: E731
+        turno = lambda r: Turno(mansione=r["mansione"], dipendente=r["dipendente"], inizio=r["time_start"], fine=r["time_end"],
+                                 durata=_durata(r["time_duration"]), causale=r["causale"])  # noqa: E731
         return Equipaggio(nave=v.nave, data=giorno.isoformat(), in_servizio=[turno(r) for r in righe if not r["is_absence"]],
                           assenti=[turno(r) for r in righe if r["is_absence"]])
 
