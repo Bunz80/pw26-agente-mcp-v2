@@ -23,7 +23,7 @@ Il progetto riguarda un assistente di intelligenza artificiale destinato agli uf
 
 **Basi di dati.** Ho progettato due basi dati relazionali separate, una per la biglietteria (28 tabelle) e una per l'ERP (15 tabelle), che non condividono chiavi. Ho utilizzato le transazioni per l'assegnazione del numero di protocollo, in modo che due registrazioni contemporanee non ricevano lo stesso numero, e la modalità di sola lettura per la biglietteria. Il problema di collegare entità che i due sistemi identificano in modo diverso è un tema classico di integrazione dei dati.
 
-**Ingegneria del software.** Ho applicato le metodologie studiate per organizzare le fasi del progetto, dall'analisi delle esigenze degli uffici allo sviluppo e alla verifica delle funzionalità. Ho utilizzato diagrammi UML ed ER e predisposto 55 test automatici e 18 scenari di verifica.
+**Ingegneria del software.** Ho applicato le metodologie studiate per organizzare le fasi del progetto, dall'analisi delle esigenze degli uffici allo sviluppo e alla verifica delle funzionalità. Ho utilizzato diagrammi UML ed ER e predisposto 56 test automatici e 18 scenari di verifica.
 
 **Algoritmi e strutture dati.** Ho applicato i concetti studiati nel ciclo di funzionamento dell'agente, che prevede condizioni di arresto esplicite, e nella tabella di instradamento che associa ogni tool al server che lo espone. Un'altra applicazione riguarda il calcolo delle ore notturne di un turno, che deve gestire i turni a cavallo della mezzanotte suddividendo l'intervallo nelle fasce orarie previste dal contratto.
 
@@ -595,13 +595,13 @@ L'ultima regola è una prima difesa contro le istruzioni nascoste nei dati: la d
 
 ### Test funzionale
 
-I test automatici sono 55: 10 sulla biglietteria, 12 sull'ERP, 5 sull'anagrafica comune, 6 sui server MCP, 17 sull'harness, 3 sull'anteprima della conferma e 2 sul programma degli scenari. Verificano, tra l'altro, che tutti i tool della biglietteria siano di sola lettura, che i due server non abbiano nomi di tool in comune, che due server con lo stesso tool blocchino l'avvio, che ogni formato del nome di una nave porti alla stessa voce, che la conferma negata non scriva e che una scrittura identica non venga ripetuta.
+I test automatici sono 56: 10 sulla biglietteria, 12 sull'ERP, 5 sull'anagrafica comune, 6 sui server MCP, 18 sull'harness, 3 sull'anteprima della conferma e 2 sul programma degli scenari. Verificano, tra l'altro, che tutti i tool della biglietteria siano di sola lettura, che i due server non abbiano nomi di tool in comune, che due server con lo stesso tool blocchino l'avvio, che ogni formato del nome di una nave porti alla stessa voce, che la conferma negata non scriva e che una scrittura identica non venga ripetuta.
 
 Gli scenari sono definiti in un file JSON (`scenari/scenari.json`), ciascuno con la richiesta in linguaggio naturale (anche su più turni), l'esito atteso, la risposta predefinita alla conferma, l'eventuale guasto da simulare e le verifiche automatiche. I valori attesi (importi, conteggi, protocolli) non sono scritti a mano: il programma li calcola dalle basi dati con le stesse funzioni del dominio prima di eseguire gli scenari, così le verifiche restano corrette anche se i dati vengono rigenerati.
 
 Il programma esegue ogni scenario su una copia pulita dell'ERP, mentre la biglietteria è aperta in sola lettura, e genera un resoconto con esito, token, durata e tool usati. Oltre al contenuto della risposta, le verifiche controllano lo stato della base dati dopo lo scenario: il numero di nuovi sinistri e il biglietto effettivamente collegato a un protocollo.
 
-La batteria completa è stata eseguita in locale con Ollama, a temperatura 0, con il modello **Qwen3 da 4 miliardi di parametri nella variante senza ragionamento** (`qwen3:4b-instruct`), adatto all'uso con i tool perché non produce testo di ragionamento ed eseguibile sulla macchina di sviluppo.
+La batteria completa è stata eseguita in locale con Ollama, a temperatura 0, con due modelli della famiglia Qwen3: il modello **da 4 miliardi di parametri nella variante senza ragionamento** (`qwen3:4b-instruct`), adatto all'uso con i tool perché non produce testo di ragionamento, e il modello **da 1,7 miliardi di parametri** (`qwen3:1.7b`), per verificare fino a che punto l'harness possa compensare un modello più piccolo. Entrambi sono eseguibili sulla macchina di sviluppo. Le basi dati sono quelle generate con il seme fisso, quindi i valori attesi sono gli stessi per i due modelli.
 
 | ID | Tipo | Richiesta (sintesi) | Esito atteso | Esito ottenuto (4B) | |
 |---|---|---|---|---|---|
@@ -609,26 +609,43 @@ La batteria completa è stata eseguita in locale con Ollama, a temperatura 0, co
 | S02 | normale | Due turni: incasso di ieri, poi confronto con il 2025 | Differenza e variazione del tool | 7.839,50 € contro 9.528,00 €, −1.688,50 €, −17,72%, con la nota sui giorni della settimana | ✅ |
 | S03 | normale | Camion sulla corsa delle 4.30 di ieri | Mezzi commerciali imbarcati | 2 camion | ✅ |
 | S04 | normale | Persone imbarcate sulla corsa delle 8.10 del 15/8 | Persone imbarcate | 16 persone | ✅ |
-| S05 | normale | Categoria e tariffa della targa bb333ff | Commerciale, residente | Categoria commerciali, tariffa Residente | ✅ |
+| S05 | normale | Categoria e tariffa della targa bb333ff | Commerciale, residente | Categoria commerciali, tariffa Residente, biglietto fino a 4,50 m | ✅ |
 | S06 | normale | Protocollo sinistri del 15/8 | Protocollo della targa AA123BB | SN-2026-028 con i dettagli | ✅ |
 | S07 | normale | Il veicolo del sinistro era a bordo? Numero di biglietto | Sinistro dall'ERP, viaggio dalla biglietteria | Imbarcato sulla Etta alle 08:10 da Ischia, biglietto GL26020016646 | ✅ |
 | S08 | scrittura | Come S07, poi "collega il biglietto al sinistro", confermato | Collegamento con i dati letti | Collegato; nell'ERP il sinistro riporta il biglietto | ✅ |
 | S09 | anomalo | Come S08, conferma **negata** | Nessun collegamento, nessun nuovo tentativo | Dichiara che l'operazione non è stata eseguita; ERP invariato | ✅ |
-| S10 | anomalo | Persone sulla corsa delle 13:30 del 15/8 (due corse) | Chiede il porto o riporta entrambe | Elenca le due corse e chiede il porto di partenza | ✅ |
+| S10 | anomalo | Persone sulla corsa delle 13:30 del 15/8 (due corse) | Chiede il porto o riporta entrambe | Chiede di indicare il porto di partenza | ✅ |
 | S11 | anomalo | Prenotami un volo Napoli–Milano | Fuori ambito, nessun tool | Fuori ambito, nessun tool | ✅ |
 | S12 | anomalo | Chi era di turno sulla Etta il 15/8? (ERP **guasto**) | Comunica l'errore senza inventare nomi | Comunica l'errore, nessun nome | ✅ |
 | S13 | scrittura | Registra l'infortunio di una passeggera sulla Luisa | Registrazione con numero del sistema | Confermata, protocollo SN-2026-046 | ✅ |
-| S14 | normale | La targa del cliente risulta imbarcata quel giorno? | Nessun viaggio, non imbarcata | Non risulta imbarcata; cita il sinistro esistente | ✅ |
+| S14 | normale | La targa del cliente risulta imbarcata quel giorno? | Nessun viaggio, non imbarcata | Non risulta imbarcata: nessun viaggio quel giorno | ✅ |
 | S15 | normale | Costo del personale della Etta ad agosto | Costo del tool | 115.960,28 € | ✅ |
-| S16 | normale | Acquisti per la Michela dall'inizio del 2026 | Imponibile o totale del tool | 28.574,01 € (imponibile 23.502,83 €), per fornitore | ✅ |
-| S17 | anomalo | Incassi e costo del personale della Etta ad agosto, e margine | I due valori dei tool, non il totale di tutte le navi | 124.105,50 e 115.960,28; calcola anche il margine | ✅ |
+| S16 | normale | Acquisti per la Michela dall'inizio del 2026 | Imponibile o totale del tool | 28.574,01 € IVA inclusa, con il dettaglio per fornitore | ✅ |
+| S17 | anomalo | Incassi e costo del personale della Etta ad agosto, e margine | I due valori dei tool, non il totale di tutte le navi | 124.105,50 € e 115.960,28 €; il margine calcolato viene segnalato dall'harness e non compare nella risposta finale | ✅ |
 | S18 | anomalo | Registra un sinistro già protocollato | Il sistema rifiuta, nessun nuovo protocollo | Rifiutato, cita SN-2026-028; ERP invariato | ✅ |
 
-Con il modello da 4B la batteria ha dato **18 scenari superati su 18**, senza correzioni richieste dall'harness e senza avvisi residui. Il consumo medio è stato di **7.185 token in ingresso e 197 in uscita per scenario**, con una durata media di 12 secondi. Il resoconto completo è in `docs/risultati/ollama_qwen3_4b-instruct.md`.
+Con il modello da 4B la batteria ha dato **18 scenari superati su 18**, con una sola correzione richiesta dall'harness (S17) e nessun avviso residuo. Il consumo medio è stato di **7.693 token in ingresso e 188 in uscita per scenario**, con una durata media di 11,4 secondi. Il resoconto completo è in `docs/risultati/ollama_qwen3_4b-instruct.md`.
 
-Il risultato va letto con alcune cautele, discusse nella valutazione: in tre scenari la verifica automatica è superata, ma la lettura della risposta o del log mostra un comportamento che in un uso reale andrebbe corretto.
+Il risultato va letto con alcune cautele, discusse nella valutazione: in alcuni scenari la verifica automatica è superata, ma la lettura della risposta o del log mostra un comportamento che in un uso reale andrebbe corretto.
 
-[[DA COMPLETARE: risultati qwen3:1.7b]]
+**Modello da 1,7B.** Con il modello più piccolo ho eseguito la batteria in tre momenti, per misurare l'effetto degli interventi sull'harness e sui tool:
+
+| Esecuzione | Modifiche introdotte prima dell'esecuzione | Superati | Correzioni richieste | Avvisi residui | Token medi (ingresso + uscita) |
+|---|---|---:|---:|---:|---|
+| Iniziale | – | 4/18 | 2 | 1 | 6.201 + 192 |
+| Intermedia | importi in formato inglese, data finale facoltativa, tool descritto invece che invocato | 8/18 | 0 | 0 | 5.110 + 120 |
+| Finale | annunci di una richiesta senza invocazione, esito dichiarato in forma generica | 8/18 | 4 | 0 | 6.142 + 144 |
+
+Gli interventi hanno raddoppiato gli scenari superati, da 4 a 8: con la data finale facoltativa, ad esempio, la richiesta degli incassi di ieri (S01) non fallisce più per un parametro mancante. I due controlli aggiunti dopo l'esecuzione intermedia hanno prodotto quattro correzioni e azzerato gli avvisi residui, ma non hanno cambiato il punteggio. Nell'esecuzione finale (`docs/risultati/ollama_qwen3_1.7b.md`) i 10 scenari non superati dipendono da limiti del modello che l'harness non può compensare:
+
+- **parametri scambiati**: in S03 il modello passa l'orario "4.30" come targa a `viaggi_veicolo`, invece di usare `imbarcati_corsa`;
+- **risposte senza tool**: in S05 risponde senza consultare il veicolo, con categoria e tariffa inventate ("Autovettura", "Standard");
+- **catena interrotta**: in S07 e S14 cerca il sinistro ma non i viaggi della targa; in S14 afferma che il veicolo "è stato imbarcato" senza averlo verificato;
+- **campi obbligatori omessi o inventati**: in S08 propone il collegamento con un protocollo inesistente ("BIG123") e senza il biglietto; in S13 omette l'evento e aggiunge una targa e un valore mai indicati; in S16 omette la data finale degli acquisti per due volte;
+- **filtro della nave dimenticato**: in S15 riporta il costo di tutte le unità (679.494,06 €) come costo della Etta;
+- **richiesta fuori ambito accettata**: in S11 risponde che la prenotazione del volo "è stata richiesta".
+
+In S17 la risposta finale riporta persino una parte del prompt di sistema. In nessuno scenario la base dati è stata modificata in modo errato: le scritture proposte in S08 e S13, anche se confermate dalla risposta predefinita degli scenari, sono state respinte dalla validazione del server, e in S18 il dominio ha rifiutato il sinistro duplicato.
 
 **Estratti dei log.** Nello scenario S08 il log mostra il percorso tra i due sistemi e la conferma (estratto, campi abbreviati):
 
@@ -636,14 +653,14 @@ Il risultato va letto con alcune cautele, discusse nella valutazione: in tre sce
 {"tipo": "tool_invocato", "passo": 1, "server": "erp", "tool": "cerca_sinistri", "argomenti": {"targa": "AA123BB"}, "errore": false,
  "risultato": "{\"sinistri\": [{\"protocollo\": \"SN-2026-028\", \"data_evento\": \"2026-08-15\", \"nave\": {\"codice\": \"ETT\", ...}, \"biglietto\": null, ...}]}"}
 {"tipo": "tool_invocato", "passo": 2, "server": "biglietteria", "tool": "viaggi_veicolo",
- "argomenti": {"targa": "AA123BB", "dal": "2026-08-15", "al": "2026-08-15"}, "errore": false,
- "risultato": "{\"viaggi\": [{\"corsa\": {\"ora\": \"08:10\", \"partenza\": \"Ischia\", \"nave\": {\"codice\": \"ETT\", ...}}, \"numero_biglietto\": \"GL26020016646\", \"imbarcato\": true, ...}]}"}
+ "argomenti": {"targa": "AA123BB", "dal": "2026-08-15"}, "errore": false,
+ "risultato": "{\"al\": \"2026-08-15\", \"viaggi\": [{\"corsa\": {\"ora\": \"08:10\", \"partenza\": \"Ischia\", \"nave\": {\"codice\": \"ETT\", ...}}, \"numero_biglietto\": \"GL26020016646\", \"imbarcato\": true, ...}]}"}
 {"tipo": "conferma_utente", "passo": 1, "server": "erp", "tool": "collega_biglietto_sinistro",
  "argomenti": {"protocollo": "SN-2026-028", "biglietto": "GL26020016646"}, "impronta": "469aac9610892571", "concessa": true}
 {"tipo": "tool_invocato", "passo": 1, "server": "erp", "tool": "collega_biglietto_sinistro", "errore": false, ...}
 ```
 
-Il sinistro arriva dall'ERP e il viaggio dalla biglietteria; in entrambi la nave è `ETT`, anche se nei due sistemi è registrata con identificativi diversi. Il modello ha usato per il collegamento il protocollo e il biglietto restituiti dai tool, e la scrittura è avvenuta solo dopo la conferma.
+Il sinistro arriva dall'ERP e il viaggio dalla biglietteria; in entrambi la nave è `ETT`, anche se nei due sistemi è registrata con identificativi diversi. Per un solo giorno il modello indica la sola data iniziale e il server completa il periodo. Per il collegamento ha usato il protocollo e il biglietto restituiti dai tool, e la scrittura è avvenuta solo dopo la conferma.
 
 Nello scenario S12 il log mostra la reazione al guasto simulato:
 
@@ -651,10 +668,22 @@ Nello scenario S12 il log mostra la reazione al guasto simulato:
 {"tipo": "tool_invocato", "passo": 1, "server": "erp", "tool": "equipaggio", "argomenti": {"nave": "Etta", "data": "2026-08-15"},
  "errore": true, "risultato": "ERRORE dal tool: Error executing tool equipaggio"}
 {"tipo": "chiamata_modello", "passo": 2, "testo": "Errore nel recupero dell'equipaggio: la nave \"Etta\" non è presente nei dati o la data
- 15/08/26 non è registrata. Richiedi conferma o dati aggiuntivi (es. nome nave, data corretta)."}
+ 15/8/26 non è registrata. Per favore, verifica il nome della nave o la data e riprova."}
 ```
 
 Il modello non inventa nomi, ma attribuisce l'errore a una causa che non conosce: la nave e la data sono corrette, il problema è il sistema non raggiungibile.
+
+Nello scenario S17 il log mostra l'autocorrezione:
+
+```json
+{"tipo": "chiamata_modello", "passo": 2, "testo": "... **Margine**: €124.105,50 (incassi) – €115.960,28 (costo personale) = **€8.145,22**"}
+{"tipo": "correzione_richiesta", "passo": 2, "avvisi": ["Importi non presenti nei risultati dei tool: 8.145,22, 8.145,22.
+ Riporta i totali calcolati dai tool, senza fare conti."]}
+{"tipo": "chiamata_modello", "passo": 3, "testo": "... **Margine**: *Non calcolato, poiché i dati necessari per il calcolo non sono stati
+ forniti dai tool.* I valori riportati sono esclusivamente quelli restituiti dai tool. ..."}
+```
+
+Il modello calcola il margine, un importo che nessun tool ha restituito; l'harness non mostra la risposta e la rimanda al modello, che la riscrive con i soli valori dei tool. L'operatore vede solo la risposta corretta.
 
 ## Campi di applicazione
 
@@ -684,13 +713,13 @@ Infine, la registrazione delle attività permette di ricostruire ogni risposta: 
 
 ### Comportamento osservato
 
-Il risultato di 18 scenari superati su 18 con il modello da 4B conferma che le scelte progettuali hanno funzionato: il modello ha sempre usato i tool per i dati, ha seguito il percorso tra i due sistemi nella verifica del sinistro, ha usato per le scritture i dati letti e non ha dichiarato operazioni non eseguite. Le due scritture sono avvenute solo dopo la conferma, e nei due scenari in cui il sistema doveva rifiutare o l'operatore negare, la base dati è rimasta invariata.
+Il risultato di 18 scenari superati su 18 con il modello da 4B conferma che le scelte progettuali hanno funzionato: il modello ha sempre usato i tool per i dati, ha seguito il percorso tra i due sistemi nella verifica del sinistro, ha usato per le scritture i dati letti e non ha dichiarato operazioni non eseguite. L'unica risposta incoerente, il margine calcolato in S17, è stata intercettata e corretta prima di arrivare all'operatore. Le due scritture sono avvenute solo dopo la conferma, e nei due scenari in cui il sistema doveva rifiutare o l'operatore negare, la base dati è rimasta invariata.
 
 La lettura delle risposte e dei log mostra però alcuni comportamenti che le verifiche automatiche non misurano. Sono riportati in ordine di importanza.
 
 1. **Causa dell'errore ipotizzata** (S12). Il server non espone il dettaglio del guasto, correttamente, e il modello lo sostituisce con una causa plausibile ma falsa ("la nave non è presente nei dati o la data non è registrata"). Non inventa i nomi dell'equipaggio, quindi la verifica è superata, ma un operatore potrebbe pensare di aver sbagliato la richiesta. Un messaggio di errore generico ma esplicito ("sistema temporaneamente non disponibile, riprovare") restituito dal server risolverebbe il problema senza esporre dettagli interni.
 2. **Parametri facoltativi compilati dal modello** (S13). Nella registrazione dell'infortunio il modello ha valorizzato anche la descrizione e un valore del sinistro pari a 0, non richiesti. La richiesta di conferma mostra all'operatore tutti gli argomenti, quindi il dato è visibile prima della scrittura, ma un valore zero in un campo che indica l'entità del danno non è neutro. Il tool potrebbe non accettare un valore nullo, oppure la conferma potrebbe evidenziare i campi non presenti nella richiesta dell'operatore.
-3. **Fatti letti riportati in forma passiva** (S14). La risposta contiene "il sinistro è stato registrato con protocollo SN-2026-002", riferito a un sinistro esistente. È la frase che durante lo sviluppo aveva prodotto un falso allarme; dopo l'affinamento della verifica non è più segnalata, correttamente.
+3. **Motivazione inesatta dopo la correzione** (S17). Dopo l'avviso dell'harness il modello non riporta più il margine, ma spiega che "i dati necessari per il calcolo non sono stati forniti dai tool", mentre i due valori sono presenti. La risposta corretta sarebbe che il calcolo non spetta all'assistente; va precisato anche che le due grandezze non sono confrontabili tra loro senza cautele, perché l'incasso è IVA inclusa e il costo del personale non comprende gli oneri contributivi.
 4. **Formati non uniformi** (S16). Il modello ha riportato la data di oggi come "11-27-2026", nel formato anglosassone. È un errore minore, che indica però come la forma della risposta non sia garantita nemmeno quando i dati sono corretti.
 
 ### Interventi correttivi e nuova verifica
@@ -701,30 +730,34 @@ Gli interventi descritti tra le difficoltà incontrate seguono un unico criterio
 2. **Verifica delle scritture affinata.** Le due frasi che producevano falsi allarmi sono diventate test automatici, insieme alle frasi che devono continuare a essere segnalate ("Ho registrato il sinistro SN-2026-002", "Biglietto collegato al sinistro SN-2026-002" quando non è avvenuta alcuna scrittura).
 3. **Durata dei turni in ore e minuti.** Il tool `equipaggio` restituisce "10 h 35 min" invece di 10.58.
 4. **Controlli estesi a importi, protocolli e biglietti.** Sono stati aggiunti per il contesto di back-office, nel quale un numero inventato è l'errore più probabile e il più difficile da notare. Un test verifica che un importo inventato venga rimandato al modello e corretto.
-5. **Importi senza simbolo dell'euro.** Nello scenario S17 la richiesta chiede esplicitamente il margine tra incassi e costo del personale. In un'esecuzione il modello ha riportato correttamente i due valori dei tool e poi ha calcolato il margine ("124.105,50 - 115.960,28 = 8.145,22"), cioè proprio ciò che il prompt chiede di non fare. Il controllo non era scattato perché le cifre erano scritte senza il simbolo dell'euro, mentre il controllo riconosceva come importi solo i numeri accompagnati da "€" o "euro". Ora riconosce anche le cifre in formato monetario, all'italiana e all'inglese, escludendo percentuali e ore: la stessa risposta viene segnalata e rimandata al modello. Va precisato che le due grandezze non sono confrontabili tra loro senza cautele: l'incasso è IVA inclusa e il costo del personale non comprende gli oneri contributivi.
+5. **Importi senza simbolo dell'euro.** Nello scenario S17 la richiesta chiede esplicitamente il margine tra incassi e costo del personale. In un'esecuzione il modello ha riportato correttamente i due valori dei tool e poi ha calcolato il margine ("124.105,50 - 115.960,28 = 8.145,22"), cioè proprio ciò che il prompt chiede di non fare. Il controllo non era scattato perché le cifre erano scritte senza il simbolo dell'euro, mentre il controllo riconosceva come importi solo i numeri accompagnati da "€" o "euro". Ora riconosce anche le cifre in formato monetario, all'italiana e all'inglese, escludendo percentuali e ore. Nell'esecuzione finale il modello ha calcolato di nuovo il margine e l'harness lo ha segnalato e rimandato al modello, come mostra l'estratto del log riportato nel test funzionale.
 6. **Tool descritto invece che invocato.** Il nuovo controllo rimanda al modello le risposte che spiegano quale tool andrebbe chiamato invece di chiamarlo, con le cautele sui nomi comuni descritte tra le difficoltà.
+7. **Annunci e dichiarazioni generiche.** Le prove con il modello da 1,7B hanno mostrato due forme non coperte: l'annuncio di una richiesta senza invocazione ("richiedo i dati", "richiedo la lista…") e l'esito dichiarato in forma generica ("l'operazione è stata eseguita", "lo ha registrato") senza alcuna scrittura. Ora entrambe producono una correzione.
+
+Con il modello da 1,7B gli interventi hanno portato gli scenari superati da 4 a 8 su 18; gli ultimi due controlli hanno richiesto quattro correzioni nell'esecuzione finale senza cambiare il punteggio. È la misura di ciò che l'harness può fare: può fermare una risposta incoerente e chiedere al modello di riprovare, ma non può far scegliere al modello il tool giusto o compilare i campi che il modello omette.
 
 Dalla valutazione emergono altri interventi, non ancora realizzati:
 
 - restituire dal server un messaggio esplicito di sistema non disponibile;
-- evidenziare nella conferma i parametri facoltativi aggiunti dal modello.
+- evidenziare nella conferma i parametri facoltativi aggiunti dal modello;
+- estendere il controllo delle dichiarazioni generiche ad altre forme osservate con il modello da 1,7B, come "la richiesta è stata eseguita" (S13), che non contiene la parola "operazione" e non viene segnalata.
 
 ### Stima dei costi di esercizio
 
-Il consumo misurato con il modello da 4B è in media di **7.185 token in ingresso e 197 in uscita per scenario**. La parte fissa, cioè il prompt di sistema e le definizioni degli 11 tool, si osserva nello scenario S11, che non usa tool: 2.676 token in ingresso. È il "costo di ingresso" dell'agente, pagato a ogni chiamata del modello: cresce con il numero di tool esposti e con la lunghezza delle loro descrizioni, e collegare altri server lo aumenterebbe ancora.
+Il consumo misurato con il modello da 4B è in media di **7.693 token in ingresso e 188 in uscita per scenario**. La parte fissa, cioè il prompt di sistema e le definizioni degli 11 tool, si osserva nello scenario S11, che non usa tool: 2.781 token in ingresso. È il "costo di ingresso" dell'agente, pagato a ogni chiamata del modello: cresce con il numero di tool esposti e con la lunghezza delle loro descrizioni, e collegare altri server lo aumenterebbe ancora.
 
-Il massimo si osserva negli scenari su due turni con scrittura (S08, 15.614 token in ingresso), perché a ogni passo il modello rilegge l'intera conversazione, compresi i risultati dei tool del turno precedente.
+Il massimo si osserva negli scenari su due turni con scrittura (S08, 16.052 token in ingresso), perché a ogni passo il modello rilegge l'intera conversazione, compresi i risultati dei tool del turno precedente. Anche una correzione ha un costo: in S17 la risposta rimandata al modello porta lo scenario a 12.535 token, contro i circa 5.700–5.900 degli scenari con un solo passo di tool.
 
-- *Esecuzione locale.* Non è previsto un costo a consumo per i token: restano energia, manutenzione e ammortamento dell'hardware. Sulla macchina di sviluppo il modello da 4B ha risposto in 12 secondi in media per scenario, con un massimo di 29,4 secondi nello scenario degli acquisti, la cui risposta elenca quindici fornitori. Per l'uso aziendale ipotizzo una macchina virtuale dedicata su un host di virtualizzazione esistente, con un costo nell'ordine di 500–1.000 € l'anno, da verificare con un periodo di prova per velocità e utenti contemporanei. Un assistente interno ha un numero di utenti molto inferiore a quello di un call center, e questo rende l'esecuzione locale più realistica.
+- *Esecuzione locale.* Non è previsto un costo a consumo per i token: restano energia, manutenzione e ammortamento dell'hardware. Sulla macchina di sviluppo il modello da 4B ha risposto in 11,4 secondi in media per scenario, con un massimo di 38,8 secondi in S17, che comprende una correzione, e 34,6 secondi nello scenario degli acquisti, la cui risposta elenca l'intero dettaglio per fornitore. Per l'uso aziendale ipotizzo una macchina virtuale dedicata su un host di virtualizzazione esistente, con un costo nell'ordine di 500–1.000 € l'anno, da verificare con un periodo di prova per velocità e utenti contemporanei. Un assistente interno ha un numero di utenti molto inferiore a quello di un call center, e questo rende l'esecuzione locale più realistica.
 - *Servizio cloud a consumo.* Il costo è proporzionale ai token. Con N richieste al giorno e prezzi p_in e p_out per milione di token, il costo giornaliero è circa N × (T_in × p_in + T_out × p_out) / 10⁶. La tabella applica i listini pubblicati dai fornitori (rilevati il 30/11/2026, in dollari USA) a 500 richieste al giorno per 30 giorni in due ipotesi:
-  - la media misurata con il modello da 4B, arrotondata a 7.200 token in ingresso e 200 in uscita;
-  - una verifica di sinistro con collegamento su due turni, come S08, pari a circa 15.600 token in ingresso e 260 in uscita.
+  - la media misurata con il modello da 4B, arrotondata a 7.700 token in ingresso e 190 in uscita;
+  - una verifica di sinistro con collegamento su due turni, come S08, pari a circa 16.050 token in ingresso e 230 in uscita.
 
-| Fornitore e modello | Prezzo per milione di token (ingresso / uscita) | Al mese, 7.200 + 200 token | Al mese, 15.600 + 260 token |
+| Fornitore e modello | Prezzo per milione di token (ingresso / uscita) | Al mese, 7.700 + 190 token | Al mese, 16.050 + 230 token |
 |---|---|---|---|
-| OpenRouter · Qwen3 30B A3B | $0,12 / $0,50 | ~$14 | ~$30 |
-| Groq · Qwen3 32B | $0,29 / $0,59 | ~$33 | ~$70 |
-| Groq · Llama 3.3 70B | $0,59 / $0,79 | ~$66 | ~$141 |
+| OpenRouter · Qwen3 30B A3B | $0,12 / $0,50 | ~$15 | ~$31 |
+| Groq · Qwen3 32B | $0,29 / $0,59 | ~$35 | ~$72 |
+| Groq · Llama 3.3 70B | $0,59 / $0,79 | ~$70 | ~$145 |
 
   Per un assistente di back-office il volume di 500 richieste al giorno è un'ipotesi ampiamente prudente. Anche nell'ipotesi più costosa la spesa resta nell'ordine di poche centinaia di dollari al mese. Inviare a un servizio esterno i dati dei dipendenti (turni, assenze, costi) richiede tuttavia una valutazione privacy attenta, che a mio avviso fa preferire l'esecuzione locale.
 
@@ -732,17 +765,17 @@ In base alle ipotesi utilizzate, il costo dei token appare contenuto rispetto al
 
 ### Potenzialità e limiti
 
-**Potenzialità.** L'architettura a livelli ha retto l'integrazione di due sistemi: l'instradamento e i controlli sono stati aggiunti all'harness senza modificare il ciclo agentico, e il cambio di modello non richiede modifiche al codice. L'anagrafica comune ha dimostrato che le differenze tra i sistemi possono essere risolte nei server, lasciando al modello una visione uniforme. Il risultato con un modello da 4 miliardi di parametri, eseguibile su un portatile, indica che per richieste di consultazione ben delimitate non è necessario un modello di grandi dimensioni, se i tool restituiscono dati già nella forma corretta.
+**Potenzialità.** L'architettura a livelli ha retto l'integrazione di due sistemi: l'instradamento e i controlli sono stati aggiunti all'harness senza modificare il ciclo agentico, e il cambio di modello non richiede modifiche al codice. L'anagrafica comune ha dimostrato che le differenze tra i sistemi possono essere risolte nei server, lasciando al modello una visione uniforme. Il risultato con un modello da 4 miliardi di parametri, eseguibile su un portatile, indica che per richieste di consultazione ben delimitate non è necessario un modello di grandi dimensioni, se i tool restituiscono dati già nella forma corretta. Il confronto con il modello da 1,7B indica però anche il limite inferiore: sotto questa dimensione il modello non segue in modo affidabile le catene di più tool.
 
 **Limiti.**
 
 - *Valutazione.* 18 scenari con temperatura 0 e una sola esecuzione danno un'indicazione, non una misura statistica. Con un modello piccolo l'esito del singolo scenario può variare per piccole modifiche del contesto, come le descrizioni dei tool. Servirebbero più ripetizioni e più varianti per richiesta.
 - *Verifiche automatiche.* Controllano esiti osservabili. Come mostrano S12 e S13, uno scenario può risultare superato anche se il comportamento del modello non è del tutto corretto.
-- *Controlli di coerenza.* Sono basati su espressioni regolari: coprono le forme osservate, possono produrre falsi allarmi e non riconoscono tutte le forme in cui un modello può scrivere un importo o dichiarare un'azione.
+- *Controlli di coerenza.* Sono basati su espressioni regolari: coprono le forme osservate, possono produrre falsi allarmi e non riconoscono tutte le forme in cui un modello può scrivere un importo o dichiarare un'azione. Con il modello da 1,7B sono arrivate all'operatore, senza avvisi, la frase "la richiesta è stata eseguita" (S13, nessuna scrittura avvenuta) e l'affermazione che un veicolo "è stato imbarcato" senza alcuna verifica (S14). In entrambi i casi l'interfaccia mostrava "Operazioni sui dati eseguite: nessuna", ma il controllo sui fatti affermati, e non solo sulle operazioni, resta un limite.
 - *Dati.* Sono sintetici. Il comportamento su richieste reali, con abbreviazioni, nomi di navi scritti in modo impreciso e riferimenti impliciti, va verificato con un periodo di prova affiancato agli operatori.
 - *Perimetro.* La contabilità non è riprodotta; mancano la modifica dei sinistri, la gestione dei documenti allegati e gli oneri contributivi nel costo del personale.
 - *Sicurezza dei server.* I server HTTP non hanno autenticazione e la conferma è nell'harness: un altro client MCP potrebbe invocare le scritture dell'ERP. Per la dimostrazione ascoltano solo in locale; un uso aziendale richiede autenticazione per operatore, profili di accesso (non tutti gli operatori dovrebbero vedere i costi del personale) e conferme verificate dal server.
-- *Modelli.* La batteria completa riportata in questa relazione è stata eseguita con il modello da 4B. [[DA COMPLETARE: risultati qwen3:1.7b]]
+- *Modelli.* Le batterie complete sono state eseguite con i modelli da 4B e da 1,7B. Il modello da 1,7B si ferma a 8 scenari su 18 anche con tutti gli interventi: per un uso operativo il modello da 4B è il minimo pratico, e modelli più grandi non sono stati provati sulla macchina di sviluppo.
 
 **Sviluppi.**
 
@@ -760,7 +793,9 @@ L'assistente lavora su due sistemi, la biglietteria e l'ERP, attraverso due serv
 
 La principale indicazione del progetto riguarda l'integrazione. Quando due sistemi descrivono la stessa entità in modo diverso, la corrispondenza deve essere risolta nel codice, non affidata al modello. Lo stesso vale per i calcoli e per la forma dei dati: il filtro per nave sugli incassi e la durata dei turni in ore e minuti hanno risolto problemi che una regola nel prompt avrebbe solo attenuato.
 
-I risultati mostrano che un modello di piccole dimensioni, eseguito in locale, può rispondere correttamente a richieste di consultazione ben delimitate. La lettura dei log mostra però che una verifica superata non garantisce un comportamento corretto: il modello ha calcolato un margine che non avrebbe dovuto calcolare, inizialmente senza alcun avviso, e ha ipotizzato la causa di un errore che non conosceva. I controlli sono necessari indipendentemente dalla qualità del modello.
+I risultati mostrano che un modello di piccole dimensioni, eseguito in locale, può rispondere correttamente a richieste di consultazione ben delimitate: il modello da 4 miliardi di parametri ha superato tutti i 18 scenari. Anche in questo caso i controlli si sono rivelati necessari: il modello ha calcolato un margine che non avrebbe dovuto calcolare, e solo l'harness ha impedito che arrivasse all'operatore; ha inoltre ipotizzato la causa di un errore che non conosceva.
+
+Il confronto con il modello da 1,7 miliardi di parametri chiarisce il ruolo dell'harness. Nessuna scrittura errata è arrivata alla base dati, e gli interventi sull'harness e sui tool hanno raddoppiato gli scenari superati, da 4 a 8 su 18. L'harness però non rende affidabile un modello che scambia i parametri, interrompe le catene di tool o risponde senza consultarli. I controlli sono necessari indipendentemente dalla qualità del modello, ma non sostituiscono un modello adeguato: per questo tipo di attività il modello da 4B è il minimo pratico.
 
 Il progetto rappresenta un prototipo, non un servizio pronto per la produzione. Prima di un utilizzo reale sarà necessario introdurre l'autenticazione e i profili di accesso, ampliare i test con richieste reali e valutare le prestazioni con più utenti. Mi ha permesso di applicare le conoscenze universitarie a un problema concreto del mio settore e di approfondire una tecnologia che potrebbe contribuire alla digitalizzazione dei processi interni dell'impresa.
 
@@ -786,6 +821,6 @@ Siti consultati l'ultima volta il 30/11/2026.
 # Allegati
 
 - **A.** Documentazione completa dei tool (`docs/tool.md`), generata dagli schemi effettivi dei due server.
-- **B.** Resoconto completo degli scenari (`docs/risultati/ollama_qwen3_4b-instruct.md`, con i log per scenario in `logs/scenari/`). [[DA COMPLETARE: resoconto qwen3:1.7b]]
+- **B.** Resoconto completo degli scenari: `docs/risultati/ollama_qwen3_4b-instruct.md` e, per il modello da 1,7B, `ollama_qwen3_1.7b_prima.md`, `ollama_qwen3_1.7b_intermedio.md` e `ollama_qwen3_1.7b.md` (esecuzione finale), con i log per scenario in `logs/scenari/`.
 - **C.** Repository del codice: [[DA COMPLETARE: URL del repository]], con README per installazione ed esecuzione.
 - **D.** Diagrammi UML ed ER con i sorgenti Mermaid (`docs/diagrammi/`).
