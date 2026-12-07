@@ -53,13 +53,13 @@ La conoscenza dei gestionali in uso nell'azienda presso cui lavoro mi ha permess
 
 | Fase | Attività | Impegno stimato |
 |---|---|---:|
-| 1 | Analisi delle esigenze di segreteria e amministrazione, scelta delle funzionalità | [[DA COMPLETARE: ore]] |
-| 2 | Basi dati sintetiche di biglietteria ed ERP, anagrafica comune delle navi | [[DA COMPLETARE: ore]] |
-| 3 | Due server MCP e adattamento dell'harness a più server, test automatici | [[DA COMPLETARE: ore]] |
-| 4 | Scenari, esecuzione delle batterie e correzioni | [[DA COMPLETARE: ore]] |
-| 5 | Documentazione dei tool, diagrammi UML ed ER | [[DA COMPLETARE: ore]] |
-| 6 | Stesura e revisione della relazione | [[DA COMPLETARE: ore]] |
-| | **Totale** | [[DA COMPLETARE: ore]] |
+| 1 | Analisi delle esigenze di segreteria e amministrazione, scelta delle funzionalità | 8 ore |
+| 2 | Basi dati sintetiche di biglietteria ed ERP, anagrafica comune delle navi | 6 ore |
+| 3 | Due server MCP e adattamento dell'harness a più server, test automatici | 8 ore |
+| 4 | Scenari, esecuzione delle batterie e correzioni | 6 ore |
+| 5 | Documentazione dei tool, diagrammi UML ed ER | 3 ore |
+| 6 | Stesura e revisione della relazione | 25 ore |
+| | **Totale** | **56 ore** |
 
 Le fasi 2, 3 e 4 corrispondono ai tre blocchi di modifiche registrati nel repository: backend sintetici e anagrafica comune; server MCP, harness con due server e test; scenari, documentazione dei tool, diagrammi e filtro per nave sugli incassi.
 
