@@ -1,4 +1,4 @@
-# PW 26 (v2) — Assistente AI di back-office su biglietteria ed ERP
+# PW 26 — Assistente AI di back-office su biglietteria ed ERP
 
 Project Work L-31 (Università Pegaso), Tema 1 – Traccia PW 26:
 *Integrazione di AI agent nel sistema informativo di un'impresa: server MCP e harness agentico.*
@@ -8,7 +8,7 @@ Tutti i dati sono **sintetici** (Faker, it_IT): nessun dato personale reale né 
 riferimento sono ripresi solo la struttura delle tabelle, le codifiche (causali dei turni, tipi di sinistro) e le regole
 di numerazione e di calcolo.
 
-La v2 sposta l'agente dalla prenotazione (v1) al **back-office interno**: segreteria e amministrazione interrogano in
+L'assistente lavora per il **back-office interno**: segreteria e amministrazione interrogano in
 linguaggio naturale i due sistemi principali dell'impresa, la **biglietteria** e l'**ERP** (turni, contratti, protocollo
 sinistri, acquisti), e possono registrare un sinistro o collegargli un biglietto.
 
@@ -45,6 +45,47 @@ uv run python -m pw26.biglietteria.genera     # data/biglietteria.db (~240.000 m
 uv run python -m pw26.erp.genera              # data/erp.db (turni dalle corse, sinistri dai viaggi reali)
 uv run pytest -q                              # test
 ```
+
+### Basi dati pronte (senza rigenerarle)
+
+Le due basi SQLite generate con il seme fisso sono pubblicate come allegato della release
+[`dati-sintetici`](https://github.com/Bunz80/pw26-agente-mcp-v2/releases/tag/dati-sintetici) (zip di circa 20 MB):
+
+```bash
+gh release download dati-sintetici -R Bunz80/pw26-agente-mcp-v2 -p pw26-basi-dati-sintetiche.zip
+unzip pw26-basi-dati-sintetiche.zip -d data/     # data/biglietteria.db (~100 MB) e data/erp.db (~7 MB)
+```
+
+| Base dati | Tabelle (nomi del gestionale di riferimento) | Righe principali |
+|---|---|---|
+| `biglietteria.db` | porti, tratte, navi e configurazioni, corse, listini (con lo storico dei prezzi), biglietti, IVA per tratta, clienti, targhe, `movimenti_biglietti` con dettagli e pagamenti | 28.890 corse 2025–2026, ~240.000 vendite, ~308.000 righe, ~29.000 targhe |
+| `erp.db` | `work_units`, `qualifications`, `users`, `agreements` e voci economiche, `work_codes`, `work_shifts`, `protocols` con contatore annuale, `company_customers`, `warehouses`, `orders`, `order_details` | 180 dipendenti, 61.208 turni, 95 sinistri, 439 ordini |
+
+### Provare i server MCP
+
+Con le basi dati in `data/`, i due server si possono provare con qualsiasi client MCP, senza l'harness.
+
+- **Claude Code**: il file `.mcp.json` nella radice del repository registra `golfo-biglietteria` e `golfo-erp`; basta aprire
+  il progetto e approvare i due server.
+- **MCP Inspector** (interfaccia web o riga di comando):
+
+  ```bash
+  npx @modelcontextprotocol/inspector uv run python -m pw26.mcp_server.erp          # interfaccia web
+  npx @modelcontextprotocol/inspector --cli uv run python -m pw26.mcp_server.erp \
+      --method tools/call --tool-name cerca_sinistri --tool-arg targa=AA123BB          # una chiamata
+  ```
+
+- **Claude Desktop** (`claude_desktop_config.json`), con il percorso del repository:
+
+  ```json
+  {"mcpServers": {
+    "golfo-biglietteria": {"command": "uv", "args": ["run", "--directory", "/percorso/pw26-agente-mcp-v2", "python", "-m", "pw26.mcp_server.biglietteria"]},
+    "golfo-erp": {"command": "uv", "args": ["run", "--directory", "/percorso/pw26-agente-mcp-v2", "python", "-m", "pw26.mcp_server.erp", "--sola-lettura"]}
+  }}
+  ```
+
+Un client generico non ha la conferma dell'operatore dell'harness: per provare le scritture conviene lavorare su una copia
+(`cp data/erp.db /tmp/erp.db` e `PW26_DB_ERP=/tmp/erp.db`) oppure avviare l'ERP con `--sola-lettura`.
 
 ### Server MCP
 

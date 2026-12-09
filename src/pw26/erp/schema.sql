@@ -1,4 +1,4 @@
--- ERP di Golfo Linee Marittime (v2): struttura ricalcata su un ERP aziendale reale (multi-azienda), limitata alle
+-- ERP di Golfo Linee Marittime: struttura ricalcata su un ERP aziendale reale (multi-azienda), limitata alle
 -- tabelle e alle colonne usate dal prototipo. Differenze volute rispetto al riferimento:
 -- - un'unica azienda: niente company_id;
 -- - nel protocollo dei sinistri custom_fields contiene anche la data dell'evento e il numero di biglietto, che nel

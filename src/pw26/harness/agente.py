@@ -75,7 +75,7 @@ ANNUNCIA_AZIONE = re.compile(r"\b(riprovo|ritento)\b|\brichiedo\s+(i|il|la|le|gl
                              r"|\b(procedo|vado a|sto per|adesso|ora)\b[^.\n]{0,40}\b(regist|protocoll|colleg|cerc|verific|invoc)\w*"
                              r"|\b(registro|protocollo|collego|verifico|cerco)\s+(ora|adesso|subito|il sinistro|il biglietto|i viaggi)", re.I)
 # "l'operazione è stata eseguita", "ha registrato": esito dichiarato in forma generica
-OPERAZIONE_ESEGUITA = re.compile(r"\boperazione\s+(è\s+stata\s+)?(eseguit|completat|conclus)\w*|\b(l'|lo\s+|la\s+)ha(nno)?\s+(registrat|protocollat|collegat)\w*", re.I)
+OPERAZIONE_ESEGUITA = re.compile(r"\b(operazione|richiesta|registrazione|procedura)\s+(è\s+stata\s+)?(eseguit|completat|conclus|evas|portat\w*\s+a\s+termine)\w*|\b(l'|lo\s+|la\s+)ha(nno)?\s+(registrat|protocollat|collegat)\w*", re.I)
 URL = re.compile(r"https?://[^\s)\]>\"']+", re.I)
 PROTOCOLLO = re.compile(r"\bSN-\d{4}-\d{3}\b", re.I)
 BIGLIETTO = re.compile(r"\bGL\d{11}\b", re.I)
@@ -180,6 +180,30 @@ def verifica_risposta(risposta: str, richiesta: str, risultati: list[str], scrit
     return avvisi
 
 
+PAROLA = re.compile(r"[a-zàèéìòù0-9]{4,}", re.I)
+
+
+def parametri_non_richiesti(argomenti: dict[str, Any], obbligatori: set[str], fonti: str) -> list[str]:
+    """Parametri facoltativi valorizzati dal modello che non trovano riscontro nelle richieste dell'operatore né nei dati letti:
+    un numero che non compare, un testo senza alcuna parola in comune. Sono mostrati all'operatore nella conferma."""
+    testo = fonti.lower()
+    numeri = {Decimal(n) for n in NUMERO_JSON.findall(fonti.replace(",", "."))}
+    sospetti = []
+    for nome, valore in argomenti.items():
+        if nome in obbligatori or valore is None or valore == "":
+            continue
+        if isinstance(valore, bool):
+            continue
+        if isinstance(valore, int | float):
+            if Decimal(str(valore)) not in numeri:
+                sospetti.append(nome)
+        elif isinstance(valore, str):
+            parole = PAROLA.findall(valore.lower())
+            if valore.lower() not in testo and not any(p in testo for p in parole):
+                sospetti.append(nome)
+    return sospetti
+
+
 def impronta_chiamata(nome: str, argomenti: dict[str, Any]) -> str:
     """Impronta di una chiamata (tool + parametri normalizzati): lega conferma, log ed esecuzione alla stessa operazione."""
     return hashlib.sha256(f"{nome}:{json.dumps(argomenti, sort_keys=True, ensure_ascii=False)}".encode()).hexdigest()[:16]
@@ -223,6 +247,7 @@ class Agente:
         self.tools: list[DefinizioneTool] = []
         self.instradamento: dict[str, str] = {}  # tool → nome del server che lo espone
         self.scrittura: set[str] = set()
+        self.obbligatori: dict[str, set[str]] = {}
         self.scritture_eseguite: set[str] = set()  # impronte delle scritture riuscite nella sessione (anti-duplicato)
         self.fonti_sessione: list[str] = []  # richieste e risultati dei turni precedenti (fonti dei controlli di coerenza)
         self.risultati_turno: list[str] = []
@@ -238,6 +263,7 @@ class Agente:
                     raise ErroreConfigurazione(f"Il tool '{t.name}' è esposto sia da '{self.instradamento[t.name]}' sia da '{nome_server}'.")
                 self.instradamento[t.name] = nome_server
                 self.tools.append(DefinizioneTool(t.name, t.description or "", t.input_schema))
+                self.obbligatori[t.name] = set(t.input_schema.get("required", []))
                 # chiusa per difetto: senza read_only_hint=True il tool è trattato come scrittura e richiede conferma
                 if not (t.annotations and t.annotations.read_only_hint is True):
                     self.scrittura.add(t.name)
@@ -263,8 +289,11 @@ class Agente:
                 self.registro.scrivi("scrittura_duplicata", passo=passo, server=server, tool=c.nome, argomenti=argomenti, impronta=impronta)
                 return (f"OPERAZIONE NON ESEGUITA: {c.nome} con questi parametri è già stato eseguito in questa sessione. "
                         "Non ripeterlo; usa il risultato precedente."), False
-            concessa = await self._chiedi_conferma(ChiamataTool(c.id, c.nome, copy.deepcopy(argomenti)))
-            self.registro.scrivi("conferma_utente", passo=passo, server=server, tool=c.nome, argomenti=argomenti, impronta=impronta, concessa=concessa)
+            richieste = [m.testo for m in self.messaggi if m.ruolo == "user" and not m.testo.startswith("[Controllo automatico")]
+            sospetti = parametri_non_richiesti(argomenti, self.obbligatori.get(c.nome, set()), " ".join([*richieste, *self.dati_letti()]))
+            concessa = await self._chiedi_conferma(ChiamataTool(c.id, c.nome, copy.deepcopy(argomenti), sospetti))
+            self.registro.scrivi("conferma_utente", passo=passo, server=server, tool=c.nome, argomenti=argomenti, impronta=impronta,
+                                 non_richiesti=sospetti, concessa=concessa)
             if not concessa:
                 return "OPERAZIONE NON ESEGUITA: l'operatore ha negato la conferma. Non riprovare; chiedi come procedere.", False
         inizio = time.monotonic()

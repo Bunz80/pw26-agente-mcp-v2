@@ -1,4 +1,4 @@
-"""Costruisce la base dati SQLite dell'ERP di "Golfo Linee Marittime" (v2).
+"""Costruisce la base dati SQLite dell'ERP di "Golfo Linee Marittime".
 
 Tutti i dati sono sintetici (Faker, seme fisso): persone, uffici, fornitori, sinistri e ordini. Navi e magazzini vengono
 dall'anagrafica comune (data/raccordo). Struttura, causali (LAV, STR, FER...) e regole di numerazione e di calcolo ricalcano

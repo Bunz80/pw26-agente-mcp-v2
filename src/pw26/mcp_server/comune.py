@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import functools
+import logging
 import os
 from collections.abc import Callable
 from typing import Any, TypeVar
@@ -24,18 +25,28 @@ def guasti_da_ambiente(guasti: set[str] | None) -> set[str]:
     return guasti if guasti is not None else set(filter(None, os.environ.get("PW26_GUASTI", "").split(",")))
 
 
-def adattatore(errore_dominio: type[Exception], guasti: set[str]) -> Callable[[F], F]:
-    """Errori di business → ToolError (il modello legge il messaggio e può correggersi); guasti simulati → eccezione."""
+def messaggio_non_disponibile(sistema: str) -> str:
+    return (f"Il sistema {sistema} non è al momento raggiungibile: la richiesta non è stata elaborata. Il problema non dipende "
+            "dai parametri indicati; riprovare più tardi o avvisare l'ufficio informatico.")
+
+
+def adattatore(errore_dominio: type[Exception], guasti: set[str], sistema: str) -> Callable[[F], F]:
+    """Errori di business → ToolError con il messaggio del dominio (il modello lo legge e può correggersi). Guasti (simulati o
+    reali: base dati irraggiungibile, errore imprevisto) → ToolError con un messaggio esplicito di sistema non disponibile, che
+    non espone dettagli interni; il dettaglio resta nel log del server."""
 
     def dominio(f: F) -> F:
         @functools.wraps(f)
         def wrapper(*args: Any, **kwargs: Any) -> Any:
-            if f.__name__ in guasti:
-                raise RuntimeError("sistema non raggiungibile (guasto simulato)")
             try:
+                if f.__name__ in guasti:
+                    raise RuntimeError("sistema non raggiungibile (guasto simulato)")
                 return f(*args, **kwargs)
             except errore_dominio as e:
                 raise ToolError(str(e)) from e
+            except Exception as e:
+                logging.getLogger("pw26.mcp_server").error("tool %s: %s", f.__name__, e)
+                raise ToolError(messaggio_non_disponibile(sistema)) from e
 
         return wrapper  # type: ignore[return-value]
 

@@ -25,7 +25,7 @@ from pw26.mcp_server.comune import LETTURA, adattatore, avvia, guasti_da_ambient
 def crea_server(percorso_db: str | Path | None = None, guasti: set[str] | None = None, adesso: datetime | None = None) -> MCPServer:
     """guasti: nomi dei tool da far fallire (simulazione di un guasto per i test); adesso: istante di riferimento."""
     b = Biglietteria(percorso_db or os.environ.get("PW26_DB_BIGLIETTERIA", DB_BIGLIETTERIA), adesso=adesso or ADESSO)
-    dominio = adattatore(ErroreDominio, guasti_da_ambiente(guasti))
+    dominio = adattatore(ErroreDominio, guasti_da_ambiente(guasti), "biglietteria")
     mcp = MCPServer(
         name="golfo-biglietteria",
         title="Golfo Linee Marittime – Biglietteria",

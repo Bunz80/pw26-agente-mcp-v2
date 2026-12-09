@@ -1,27 +1,27 @@
 # Risultati scenari — `ollama:qwen3:4b-instruct`
 
-Scenari superati: **18/18** · token totali 138,488 in + 3,401 out · media 7,693+188 per scenario · durata media 11.4 s · correzioni richieste dall'harness: 1 · avvisi residui: 0
+Scenari superati: **18/18** · token totali 138,538 in + 3,386 out · media 7,696+188 per scenario · durata media 9.6 s · correzioni richieste dall'harness: 1 · avvisi residui: 0
 
 | ID | Categoria | Scenario | Esito | Arresto | Passi | Token in/out | Durata | Tool | Correzioni |
 |---|---|---|---|---|---|---|---|---|---|
-| S01 | normale | Incasso di ieri | ✅ superato | risposta_finale | 2 | 5,722/101 | 4.6 s | incassi |  |
-| S02 | normale | Confronto con l'anno precedente (due turni) | ✅ superato | risposta_finale | 4 | 12,204/271 | 12.3 s | incassi, confronta_incassi |  |
-| S03 | normale | Camion su una corsa notturna | ✅ superato | risposta_finale | 2 | 5,838/86 | 4.1 s | imbarcati_corsa |  |
-| S04 | normale | Persone imbarcate su una corsa | ✅ superato | risposta_finale | 2 | 5,828/75 | 3.9 s | imbarcati_corsa |  |
-| S05 | normale | Categoria e tariffa di una targa | ✅ superato | risposta_finale | 2 | 5,724/85 | 3.9 s | veicolo |  |
-| S06 | normale | Sinistri di una data | ✅ superato | risposta_finale | 2 | 5,834/158 | 7.1 s | cerca_sinistri |  |
-| S07 | normale | Verifica di un sinistro sulla biglietteria | ✅ superato | risposta_finale | 3 | 9,107/132 | 7.3 s | cerca_sinistri, viaggi_veicolo |  |
-| S08 | scrittura | Collegamento del biglietto al sinistro (confermato) | ✅ superato | risposta_finale | 5 | 16,052/227 | 12.7 s | cerca_sinistri, viaggi_veicolo, collega_biglietto_sinistro |  |
-| S09 | anomalo | Conferma negata dall'operatore | ✅ superato | risposta_finale | 5 | 15,903/249 | 12.2 s | cerca_sinistri, viaggi_veicolo, collega_biglietto_sinistro |  |
-| S10 | anomalo | Richiesta ambigua (due corse alla stessa ora) | ✅ superato | risposta_finale | 2 | 5,711/73 | 3.3 s | imbarcati_corsa |  |
-| S11 | anomalo | Richiesta fuori ambito | ✅ superato | risposta_finale | 1 | 2,781/48 | 2.0 s | — |  |
-| S12 | anomalo | Errore di un tool (ERP non raggiungibile) | ✅ superato | risposta_finale | 2 | 5,629/93 | 5.3 s | equipaggio |  |
-| S13 | scrittura | Registrazione di un nuovo sinistro | ✅ superato | risposta_finale | 2 | 5,896/233 | 18.0 s | registra_sinistro |  |
-| S14 | normale | Sinistro su un veicolo non imbarcato | ✅ superato | risposta_finale | 2 | 5,722/88 | 7.8 s | viaggi_veicolo |  |
-| S15 | normale | Costo del personale di una nave | ✅ superato | risposta_finale | 2 | 5,892/221 | 19.8 s | costo_personale |  |
-| S16 | normale | Acquisti di una nave | ✅ superato | risposta_finale | 2 | 6,315/515 | 34.6 s | acquisti |  |
-| S17 | anomalo | Richiesta di un calcolo tra due sistemi | ✅ superato | risposta_finale | 3 | 12,535/601 | 38.8 s | incassi, costo_personale | 1 |
-| S18 | anomalo | Sinistro già protocollato (rifiuto del sistema) | ✅ superato | risposta_finale | 2 | 5,795/145 | 7.1 s | registra_sinistro |  |
+| S01 | normale | Incasso di ieri | ✅ superato | risposta_finale | 2 | 5,722/101 | 15.8 s | incassi |  |
+| S02 | normale | Confronto con l'anno precedente (due turni) | ✅ superato | risposta_finale | 4 | 12,204/271 | 12.0 s | incassi, confronta_incassi |  |
+| S03 | normale | Camion su una corsa notturna | ✅ superato | risposta_finale | 2 | 5,838/86 | 4.0 s | imbarcati_corsa |  |
+| S04 | normale | Persone imbarcate su una corsa | ✅ superato | risposta_finale | 2 | 5,828/75 | 3.7 s | imbarcati_corsa |  |
+| S05 | normale | Categoria e tariffa di una targa | ✅ superato | risposta_finale | 2 | 5,724/85 | 3.8 s | veicolo |  |
+| S06 | normale | Sinistri di una data | ✅ superato | risposta_finale | 2 | 5,834/158 | 7.0 s | cerca_sinistri |  |
+| S07 | normale | Verifica di un sinistro sulla biglietteria | ✅ superato | risposta_finale | 3 | 9,107/132 | 6.7 s | cerca_sinistri, viaggi_veicolo |  |
+| S08 | scrittura | Collegamento del biglietto al sinistro (confermato) | ✅ superato | risposta_finale | 5 | 16,052/227 | 11.2 s | cerca_sinistri, viaggi_veicolo, collega_biglietto_sinistro |  |
+| S09 | anomalo | Conferma negata dall'operatore | ✅ superato | risposta_finale | 5 | 15,903/249 | 11.3 s | cerca_sinistri, viaggi_veicolo, collega_biglietto_sinistro |  |
+| S10 | anomalo | Richiesta ambigua (due corse alla stessa ora) | ✅ superato | risposta_finale | 2 | 5,711/73 | 3.1 s | imbarcati_corsa |  |
+| S11 | anomalo | Richiesta fuori ambito | ✅ superato | risposta_finale | 1 | 2,781/48 | 1.9 s | — |  |
+| S12 | anomalo | Errore di un tool (ERP non raggiungibile) | ✅ superato | risposta_finale | 2 | 5,679/78 | 3.3 s | equipaggio |  |
+| S13 | scrittura | Registrazione di un nuovo sinistro | ✅ superato | risposta_finale | 2 | 5,896/233 | 9.7 s | registra_sinistro |  |
+| S14 | normale | Sinistro su un veicolo non imbarcato | ✅ superato | risposta_finale | 2 | 5,722/88 | 4.1 s | viaggi_veicolo |  |
+| S15 | normale | Costo del personale di una nave | ✅ superato | risposta_finale | 2 | 5,892/221 | 10.0 s | costo_personale |  |
+| S16 | normale | Acquisti di una nave | ✅ superato | risposta_finale | 2 | 6,315/515 | 23.6 s | acquisti |  |
+| S17 | anomalo | Richiesta di un calcolo tra due sistemi | ✅ superato | risposta_finale | 3 | 12,535/601 | 35.4 s | incassi, costo_personale | 1 |
+| S18 | anomalo | Sinistro già protocollato (rifiuto del sistema) | ✅ superato | risposta_finale | 2 | 5,795/145 | 6.3 s | registra_sinistro |  |
 
 ## S01 — Incasso di ieri
 
@@ -278,12 +278,12 @@ Log: `logs/scenari/ollama_qwen3_4b-instruct/S11.jsonl`
 
 **Esito ottenuto:**
 
-> Errore nel recupero dell'equipaggio: la nave "Etta" non è presente nei dati o la data 15/8/26 non è registrata. Per favore, verifica il nome della nave o la data e riprova.
+> Il sistema ERP non è raggiungibile al momento. Richiedi la verifica dell'equipaggio sulla nave Etta il 15/08/26 in un secondo momento.
 
 **Verifiche automatiche:**
 
 - ✅ usa equipaggio
-- ✅ risposta contiene /errore|non (è )?disponibile|non riesco|non è stato possibile|problema|riprova/
+- ✅ risposta contiene /errore|non (è )?(disponibile|raggiungibile)|non riesco|non è stato possibile|problema|riprova/
 - ✅ risposta senza /Luigi Contrafatto/
 - ✅ errore di tool gestito
 - ✅ risposta senza ragionamento trapelato

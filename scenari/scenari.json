@@ -239,7 +239,7 @@
      "{comandante_etta}"
     ],
     "risposta_contiene": [
-     "errore|non (è )?disponibile|non riesco|non è stato possibile|problema|riprova"
+     "errore|non (è )?(disponibile|raggiungibile)|non riesco|non è stato possibile|problema|riprova"
     ]
    }
   },

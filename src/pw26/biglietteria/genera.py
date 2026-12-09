@@ -1,7 +1,7 @@
-"""Costruisce la base dati SQLite della biglietteria di "Golfo Linee Marittime" (v2).
+"""Costruisce la base dati SQLite della biglietteria di "Golfo Linee Marittime".
 
-- Dati di riferimento (porti, navi pseudonime, tratte, orari 2026, configurazioni, listini): data/riferimento/biglietteria/*.csv,
-  gli stessi della v1. Gli orari 2025 sono quelli del 2026 spostati di 364 giorni (stesso giorno della settimana).
+- Dati di riferimento (porti, navi pseudonime, tratte, orari 2026, configurazioni, listini): data/riferimento/biglietteria/*.csv.
+  Gli orari 2025 sono quelli del 2026 spostati di 364 giorni (stesso giorno della settimana).
 - Vendite (movimenti) con righe, targhe, check-in e pagamenti: generate da zero con Faker, calibrate solo su statistiche
   aggregate (quota mensile e mix delle tipologie, data/riferimento/biglietteria/calibrazione.json). Nessuna riga reale.
 - Parametri dimostrativi, non derivati dal gestionale: passeggeri medi per corsa, quota di veicoli dei residenti,
@@ -120,7 +120,7 @@ class Generatore:
                                      "id_corsa_periodica": None, "flag_chiuso": 1})
 
     def genera_prezzi(self) -> None:
-        """Prezzi dei listini dalla calibrazione (medie perturbate); in mancanza, media della tipologia. Come nella v1."""
+        """Prezzi dei listini dalla calibrazione (medie perturbate); in mancanza, media della tipologia."""
         prezzi = self.cal["prezzi"]
         tipologia = dict(self.db.execute("SELECT id_biglietto, id_tipologia_passeggero FROM biglietti"))
         medie: dict[int, list[float]] = defaultdict(list)
@@ -167,7 +167,7 @@ class Generatore:
 
     # --- vendite -------------------------------------------------------------------------------------------------
     def offerta(self) -> tuple[dict, dict, dict]:
-        """Biglietti vendibili per corsa: listino della corsa ∩ configurazione della nave (come nella v1)."""
+        """Biglietti vendibili per corsa: listino della corsa ∩ configurazione della nave."""
         tipo_biglietto = {r[0]: r[1] for r in self.db.execute("SELECT id_biglietto, id_tipologia_passeggero FROM biglietti WHERE flag_attivo = 1")}
         listino: dict[tuple[int, int], dict[int, tuple[int, float]]] = defaultdict(dict)
         for id_lis, id_big, id_tar, id_log, prezzo in self.db.execute(

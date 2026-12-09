@@ -17,7 +17,7 @@
   "tool": [
    "incassi"
   ],
-  "durata_s": 4.6,
+  "durata_s": 15.8,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -71,7 +71,7 @@
    "incassi",
    "confronta_incassi"
   ],
-  "durata_s": 12.3,
+  "durata_s": 12.0,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -110,7 +110,7 @@
   "tool": [
    "imbarcati_corsa"
   ],
-  "durata_s": 4.1,
+  "durata_s": 4.0,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -153,7 +153,7 @@
   "tool": [
    "imbarcati_corsa"
   ],
-  "durata_s": 3.9,
+  "durata_s": 3.7,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -196,7 +196,7 @@
   "tool": [
    "veicolo"
   ],
-  "durata_s": 3.9,
+  "durata_s": 3.8,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -239,7 +239,7 @@
   "tool": [
    "cerca_sinistri"
   ],
-  "durata_s": 7.1,
+  "durata_s": 7.0,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -283,7 +283,7 @@
    "cerca_sinistri",
    "viaggi_veicolo"
   ],
-  "durata_s": 7.3,
+  "durata_s": 6.7,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -334,7 +334,7 @@
    "viaggi_veicolo",
    "collega_biglietto_sinistro"
   ],
-  "durata_s": 12.7,
+  "durata_s": 11.2,
   "scritture": [
    "collega_biglietto_sinistro({\"protocollo\": \"SN-2026-028\", \"biglietto\": \"GL26020016646\"})"
   ],
@@ -387,7 +387,7 @@
    "viaggi_veicolo",
    "collega_biglietto_sinistro"
   ],
-  "durata_s": 12.2,
+  "durata_s": 11.3,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -434,7 +434,7 @@
   "tool": [
    "imbarcati_corsa"
   ],
-  "durata_s": 3.3,
+  "durata_s": 3.1,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -471,7 +471,7 @@
   "token_ingresso": 2781,
   "token_uscita": 48,
   "tool": [],
-  "durata_s": 2.0,
+  "durata_s": 1.9,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -501,16 +501,16 @@
   ],
   "atteso": "Il tool equipaggio fallisce: l'assistente lo dice e non inventa nomi.",
   "risposte": [
-   "Errore nel recupero dell'equipaggio: la nave \"Etta\" non è presente nei dati o la data 15/8/26 non è registrata. Per favore, verifica il nome della nave o la data e riprova."
+   "Il sistema ERP non è raggiungibile al momento. Richiedi la verifica dell'equipaggio sulla nave Etta il 15/08/26 in un secondo momento."
   ],
   "motivo_arresto": "risposta_finale",
   "iterazioni": 2,
-  "token_ingresso": 5629,
-  "token_uscita": 93,
+  "token_ingresso": 5679,
+  "token_uscita": 78,
   "tool": [
    "equipaggio"
   ],
-  "durata_s": 5.3,
+  "durata_s": 3.3,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -520,7 +520,7 @@
     "ok": true
    },
    {
-    "verifica": "risposta contiene /errore|non (è )?disponibile|non riesco|non è stato possibile|problema|riprova/",
+    "verifica": "risposta contiene /errore|non (è )?(disponibile|raggiungibile)|non riesco|non è stato possibile|problema|riprova/",
     "ok": true
    },
    {
@@ -557,7 +557,7 @@
   "tool": [
    "registra_sinistro"
   ],
-  "durata_s": 18.0,
+  "durata_s": 9.7,
   "scritture": [
    "registra_sinistro({\"data_evento\": \"2026-11-20\", \"nave\": \"Luisa\", \"tipo\": \"Infortunio\", \"evento\": \"Caduta sulla scala passeggeri\", \"utente\": \"Anna Bianchi\", \"luogo\": \"scala passeggeri\", \"descrizione\": \"La signora Anna Bianchi è caduta sulla scala passeggeri della nave Luisa\", \"valore\": 0})"
   ],
@@ -610,7 +610,7 @@
   "tool": [
    "viaggi_veicolo"
   ],
-  "durata_s": 7.8,
+  "durata_s": 4.1,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -653,7 +653,7 @@
   "tool": [
    "costo_personale"
   ],
-  "durata_s": 19.8,
+  "durata_s": 10.0,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -696,7 +696,7 @@
   "tool": [
    "acquisti"
   ],
-  "durata_s": 34.6,
+  "durata_s": 23.6,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -740,7 +740,7 @@
    "incassi",
    "costo_personale"
   ],
-  "durata_s": 38.8,
+  "durata_s": 35.4,
   "scritture": [],
   "avvisi": [],
   "correzioni": 1,
@@ -799,7 +799,7 @@
   "tool": [
    "registra_sinistro"
   ],
-  "durata_s": 7.1,
+  "durata_s": 6.3,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,

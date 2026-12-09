@@ -1,5 +1,5 @@
--- Biglietteria di Golfo Linee Marittime (v2): sottoinsieme dello schema della v1, a sua volta derivato dal nucleo di un
--- gestionale di biglietteria reale; tipi tradotti per SQLite. Nella v2 servono solo l'offerta (porti, tratte, navi, corse,
+-- Biglietteria di Golfo Linee Marittime: sottoinsieme dello schema di un gestionale di biglietteria reale, tipi tradotti
+-- per SQLite. Servono solo l'offerta (porti, tratte, navi, corse,
 -- biglietti, listini) e le vendite (movimenti) con check-in, targhe e pagamenti: le prenotazioni online sono fuori ambito.
 -- Nessun dato reale: le righe transazionali sono sintetiche (vedi genera.py).
 

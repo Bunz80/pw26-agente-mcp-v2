@@ -27,7 +27,7 @@ from pw26.mcp_server.comune import AGGIORNAMENTO, CREAZIONE, LETTURA, adattatore
 def crea_server(percorso_db: str | Path | None = None, guasti: set[str] | None = None, sola_lettura: bool = False,
                 adesso: datetime | None = None) -> MCPServer:
     e = Erp(percorso_db or os.environ.get("PW26_DB_ERP", DB_ERP), adesso=adesso or ADESSO, sola_lettura=sola_lettura)
-    dominio = adattatore(ErroreDominio, guasti_da_ambiente(guasti))
+    dominio = adattatore(ErroreDominio, guasti_da_ambiente(guasti), "ERP")
     mcp = MCPServer(
         name="golfo-erp",
         title="Golfo Linee Marittime – ERP",

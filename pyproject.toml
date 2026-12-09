@@ -1,7 +1,7 @@
 [project]
 name = "pw26"
 version = "0.2.0"
-description = "PW 26 v2 - Assistente AI di back-office: server MCP su ERP e biglietteria di una compagnia di traghetti (dati sintetici)"
+description = "PW 26 - Assistente AI di back-office: server MCP su ERP e biglietteria di una compagnia di traghetti (dati sintetici)"
 readme = "README.md"
 authors = [
     { name = "Salvatore Pisani" }

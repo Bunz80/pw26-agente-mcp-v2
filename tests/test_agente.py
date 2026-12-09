@@ -196,3 +196,18 @@ def test_esito_generico_dichiarato_senza_scrittura() -> None:
     assert verifica_risposta("Ho indovinato l'evento e lo ha registrato. L'operazione è stata eseguita.", "?", [], [])
     assert not verifica_risposta("L'operazione è stata eseguita.", "?", [], ["registra_sinistro({})"])
     assert not verifica_risposta("L'operazione non è stata eseguita.", "?", [], [])
+
+
+def test_parametri_facoltativi_non_richiesti() -> None:
+    from pw26.harness.agente import parametri_non_richiesti
+    richiesta = "Registra l'infortunio di Maria Rossi, caduta sulle scale della Luisa il 20/11"
+    argomenti = {"data_evento": "2026-11-20", "nave": "Luisa", "tipo": "Infortunio", "evento": "caduta", "utente": "Maria Rossi",
+                 "descrizione": "Passeggera caduta sulle scale", "valore": 0, "luogo": "Garage"}
+    sospetti = parametri_non_richiesti(argomenti, {"data_evento", "nave", "tipo", "evento", "utente"}, richiesta)
+    assert sospetti == ["valore", "luogo"]
+
+
+def test_dichiarazioni_generiche_di_esecuzione() -> None:
+    assert verifica_risposta("La richiesta è stata eseguita.", "?", [], [])
+    assert verifica_risposta("Registrazione completata con successo.", "?", [], [])
+    assert not verifica_risposta("La richiesta non è stata eseguita.", "?", [], [])

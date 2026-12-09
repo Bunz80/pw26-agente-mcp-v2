@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "golfo-biglietteria": {
+      "command": "uv",
+      "args": ["run", "python", "-m", "pw26.mcp_server.biglietteria"]
+    },
+    "golfo-erp": {
+      "command": "uv",
+      "args": ["run", "python", "-m", "pw26.mcp_server.erp"]
+    }
+  }
+}

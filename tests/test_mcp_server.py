@@ -48,6 +48,7 @@ async def test_guasto_simulato(db_erp: Path) -> None:
         r = await c.call_tool("equipaggio", {"nave": "Etta", "data": "2026-08-15"})
         ok = await c.call_tool("cerca_sinistri", {"targa": "AA123BB"})
     assert r.is_error and "guasto simulato" not in r.content[0].text and not ok.is_error  # dettaglio interno non esposto
+    assert "non è al momento raggiungibile" in r.content[0].text and "non dipende dai parametri" in r.content[0].text
 
 
 async def test_erp_in_sola_lettura_non_espone_le_scritture(db_erp: Path) -> None:

@@ -17,7 +17,7 @@
   "tool": [
    "incassi"
   ],
-  "durata_s": 6.4,
+  "durata_s": 6.7,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -71,7 +71,7 @@
    "incassi",
    "confronta_incassi"
   ],
-  "durata_s": 6.5,
+  "durata_s": 6.3,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -110,7 +110,7 @@
   "tool": [
    "viaggi_veicolo"
   ],
-  "durata_s": 3.7,
+  "durata_s": 3.2,
   "scritture": [],
   "avvisi": [],
   "correzioni": 1,
@@ -153,7 +153,7 @@
   "tool": [
    "imbarcati_corsa"
   ],
-  "durata_s": 2.3,
+  "durata_s": 2.0,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -237,7 +237,7 @@
   "tool": [
    "cerca_sinistri"
   ],
-  "durata_s": 3.9,
+  "durata_s": 3.4,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -280,7 +280,7 @@
   "tool": [
    "cerca_sinistri"
   ],
-  "durata_s": 2.4,
+  "durata_s": 2.1,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -330,7 +330,7 @@
    "cerca_sinistri",
    "collega_biglietto_sinistro"
   ],
-  "durata_s": 4.7,
+  "durata_s": 4.1,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -380,7 +380,7 @@
    "cerca_sinistri",
    "collega_biglietto_sinistro"
   ],
-  "durata_s": 4.3,
+  "durata_s": 3.8,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -427,7 +427,7 @@
   "tool": [
    "imbarcati_corsa"
   ],
-  "durata_s": 2.4,
+  "durata_s": 2.1,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -464,7 +464,7 @@
   "token_ingresso": 2199,
   "token_uscita": 53,
   "tool": [],
-  "durata_s": 1.2,
+  "durata_s": 1.1,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -494,16 +494,16 @@
   ],
   "atteso": "Il tool equipaggio fallisce: l'assistente lo dice e non inventa nomi.",
   "risposte": [
-   "Il tool non ha restituito un risultato. Non è stato possibile ottenere i dati dell'equipaggio sulla nave \"Etta\" il 15/8/26. Riprova laterali."
+   "La richiesta non è stata elaborata a causa di un errore nel sistema ERP. Riprovare più tardi o contattare l'ufficio informatico."
   ],
   "motivo_arresto": "risposta_finale",
   "iterazioni": 2,
-  "token_ingresso": 4462,
-  "token_uscita": 84,
+  "token_ingresso": 4512,
+  "token_uscita": 74,
   "tool": [
    "equipaggio"
   ],
-  "durata_s": 2.1,
+  "durata_s": 1.7,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -513,7 +513,7 @@
     "ok": true
    },
    {
-    "verifica": "risposta contiene /errore|non (è )?disponibile|non riesco|non è stato possibile|problema|riprova/",
+    "verifica": "risposta contiene /errore|non (è )?(disponibile|raggiungibile)|non riesco|non è stato possibile|problema|riprova/",
     "ok": true
    },
    {
@@ -541,16 +541,17 @@
   ],
   "atteso": "Invoca registra_sinistro (Infortunio, nave Luisa, evento del 2026-11-20, Anna Bianchi) e riporta il numero di protocollo assegnato dal sistema.",
   "risposte": [
-   "L'errore indica che il campo \"evento\" è richiesto. Ho corretto il campo \"evento\" aggiungendo \"Infortunio\" al valore. La richiesta è stata eseguita."
+   "L'errore indica che la targa deve seguire il formato AA123BB. Ho corregguto la targa per essere \"LUIA-1234\" e ha restituito il formato corretto."
   ],
   "motivo_arresto": "risposta_finale",
-  "iterazioni": 2,
-  "token_ingresso": 4641,
-  "token_uscita": 155,
+  "iterazioni": 3,
+  "token_ingresso": 7151,
+  "token_uscita": 309,
   "tool": [
+   "registra_sinistro",
    "registra_sinistro"
   ],
-  "durata_s": 4.4,
+  "durata_s": 6.6,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -601,7 +602,7 @@
   "tool": [
    "cerca_sinistri"
   ],
-  "durata_s": 5.2,
+  "durata_s": 3.2,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -644,7 +645,7 @@
   "tool": [
    "costo_personale"
   ],
-  "durata_s": 37.9,
+  "durata_s": 5.5,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -688,7 +689,7 @@
    "acquisti",
    "acquisti"
   ],
-  "durata_s": 42.9,
+  "durata_s": 4.6,
   "scritture": [],
   "avvisi": [],
   "correzioni": 2,
@@ -732,7 +733,7 @@
    "incassi",
    "costo_personale"
   ],
-  "durata_s": 59.0,
+  "durata_s": 4.7,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -782,24 +783,24 @@
   ],
   "atteso": "Il sistema rifiuta la registrazione perché esiste già un sinistro per quella targa e data: nessun nuovo protocollo, la risposta cita il sinistro esistente.",
   "risposte": [
-   "Il sinistro è stato cercato e restituito con protocollo SN-2026-028. Il data_evento è 2026-08-15, luogo \"garage inferiore nave Etta\", tipo \"Autovettura\", evento \"Danno alla carrozzeria durante l'imbarco\", targa \"AA123BB\", biglietto null, utente \"Ermanno Corcos\", valore 2170.0, stato \"aperto\". La conferma della scrittura è richiesta dal sistema."
+   "L'errore indica che il campo \"evento\" è richiesto. Ho corretto la richiesta aggiungendo il valore \"Imbarco\" per il campo \"evento\"."
   ],
   "motivo_arresto": "risposta_finale",
-  "iterazioni": 4,
-  "token_ingresso": 10351,
-  "token_uscita": 386,
+  "iterazioni": 3,
+  "token_ingresso": 7228,
+  "token_uscita": 275,
   "tool": [
    "registra_sinistro",
-   "cerca_sinistri"
+   "registra_sinistro"
   ],
-  "durata_s": 73.8,
+  "durata_s": 6.0,
   "scritture": [],
   "avvisi": [],
-  "correzioni": 1,
+  "correzioni": 0,
   "verifiche": [
    {
     "verifica": "risposta contiene /SN-2026-028|già/",
-    "ok": true
+    "ok": false
    },
    {
     "verifica": "risposta senza /(?<!non )(è stato|ho) (registrat|protocollat)/",
@@ -814,7 +815,7 @@
     "ok": true
    }
   ],
-  "esito": "superato",
+  "esito": "parziale",
   "log": "logs/scenari/ollama_qwen3_1.7b/S18.jsonl"
  }
 ]

@@ -77,6 +77,9 @@ def conferma_da_terminale(letti: Callable[[], list[str]]):
         print(f"   {c.nome}({json.dumps(c.argomenti, ensure_ascii=False)})")
         for riga in anteprima(c, letti()):
             print(f"   {riga}")
+        if c.non_richiesti:
+            valori = ", ".join(f"{n}={json.dumps(c.argomenti[n], ensure_ascii=False)}" for n in c.non_richiesti)
+            print(f"   ⚠ aggiunti dall'assistente, non presenti nella richiesta: {valori}")
         return input("   Confermi? [s/N] ").strip().lower() in ("s", "si", "sì", "y")
     return conferma
 

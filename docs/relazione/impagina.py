@@ -180,8 +180,16 @@ def scrivi(contenitore, righe: list[str], larghezza_cm: float) -> None:
             t = contenitore.add_table(rows=len(dati), cols=len(dati[0]))
             t.alignment = WD_TABLE_ALIGNMENT.CENTER
             t.autofit = False
-            larghezza_colonna = Cm(LARGHEZZA_TABELLE_CM / len(dati[0]))
-            for colonna in t.columns:
+            # larghezza proporzionale al testo più lungo della colonna (con un minimo), invece di colonne tutte uguali
+            n = len(dati[0])
+            testi = [[re.sub(r"[*`]", "", str(riga[i])) for riga in dati] for i in range(n)]
+            minimi = [min(max(len(w) for x in col for w in (x.split() or [""])) * 0.19 + 0.45, 4.5) for col in testi]
+            pesi = [min(max(len(x) for x in col), 70) ** 0.8 for col in testi]
+            resto = max(LARGHEZZA_TABELLE_CM - sum(minimi), 0)
+            larghezze = [m + resto * w / sum(pesi) for m, w in zip(minimi, pesi)]
+            larghezze = [x * LARGHEZZA_TABELLE_CM / sum(larghezze) for x in larghezze]
+            for i, colonna in enumerate(t.columns):
+                larghezza_colonna = Cm(larghezze[i])
                 colonna.width = larghezza_colonna
                 for cella in colonna.cells:
                     cella.width = larghezza_colonna

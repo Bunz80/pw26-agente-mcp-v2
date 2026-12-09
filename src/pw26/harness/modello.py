@@ -24,6 +24,7 @@ class ChiamataTool:
     id: str
     nome: str
     argomenti: dict[str, Any]
+    non_richiesti: list[str] = field(default_factory=list)  # parametri facoltativi valorizzati dal modello senza riscontro (solo conferma)
 
 
 @dataclass
