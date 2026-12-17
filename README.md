@@ -37,14 +37,31 @@ operatore ──► harness (CLI) ──► modello (Ollama / API compatibile Op
 lavorativa e magazzini nell'ERP). I server traducono verso un codice comune (`ETT`, `LUI`, …) e accettano qualunque
 forma del nome: il modello non deve conoscere la corrispondenza tra i sistemi.
 
+## Requisiti
+
+- Python 3.12 o successivo e [uv](https://docs.astral.sh/uv/) per l'ambiente e le dipendenze;
+- [Ollama](https://ollama.com) per eseguire il modello in locale, con i modelli usati nelle prove:
+
+  ```bash
+  ollama pull qwen3:4b-instruct    # modello predefinito (2,5 GB)
+  ollama pull qwen3:1.7b           # modello più piccolo, usato per il confronto
+  ```
+
+  In alternativa si può usare un servizio compatibile con le API di OpenAI (vedi [Assistente](#assistente));
+- facoltativi: Node.js per MCP Inspector, `gh` per scaricare le basi dati pronte.
+
+I test automatici non richiedono il modello.
+
 ## Installazione
 
 ```bash
 uv sync
 uv run python -m pw26.biglietteria.genera     # data/biglietteria.db (~240.000 movimenti, ~10 s)
 uv run python -m pw26.erp.genera              # data/erp.db (turni dalle corse, sinistri dai viaggi reali)
-uv run pytest -q                              # test
+uv run pytest -q                              # test (58, senza modello)
 ```
+
+I generatori usano un seme fisso; per scrivere in un altro percorso: `--db <file>`.
 
 ### Basi dati pronte (senza rigenerarle)
 
@@ -112,7 +129,26 @@ uv run python -m pw26.harness.cli --richiesta "quanto abbiamo incassato ieri?"
 PW26_MODELLO=openai:<modello> PW26_OPENAI_URL=... PW26_OPENAI_KEY=... uv run python -m pw26.harness.cli
 ```
 
-La data di riferimento è il 27/11/2026 (`--oggi`). Ogni sessione scrive un log JSONL in `logs/`.
+La data di riferimento è il 27/11/2026 (`--oggi`). Ogni sessione scrive un log JSONL in `logs/`. Il limite di passi
+del ciclo agentico è 12 (`--max-iterazioni`).
+
+Di default l'harness avvia i due server nello stesso processo; per collegarlo a server MCP avviati in HTTP:
+
+```bash
+uv run python -m pw26.mcp_server.biglietteria --http          # porta 8766
+uv run python -m pw26.mcp_server.erp --http                   # porta 8767
+uv run python -m pw26.harness.cli --biglietteria http://127.0.0.1:8766/mcp --erp http://127.0.0.1:8767/mcp
+```
+
+| Variabile | Uso | Default |
+|---|---|---|
+| `PW26_MODELLO` | modello: `ollama:<nome>` oppure `openai:<nome>` | `ollama:qwen3:4b-instruct` |
+| `PW26_OLLAMA_URL` | indirizzo di Ollama | `http://127.0.0.1:11434` |
+| `PW26_CONTESTO` | finestra di contesto richiesta a Ollama (token) | `8192` |
+| `PW26_PENSA` | `1` abilita il ragionamento dei modelli Qwen3 che lo prevedono | `0` |
+| `PW26_OPENAI_URL`, `PW26_OPENAI_KEY` | servizio compatibile con le API di OpenAI | – |
+| `PW26_DB_BIGLIETTERIA`, `PW26_DB_ERP` | percorso delle basi dati usate dai server | `data/biglietteria.db`, `data/erp.db` |
+| `PW26_GUASTI` | tool che simulano un sistema non raggiungibile, separati da virgola (es. `equipaggio`) | – |
 
 Esempi di richieste:
 
@@ -131,7 +167,20 @@ uv run python -m pw26.harness.scenari --modello ollama:qwen3:4b-instruct
 uv run python -m pw26.harness.scenari --modello ollama:qwen3:1.7b --solo S01,S08
 ```
 
-Il resoconto va in `docs/risultati/<modello>.md` (con il JSON accanto), i log per scenario in `logs/scenari/`.
+Il resoconto va in `docs/risultati/<modello>.md` (con il JSON accanto), i log per scenario in `logs/scenari/`; con
+`--etichetta <nome>` i file non sovrascrivono le esecuzioni precedenti. Ogni scenario lavora su una copia dell'ERP,
+quindi le scritture non modificano `data/erp.db`.
+
+Risultati delle batterie finali: `qwen3:4b-instruct` **18/18**, `qwen3:1.7b` **8/18**
+([4B](docs/risultati/ollama_qwen3_4b-instruct.md), [1,7B](docs/risultati/ollama_qwen3_1.7b.md)).
+
+## Documentazione
+
+- Relazione del Project Work: [`docs/relazione/PW26_relazione.pdf`](docs/relazione/PW26_relazione.pdf) (anche in `.docx` e `.md`)
+- Tool MCP con schemi ed esempi: [`docs/tool.md`](docs/tool.md)
+- Diagrammi UML ed ER: [`docs/diagrammi/`](docs/diagrammi/)
+- Schermate: [`docs/screenshot/`](docs/screenshot/)
+- Uso di assistenti AI: [`docs/uso-ai.md`](docs/uso-ai.md)
 
 ## Regole fissate nel codice
 
