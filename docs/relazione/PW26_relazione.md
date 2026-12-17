@@ -925,7 +925,7 @@ Tra gli strumenti utilizzati durante la sperimentazione ho trovato particolarmen
 - Proporre l'aggiunta della data dell'evento e del numero di biglietto al protocollo dei sinistri dell'ERP reale, indipendentemente dall'adozione dell'assistente.
 - Valutare l'installazione dei server MCP sulla macchina virtuale interna, inizialmente con le sole funzioni di lettura.
 
-## Conclusioni
+### Conclusioni
 
 Con questo progetto ho voluto approfondire la possibilità di integrare l'intelligenza artificiale nei sistemi informativi della compagnia di navigazione presso cui lavoro, partendo da alcune richieste che la segreteria e l'amministrazione rivolgono abitualmente all'ufficio informatico.
 
