@@ -935,7 +935,7 @@ Uno degli aspetti che ho trovato più interessanti durante la realizzazione del 
 
 Nel prototipo ho quindi previsto la possibilità di indicare la data dell'evento e di associare alla pratica il numero del biglietto. Ritengo che questa modifica possa essere utile anche nel gestionale che utilizziamo in azienda, indipendentemente dalla decisione di introdurre un assistente di intelligenza artificiale.
 
-Per quanto riguarda la sperimentazione, il modello da 4 miliardi di parametri, eseguito in locale, ha superato le verifiche previste per tutti i 18 scenari. Quello da 1,7 miliardi ne ha superati 7 nell'ultima prova. Anche con il modello che ha ottenuto il risultato migliore ho riscontrato degli errori. Ad esempio, nella registrazione di un infortunio l'assistente ha proposto un valore del danno pari a zero, pur non avendo ricevuto alcuna indicazione in merito.
+Per quanto riguarda la sperimentazione, il modello da 4 miliardi di parametri, eseguito in locale, ha superato le verifiche previste per tutti i 18 scenari. Quello da 1,7 miliardi ne ha superati 8 nell'ultima prova. Anche con il modello che ha ottenuto il risultato migliore ho riscontrato degli errori. Ad esempio, nella registrazione di un infortunio l'assistente ha proposto un valore del danno pari a zero, pur non avendo ricevuto alcuna indicazione in merito.
 
 Per questo motivo ritengo importante che i calcoli e i controlli sui dati rimangano di competenza dei gestionali e che l'operatore possa verificare le informazioni prima di autorizzare una registrazione. Un dato può essere accettato dal gestionale perché rispetta il formato previsto e avere comunque un significato diverso da quello che intendeva attribuirgli l'operatore.
 
