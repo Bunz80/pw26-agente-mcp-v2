@@ -22,7 +22,8 @@ Il ciclo agentico non usa framework che forniscano il ciclo già pronto: è scri
 L'assistente ha preparato una bozza strutturata secondo il template ufficiale (`docs/relazione/PW26_relazione.md`), basata
 sul codice, sui log e sui risultati reali degli scenari. Lo studente ha fornito le informazioni sul contesto aziendale,
 sui sistemi informativi, sul lavoro degli uffici e sul percorso di studio, ha rivisto e rielaborato il testo e ha
-verificato ogni dato numerico.
+verificato ogni dato numerico. Per la revisione linguistica e stilistica del testo finale sono stati utilizzati anche assistenti di
+intelligenza artificiale; i contenuti della versione finale sono stati verificati sul codice e sui risultati delle prove.
 
 ## Verifiche
 

@@ -183,7 +183,7 @@ Durante la realizzazione del progetto ho utilizzato Claude Code, un assistente d
 
 Ho definito gli obiettivi del progetto, le domande a cui l'assistente avrebbe dovuto rispondere, la struttura dei dati, la corrispondenza tra i due sistemi e le regole di calcolo, facendo riferimento alla mia esperienza professionale.
 
-L'assistente mi ha supportato nella scrittura del codice, nell'individuazione degli errori e nella preparazione delle prime bozze della documentazione.
+L'assistente mi ha supportato nella scrittura del codice, nell'individuazione degli errori e nella preparazione delle prime bozze della documentazione. Ho utilizzato assistenti di intelligenza artificiale anche per la revisione linguistica e stilistica del testo finale di questa relazione, di cui ho verificato i contenuti sul codice e sui risultati delle prove.
 
 Ho verificato il funzionamento del software attraverso test ed esecuzioni reali, analizzando i risultati e apportando le correzioni necessarie.
 
@@ -472,7 +472,7 @@ Ho preferito gestire queste corrispondenze nella classe `Raccordo`. In questo mo
 | `registra_sinistro` | ERP | **scrittura** | data dell'evento, nave, tipo, evento, segnalante, targa e altri dati facoltativi | sinistro con il numero assegnato dal sistema | inserisce un protocollo nella sezione Sinistri, con numero dal contatore annuale, in un'unica transazione |
 | `collega_biglietto_sinistro` | ERP | **scrittura** | protocollo, numero di biglietto | sinistro aggiornato | completa il numero di biglietto di un sinistro che non lo ha; non sovrascrive |
 
-Gli schemi completi di ingresso e uscita, con un esempio reale di invocazione e risposta per ogni tool, sono generati automaticamente dal codice in `docs/tool.md` (Allegato A), così la documentazione non può divergere dall'implementazione.
+Nell'Allegato A riporto per ogni tool la descrizione, i parametri di ingresso, i campi di uscita, gli effetti sui dati e un esempio reale di invocazione con la risposta. La documentazione è ricavata dagli schemi effettivi dei server, così non può divergere dall'implementazione; gli schemi JSON completi sono generati automaticamente in `docs/tool.md`.
 
 Ho definito ciascun tool come una funzione Python, specificando i tipi dei parametri e del valore restituito. L'SDK utilizza le annotazioni di tipo e i modelli Pydantic per ricavare lo schema JSON e verificare i parametri prima di eseguire la funzione.
 
@@ -963,10 +963,471 @@ Siti consultati l'ultima volta il 30/11/2026.
 
 # Allegati
 
-- **A.** Documentazione completa dei tool (`docs/tool.md`), generata dagli schemi effettivi dei due server.
+- **A.** Documentazione dei tool, riportata di seguito; gli schemi JSON completi sono in `docs/tool.md`, generato dagli schemi effettivi dei due server.
 - **B.** Resoconto completo degli scenari (`docs/risultati/`), con i log per scenario in `logs/scenari/`.
 - **C.** Repository del codice: https://github.com/Bunz80/pw26-agente-mcp-v2, con README per installazione, esecuzione e prova dei server MCP.
 - **D.** Database sintetici della biglietteria e dell'ERP, pronti all'uso: allegato della release `dati-sintetici` del repository.
 - **E.** Diagrammi UML ed ER con i sorgenti Mermaid (`docs/diagrammi/`).
 - **F.** Schermate dell'interfaccia con i relativi log (`docs/screenshot/`).
 - **G.** Dichiarazione sull'uso di assistenti AI (`docs/uso-ai.md`).
+
+### Allegato A – Documentazione dei tool
+
+Per ciascun tool riporto la descrizione inviata al modello, i parametri di ingresso con il tipo e l'obbligatorietà, i campi restituiti, gli effetti sui dati e un esempio reale di invocazione con la risposta ottenuta (abbreviata). Le date si indicano nel formato AAAA-MM-GG e gli orari nel formato HH:MM. Le schede sono ricavate dagli schemi effettivi dei due server; gli esempi dei tool di scrittura sono stati eseguiti su una copia della base dati dell'ERP. Gli schemi JSON completi di ingresso e uscita sono nel file `docs/tool.md` del repository.
+
+#### `veicolo`
+
+*Server:* `golfo-biglietteria` · *Tipo:* lettura
+
+*Descrizione:* Categoria, tariffa e cliente di un veicolo dall'archivio targhe, con il numero di viaggi.
+
+| Parametro | Tipo | Obbligatorio |
+|---|---|---|
+| `targa` | testo | sì |
+
+*Uscita:* `targa` (testo); `modello` (testo); `categoria` (testo); `biglietto` (testo); `tariffa` (testo); `residente` (sì/no); `lunghezza_m` (numero); `cliente` (testo); `viaggi` (intero); `ultimo_viaggio` (testo).
+
+*Effetti sui dati:* nessuno (sola lettura).
+
+*Esempio di invocazione:*
+
+```json
+{"targa": "BB333FF"}
+```
+
+*Risposta (estratto):*
+
+```json
+{
+  "targa": "BB333FF",
+  "modello": "Iveco Daily",
+  "categoria": "commerciali",
+  "biglietto": "COMM FINO 4.50 MT",
+  "tariffa": "Residente (RES)",
+  "residente": true,
+  "lunghezza_m": 4.36,
+  "cliente": "Caracciolo, Asmundo e Leone e figli",
+  "viaggi": 3,
+  "ultimo_viaggio": "2026-11-16 06:20"
+}
+```
+
+#### `viaggi_veicolo`
+
+*Server:* `golfo-biglietteria` · *Tipo:* lettura
+
+*Descrizione:* Corse di un veicolo in un periodo (senza al: un solo giorno): data, ora, tratta, nave, numero di biglietto, imbarcato sì/no.
+
+| Parametro | Tipo | Obbligatorio |
+|---|---|---|
+| `targa` | testo | sì |
+| `dal` | testo | sì |
+| `al` | testo | no |
+
+*Uscita:* `targa` (testo); `dal` (testo); `al` (testo); `viaggi` (lista di {corsa, numero_biglietto, imbarcato, annullato, prezzo}).
+
+*Effetti sui dati:* nessuno (sola lettura).
+
+*Esempio di invocazione:*
+
+```json
+{"targa": "AA123BB", "dal": "2026-08-01", "al": "2026-08-31"}
+```
+
+*Risposta (estratto):*
+
+```json
+{
+  "targa": "AA123BB",
+  "dal": "2026-08-01",
+  "al": "2026-08-31",
+  "viaggi": [
+    {
+      "corsa": {
+        "id_corsa": 135193,
+        "data": "2026-08-15",
+        "ora": "08:10",
+        "partenza": "Ischia",
+        "arrivo": "Pozzuoli",
+        "nave": {
+  …
+```
+
+#### `imbarcati_corsa`
+
+*Server:* `golfo-biglietteria` · *Tipo:* lettura
+
+*Descrizione:* Persone e veicoli per categoria imbarcati su una corsa (data e ora di partenza; porto se più corse alla stessa ora).
+
+| Parametro | Tipo | Obbligatorio |
+|---|---|---|
+| `data` | testo | sì |
+| `ora` | testo | sì |
+| `partenza` | testo | no |
+
+*Uscita:* `corsa` ({id_corsa, data, ora, partenza, arrivo, nave, partita}); `persone_imbarcate` (intero); `persone_vendute` (intero); `veicoli` (lista di {categoria, imbarcati, venduti}); `nota` (testo).
+
+*Effetti sui dati:* nessuno (sola lettura).
+
+*Esempio di invocazione:*
+
+```json
+{"data": "2026-08-15", "ora": "08:10"}
+```
+
+*Risposta (estratto):*
+
+```json
+{
+  "corsa": {
+    "id_corsa": 135193,
+    "data": "2026-08-15",
+    "ora": "08:10",
+    "partenza": "Ischia",
+    "arrivo": "Pozzuoli",
+    "nave": {
+      "codice": "ETT",
+      "nome": "Etta"
+    },
+    "partita": true
+  },
+  …
+```
+
+#### `incassi`
+
+*Server:* `golfo-biglietteria` · *Tipo:* lettura
+
+*Descrizione:* Incassi della biglietteria in un periodo (senza al: un solo giorno), IVA inclusa, al netto degli annullamenti; nave e dettaglio facoltativi.
+
+| Parametro | Tipo | Obbligatorio |
+|---|---|---|
+| `dal` | testo | sì |
+| `al` | testo | no |
+| `nave` | testo | no |
+| `raggruppa_per` | testo | no |
+
+*Uscita:* `dal` (testo); `al` (testo); `nave` ({codice, nome}); `criterio` (testo); `totale` (numero); `imponibile` (numero); `iva` (numero); `vendite` (intero); `annullamenti` (intero); `dettaglio` (lista di {voce, totale, imponibile}).
+
+*Effetti sui dati:* nessuno (sola lettura).
+
+*Esempio di invocazione:*
+
+```json
+{"dal": "2026-11-26", "al": "2026-11-26", "raggruppa_per": "modalita"}
+```
+
+*Risposta (estratto):*
+
+```json
+{
+  "dal": "2026-11-26",
+  "al": "2026-11-26",
+  "nave": null,
+  "criterio": "Pagamenti per data di vendita, IVA inclusa, al netto degli annullamenti registrati nel periodo.",
+  "totale": 7839.5,
+  "imponibile": 6999.39,
+  "iva": 840.11,
+  "vendite": 200,
+  "annullamenti": 7,
+  "dettaglio": [
+    {
+      "voce": "Contanti",
+  …
+```
+
+#### `confronta_incassi`
+
+*Server:* `golfo-biglietteria` · *Tipo:* lettura
+
+*Descrizione:* Confronta gli incassi di un periodo (senza al: un solo giorno) con le stesse date di un altro anno (default: l'anno precedente).
+
+| Parametro | Tipo | Obbligatorio |
+|---|---|---|
+| `dal` | testo | sì |
+| `al` | testo | no |
+| `anno_confronto` | intero | no |
+
+*Uscita:* `periodo` ({dal, al, nave, criterio, totale, imponibile, iva, vendite, annullamenti, dettaglio}); `confronto` ({dal, al, nave, criterio, totale, imponibile, iva, vendite, annullamenti, dettaglio}); `differenza` (numero); `variazione_percentuale` (numero); `nota` (testo).
+
+*Effetti sui dati:* nessuno (sola lettura).
+
+*Esempio di invocazione:*
+
+```json
+{"dal": "2026-11-26", "al": "2026-11-26"}
+```
+
+*Risposta (estratto):*
+
+```json
+{
+  "periodo": {
+    "dal": "2026-11-26",
+    "al": "2026-11-26",
+    "nave": null,
+    "criterio": "Pagamenti per data di vendita, IVA inclusa, al netto degli annullamenti registrati nel periodo.",
+    "totale": 7839.5,
+    "imponibile": 6999.39,
+    "iva": 840.11,
+    "vendite": 200,
+    "annullamenti": 7,
+    "dettaglio": []
+  },
+  …
+```
+
+#### `cerca_sinistri`
+
+*Server:* `golfo-erp` · *Tipo:* lettura
+
+*Descrizione:* Sinistri protocollati o avvenuti in un periodo, oppure per targa, nave o stato.
+
+| Parametro | Tipo | Obbligatorio |
+|---|---|---|
+| `dal` | testo | no |
+| `al` | testo | no |
+| `targa` | testo | no |
+| `nave` | testo | no |
+| `stato` | testo | no |
+
+*Uscita:* `criterio` (testo); `sinistri` (lista di {protocollo, data_protocollo, data_evento, nave, luogo, tipo, evento, targa, biglietto, utente, valore, stato, esito, studio_legale}).
+
+*Effetti sui dati:* nessuno (sola lettura).
+
+*Esempio di invocazione:*
+
+```json
+{"dal": "2026-08-15", "al": "2026-08-15"}
+```
+
+*Risposta (estratto):*
+
+```json
+{
+  "criterio": "Sinistri protocollati o avvenuti tra 2026-08-15 e 2026-08-15.",
+  "sinistri": [
+    {
+      "protocollo": "SN-2026-028",
+      "data_protocollo": "2026-08-17",
+      "data_evento": "2026-08-15",
+      "nave": {
+        "codice": "ETT",
+        "nome": "Etta"
+      },
+      "luogo": "garage inferiore nave Etta",
+      "tipo": "Autovettura",
+  …
+```
+
+#### `equipaggio`
+
+*Server:* `golfo-erp` · *Tipo:* lettura
+
+*Descrizione:* Equipaggio di turno su una nave in una data: mansione, dipendente, orario; assenti a parte.
+
+| Parametro | Tipo | Obbligatorio |
+|---|---|---|
+| `nave` | testo | sì |
+| `data` | testo | sì |
+
+*Uscita:* `nave` ({codice, nome}); `data` (testo); `in_servizio` (lista di {mansione, dipendente, inizio, fine, durata, causale}); `assenti` (lista di {mansione, dipendente, inizio, fine, durata, causale}).
+
+*Effetti sui dati:* nessuno (sola lettura).
+
+*Esempio di invocazione:*
+
+```json
+{"nave": "Etta", "data": "2026-08-15"}
+```
+
+*Risposta (estratto):*
+
+```json
+{
+  "nave": {
+    "codice": "ETT",
+    "nome": "Etta"
+  },
+  "data": "2026-08-15",
+  "in_servizio": [
+    {
+      "mansione": "Comandante",
+      "dipendente": "Luigi Contrafatto",
+      "inizio": "07:25",
+      "fine": "18:00",
+      "durata": "10 h 35 min",
+  …
+```
+
+#### `costo_personale`
+
+*Server:* `golfo-erp` · *Tipo:* lettura
+
+*Descrizione:* Costo del personale dai turni e dai contratti (ore ordinarie, straordinarie, notturne, buoni pasto) per nave o ufficio.
+
+| Parametro | Tipo | Obbligatorio |
+|---|---|---|
+| `dal` | testo | sì |
+| `al` | testo | sì |
+| `unita` | testo | no |
+| `raggruppa_per` | testo (predefinito: unita) | no |
+
+*Uscita:* `dal` (testo); `al` (testo); `unita` (testo); `criterio` (testo); `costo` (numero); `ore_lavorate` (numero); `dettaglio` (lista di {voce, turni, ore_ordinarie, ore_straordinarie, ore_notturne, buoni_pasto, costo}).
+
+*Effetti sui dati:* nessuno (sola lettura).
+
+*Esempio di invocazione:*
+
+```json
+{"dal": "2026-08-01", "al": "2026-08-31", "unita": "Etta", "raggruppa_per": "mansione"}
+```
+
+*Risposta (estratto):*
+
+```json
+{
+  "dal": "2026-08-01",
+  "al": "2026-08-31",
+  "unita": "M/N Etta",
+  "criterio": "Turni di lavoro (escluse le assenze): ore ordinarie × costo orario, ore oltre la soglia giornaliera × costo straordinario, maggiorazioni notturna (22-6) e festiva, buono pasto per turni di almeno 6 ore.",
+  "costo": 115960.28,
+  "ore_lavorate": 3822.66,
+  "dettaglio": [
+    {
+      "voce": "Marinaio",
+      "turni": 177,
+      "ore_ordinarie": 1266.48,
+      "ore_straordinarie": 7.74,
+  …
+```
+
+#### `acquisti`
+
+*Server:* `golfo-erp` · *Tipo:* lettura
+
+*Descrizione:* Ordini di acquisto in un periodo, per nave facoltativa, con totali per fornitore, categoria, nave o mese.
+
+| Parametro | Tipo | Obbligatorio |
+|---|---|---|
+| `dal` | testo | sì |
+| `al` | testo | sì |
+| `nave` | testo | no |
+| `raggruppa_per` | testo (predefinito: fornitore) | no |
+
+*Uscita:* `dal` (testo); `al` (testo); `nave` ({codice, nome}); `criterio` (testo); `ordini` (intero); `imponibile` (numero); `iva` (numero); `totale` (numero); `dettaglio` (lista di {voce, ordini, imponibile}).
+
+*Effetti sui dati:* nessuno (sola lettura).
+
+*Esempio di invocazione:*
+
+```json
+{"dal": "2026-01-01", "al": "2026-11-27", "nave": "Michela", "raggruppa_per": "categoria"}
+```
+
+*Risposta (estratto):*
+
+```json
+{
+  "dal": "2026-01-01",
+  "al": "2026-11-27",
+  "nave": {
+    "codice": "MIC",
+    "nome": "Michela"
+  },
+  "criterio": "Ordini di acquisto per data dell'ordine, esclusi annullati e bozze; una nave comprende tutti i suoi magazzini.",
+  "ordini": 27,
+  "imponibile": 23502.83,
+  "iva": 5071.18,
+  "totale": 28574.01,
+  "dettaglio": [
+  …
+```
+
+#### `registra_sinistro`
+
+*Server:* `golfo-erp` · *Tipo:* **scrittura**, eseguita solo dopo la conferma dell'operatore
+
+*Descrizione:* Protocolla un nuovo sinistro (tipo: Autovettura, Autocarro, Moto, Bus, Infortunio); il numero lo assegna il sistema.
+
+| Parametro | Tipo | Obbligatorio |
+|---|---|---|
+| `data_evento` | testo | sì |
+| `nave` | testo | sì |
+| `tipo` | testo | sì |
+| `evento` | testo | sì |
+| `utente` | testo | sì |
+| `targa` | testo | no |
+| `biglietto` | testo | no |
+| `luogo` | testo | no |
+| `descrizione` | testo | no |
+| `valore` | numero | no |
+
+*Uscita:* `protocollo` (testo); `data_protocollo` (testo); `data_evento` (testo); `nave` ({codice, nome}); `luogo` (testo); `tipo` (testo); `evento` (testo); `targa` (testo); `biglietto` (testo); `utente` (testo); `valore` (numero); `stato` (testo); `esito` (testo); `studio_legale` (testo).
+
+*Effetti sui dati:* Inserisce un protocollo nella sezione Sinistri. Il numero (`SN-{anno}-{progressivo}`) è assegnato dal sistema incrementando `sequential_numbers` nella stessa transazione (`BEGIN IMMEDIATE`), quindi due registrazioni concorrenti non ricevono lo stesso numero. Stato iniziale `aperto`, `created_by` = `assistente`. Rifiutata se esiste già un sinistro per la stessa targa e data dell'evento, se la nave non è nell'anagrafica comune o se la data è futura.
+
+*Esempio di invocazione:*
+
+```json
+{"data_evento": "2026-11-20", "nave": "Luisa", "tipo": "Infortunio", "evento": "Caduta sulla scala passeggeri", "utente": "Anna Bianchi", "luogo": "scala passeggeri"}
+```
+
+*Risposta (estratto):*
+
+```json
+{
+  "protocollo": "SN-2026-046",
+  "data_protocollo": "2026-11-27",
+  "data_evento": "2026-11-20",
+  "nave": {
+    "codice": "LUI",
+    "nome": "Luisa"
+  },
+  "luogo": "scala passeggeri M/N Luisa",
+  "tipo": "Infortunio",
+  "evento": "Caduta sulla scala passeggeri",
+  "targa": null,
+  "biglietto": null,
+  …
+```
+
+#### `collega_biglietto_sinistro`
+
+*Server:* `golfo-erp` · *Tipo:* **scrittura**, eseguita solo dopo la conferma dell'operatore
+
+*Descrizione:* Collega il numero di biglietto a un sinistro che non lo ha (non sostituisce un biglietto già presente).
+
+| Parametro | Tipo | Obbligatorio |
+|---|---|---|
+| `protocollo` | testo | sì |
+| `biglietto` | testo | sì |
+
+*Uscita:* `protocollo` (testo); `data_protocollo` (testo); `data_evento` (testo); `nave` ({codice, nome}); `luogo` (testo); `tipo` (testo); `evento` (testo); `targa` (testo); `biglietto` (testo); `utente` (testo); `valore` (numero); `stato` (testo); `esito` (testo); `studio_legale` (testo).
+
+*Effetti sui dati:* Valorizza il campo `biglietto` del sinistro (in `custom_fields`). Non sovrascrive: se il sinistro ha già un biglietto diverso la richiesta è rifiutata, se ha già lo stesso biglietto non cambia nulla. Il numero deve avere il formato dei biglietti (`GL` + 11 cifre).
+
+*Esempio di invocazione:*
+
+```json
+{"protocollo": "SN-2026-028", "biglietto": "GL26020016646"}
+```
+
+*Risposta (estratto):*
+
+```json
+{
+  "protocollo": "SN-2026-028",
+  "data_protocollo": "2026-08-17",
+  "data_evento": "2026-08-15",
+  "nave": {
+    "codice": "ETT",
+    "nome": "Etta"
+  },
+  "luogo": "garage inferiore nave Etta",
+  "tipo": "Autovettura",
+  "evento": "Danno alla carrozzeria durante l'imbarco",
+  "targa": "AA123BB",
+  "biglietto": "GL26020016646",
+  …
+```
