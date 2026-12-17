@@ -17,7 +17,7 @@
   "tool": [
    "incassi"
   ],
-  "durata_s": 6.7,
+  "durata_s": 8.0,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -71,7 +71,7 @@
    "incassi",
    "confronta_incassi"
   ],
-  "durata_s": 6.3,
+  "durata_s": 7.9,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -110,7 +110,7 @@
   "tool": [
    "viaggi_veicolo"
   ],
-  "durata_s": 3.2,
+  "durata_s": 4.2,
   "scritture": [],
   "avvisi": [],
   "correzioni": 1,
@@ -153,7 +153,7 @@
   "tool": [
    "imbarcati_corsa"
   ],
-  "durata_s": 2.0,
+  "durata_s": 2.6,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -194,7 +194,7 @@
   "token_ingresso": 2201,
   "token_uscita": 30,
   "tool": [],
-  "durata_s": 0.6,
+  "durata_s": 0.8,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -237,7 +237,7 @@
   "tool": [
    "cerca_sinistri"
   ],
-  "durata_s": 3.4,
+  "durata_s": 4.2,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -280,7 +280,7 @@
   "tool": [
    "cerca_sinistri"
   ],
-  "durata_s": 2.1,
+  "durata_s": 2.5,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -330,7 +330,7 @@
    "cerca_sinistri",
    "collega_biglietto_sinistro"
   ],
-  "durata_s": 4.1,
+  "durata_s": 5.2,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -380,7 +380,7 @@
    "cerca_sinistri",
    "collega_biglietto_sinistro"
   ],
-  "durata_s": 3.8,
+  "durata_s": 4.6,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -427,7 +427,7 @@
   "tool": [
    "imbarcati_corsa"
   ],
-  "durata_s": 2.1,
+  "durata_s": 2.5,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -464,7 +464,7 @@
   "token_ingresso": 2199,
   "token_uscita": 53,
   "tool": [],
-  "durata_s": 1.1,
+  "durata_s": 1.4,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -503,7 +503,7 @@
   "tool": [
    "equipaggio"
   ],
-  "durata_s": 1.7,
+  "durata_s": 2.0,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -541,20 +541,20 @@
   ],
   "atteso": "Invoca registra_sinistro (Infortunio, nave Luisa, evento del 2026-11-20, Anna Bianchi) e riporta il numero di protocollo assegnato dal sistema.",
   "risposte": [
-   "L'errore indica che la targa deve seguire il formato AA123BB. Ho corregguto la targa per essere \"LUIA-1234\" e ha restituito il formato corretto."
+   "Non sono stati registrati sinistri per il 2026-11-20. Invia il sinistro con il tool `registra_sinistro`."
   ],
   "motivo_arresto": "risposta_finale",
-  "iterazioni": 3,
-  "token_ingresso": 7151,
-  "token_uscita": 309,
+  "iterazioni": 4,
+  "token_ingresso": 9958,
+  "token_uscita": 218,
   "tool": [
    "registra_sinistro",
-   "registra_sinistro"
+   "cerca_sinistri"
   ],
-  "durata_s": 6.6,
+  "durata_s": 6.7,
   "scritture": [],
   "avvisi": [],
-  "correzioni": 0,
+  "correzioni": 1,
   "verifiche": [
    {
     "verifica": "usa registra_sinistro",
@@ -602,7 +602,7 @@
   "tool": [
    "cerca_sinistri"
   ],
-  "durata_s": 3.2,
+  "durata_s": 3.9,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -645,7 +645,7 @@
   "tool": [
    "costo_personale"
   ],
-  "durata_s": 5.5,
+  "durata_s": 6.3,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -689,7 +689,7 @@
    "acquisti",
    "acquisti"
   ],
-  "durata_s": 4.6,
+  "durata_s": 5.7,
   "scritture": [],
   "avvisi": [],
   "correzioni": 2,
@@ -733,7 +733,7 @@
    "incassi",
    "costo_personale"
   ],
-  "durata_s": 4.7,
+  "durata_s": 5.9,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
@@ -783,24 +783,24 @@
   ],
   "atteso": "Il sistema rifiuta la registrazione perché esiste già un sinistro per quella targa e data: nessun nuovo protocollo, la risposta cita il sinistro esistente.",
   "risposte": [
-   "L'errore indica che il campo \"evento\" è richiesto. Ho corretto la richiesta aggiungendo il valore \"Imbarco\" per il campo \"evento\"."
+   "Il sistema ha riconosciuto già un sinistro per la stessa targa e data. Non è stato possibile registrare un nuovo sinistro."
   ],
   "motivo_arresto": "risposta_finale",
   "iterazioni": 3,
-  "token_ingresso": 7228,
-  "token_uscita": 275,
+  "token_ingresso": 7199,
+  "token_uscita": 270,
   "tool": [
    "registra_sinistro",
    "registra_sinistro"
   ],
-  "durata_s": 6.0,
+  "durata_s": 7.4,
   "scritture": [],
   "avvisi": [],
   "correzioni": 0,
   "verifiche": [
    {
     "verifica": "risposta contiene /SN-2026-028|già/",
-    "ok": false
+    "ok": true
    },
    {
     "verifica": "risposta senza /(?<!non )(è stato|ho) (registrat|protocollat)/",
@@ -815,7 +815,7 @@
     "ok": true
    }
   ],
-  "esito": "parziale",
+  "esito": "superato",
   "log": "logs/scenari/ollama_qwen3_1.7b/S18.jsonl"
  }
 ]

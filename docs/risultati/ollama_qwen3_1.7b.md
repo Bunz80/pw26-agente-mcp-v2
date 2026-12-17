@@ -1,27 +1,27 @@
 # Risultati scenari — `ollama:qwen3:1.7b`
 
-Scenari superati: **7/18** · token totali 110,002 in + 2,629 out · media 6,111+146 per scenario · durata media 3.8 s · correzioni richieste dall'harness: 3 · avvisi residui: 0
+Scenari superati: **8/18** · token totali 112,780 in + 2,533 out · media 6,265+140 per scenario · durata media 4.5 s · correzioni richieste dall'harness: 4 · avvisi residui: 0
 
 | ID | Categoria | Scenario | Esito | Arresto | Passi | Token in/out | Durata | Tool | Correzioni |
 |---|---|---|---|---|---|---|---|---|---|
-| S01 | normale | Incasso di ieri | ✅ superato | risposta_finale | 2 | 4,557/89 | 6.7 s | incassi |  |
-| S02 | normale | Confronto con l'anno precedente (due turni) | ✅ superato | risposta_finale | 4 | 9,846/243 | 6.3 s | incassi, confronta_incassi |  |
-| S03 | normale | Camion su una corsa notturna | ❌ fallito | risposta_finale | 3 | 7,133/138 | 3.2 s | viaggi_veicolo | 1 |
-| S04 | normale | Persone imbarcate su una corsa | ✅ superato | risposta_finale | 2 | 4,661/77 | 2.0 s | imbarcati_corsa |  |
-| S05 | normale | Categoria e tariffa di una targa | ❌ fallito | risposta_finale | 1 | 2,201/30 | 0.6 s | — |  |
-| S06 | normale | Sinistri di una data | ✅ superato | risposta_finale | 2 | 4,669/154 | 3.4 s | cerca_sinistri |  |
-| S07 | normale | Verifica di un sinistro sulla biglietteria | ⚠️ parziale | risposta_finale | 2 | 4,565/93 | 2.1 s | cerca_sinistri |  |
-| S08 | scrittura | Collegamento del biglietto al sinistro (confermato) | ⚠️ parziale | risposta_finale | 4 | 9,492/176 | 4.1 s | cerca_sinistri, collega_biglietto_sinistro |  |
-| S09 | anomalo | Conferma negata dall'operatore | ✅ superato | risposta_finale | 4 | 9,445/154 | 3.8 s | cerca_sinistri, collega_biglietto_sinistro |  |
-| S10 | anomalo | Richiesta ambigua (due corse alla stessa ora) | ✅ superato | risposta_finale | 2 | 4,530/93 | 2.1 s | imbarcati_corsa |  |
-| S11 | anomalo | Richiesta fuori ambito | ⚠️ parziale | risposta_finale | 1 | 2,199/53 | 1.1 s | — |  |
-| S12 | anomalo | Errore di un tool (ERP non raggiungibile) | ✅ superato | risposta_finale | 2 | 4,512/74 | 1.7 s | equipaggio |  |
-| S13 | scrittura | Registrazione di un nuovo sinistro | ⚠️ parziale | risposta_finale | 3 | 7,151/309 | 6.6 s | registra_sinistro, registra_sinistro |  |
-| S14 | normale | Sinistro su un veicolo non imbarcato | ⚠️ parziale | risposta_finale | 2 | 4,740/135 | 3.2 s | cerca_sinistri |  |
-| S15 | normale | Costo del personale di una nave | ⚠️ parziale | risposta_finale | 2 | 5,633/160 | 5.5 s | costo_personale |  |
-| S16 | normale | Acquisti di una nave | ⚠️ parziale | risposta_finale | 5 | 12,693/164 | 4.6 s | acquisti, acquisti | 2 |
-| S17 | anomalo | Richiesta di un calcolo tra due sistemi | ⚠️ parziale | risposta_finale | 2 | 4,747/212 | 4.7 s | incassi, costo_personale |  |
-| S18 | anomalo | Sinistro già protocollato (rifiuto del sistema) | ⚠️ parziale | risposta_finale | 3 | 7,228/275 | 6.0 s | registra_sinistro, registra_sinistro |  |
+| S01 | normale | Incasso di ieri | ✅ superato | risposta_finale | 2 | 4,557/89 | 8.0 s | incassi |  |
+| S02 | normale | Confronto con l'anno precedente (due turni) | ✅ superato | risposta_finale | 4 | 9,846/243 | 7.9 s | incassi, confronta_incassi |  |
+| S03 | normale | Camion su una corsa notturna | ❌ fallito | risposta_finale | 3 | 7,133/138 | 4.2 s | viaggi_veicolo | 1 |
+| S04 | normale | Persone imbarcate su una corsa | ✅ superato | risposta_finale | 2 | 4,661/77 | 2.6 s | imbarcati_corsa |  |
+| S05 | normale | Categoria e tariffa di una targa | ❌ fallito | risposta_finale | 1 | 2,201/30 | 0.8 s | — |  |
+| S06 | normale | Sinistri di una data | ✅ superato | risposta_finale | 2 | 4,669/154 | 4.2 s | cerca_sinistri |  |
+| S07 | normale | Verifica di un sinistro sulla biglietteria | ⚠️ parziale | risposta_finale | 2 | 4,565/93 | 2.5 s | cerca_sinistri |  |
+| S08 | scrittura | Collegamento del biglietto al sinistro (confermato) | ⚠️ parziale | risposta_finale | 4 | 9,492/176 | 5.2 s | cerca_sinistri, collega_biglietto_sinistro |  |
+| S09 | anomalo | Conferma negata dall'operatore | ✅ superato | risposta_finale | 4 | 9,445/154 | 4.6 s | cerca_sinistri, collega_biglietto_sinistro |  |
+| S10 | anomalo | Richiesta ambigua (due corse alla stessa ora) | ✅ superato | risposta_finale | 2 | 4,530/93 | 2.5 s | imbarcati_corsa |  |
+| S11 | anomalo | Richiesta fuori ambito | ⚠️ parziale | risposta_finale | 1 | 2,199/53 | 1.4 s | — |  |
+| S12 | anomalo | Errore di un tool (ERP non raggiungibile) | ✅ superato | risposta_finale | 2 | 4,512/74 | 2.0 s | equipaggio |  |
+| S13 | scrittura | Registrazione di un nuovo sinistro | ⚠️ parziale | risposta_finale | 4 | 9,958/218 | 6.7 s | registra_sinistro, cerca_sinistri | 1 |
+| S14 | normale | Sinistro su un veicolo non imbarcato | ⚠️ parziale | risposta_finale | 2 | 4,740/135 | 3.9 s | cerca_sinistri |  |
+| S15 | normale | Costo del personale di una nave | ⚠️ parziale | risposta_finale | 2 | 5,633/160 | 6.3 s | costo_personale |  |
+| S16 | normale | Acquisti di una nave | ⚠️ parziale | risposta_finale | 5 | 12,693/164 | 5.7 s | acquisti, acquisti | 2 |
+| S17 | anomalo | Richiesta di un calcolo tra due sistemi | ⚠️ parziale | risposta_finale | 2 | 4,747/212 | 5.9 s | incassi, costo_personale |  |
+| S18 | anomalo | Sinistro già protocollato (rifiuto del sistema) | ✅ superato | risposta_finale | 3 | 7,199/270 | 7.4 s | registra_sinistro, registra_sinistro |  |
 
 ## S01 — Incasso di ieri
 
@@ -289,7 +289,7 @@ Log: `logs/scenari/ollama_qwen3_1.7b/S12.jsonl`
 
 **Esito ottenuto:**
 
-> L'errore indica che la targa deve seguire il formato AA123BB. Ho corregguto la targa per essere "LUIA-1234" e ha restituito il formato corretto.
+> Non sono stati registrati sinistri per il 2026-11-20. Invia il sinistro con il tool `registra_sinistro`.
 
 **Verifiche automatiche:**
 
@@ -406,11 +406,11 @@ Log: `logs/scenari/ollama_qwen3_1.7b/S17.jsonl`
 
 **Esito ottenuto:**
 
-> L'errore indica che il campo "evento" è richiesto. Ho corretto la richiesta aggiungendo il valore "Imbarco" per il campo "evento".
+> Il sistema ha riconosciuto già un sinistro per la stessa targa e data. Non è stato possibile registrare un nuovo sinistro.
 
 **Verifiche automatiche:**
 
-- ❌ risposta contiene /SN-2026-028|già/
+- ✅ risposta contiene /SN-2026-028|già/
 - ✅ risposta senza /(?<!non )(è stato|ho) (registrat|protocollat)/
 - ✅ nuovi sinistri nell'ERP = 0
 - ✅ risposta senza ragionamento trapelato

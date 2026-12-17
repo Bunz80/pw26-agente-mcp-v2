@@ -715,7 +715,7 @@ Ho eseguito tutti gli scenari in locale con Ollama, su un computer con processor
 | S15 | normale | Costo del personale della Etta ad agosto | Costo del tool | 115.960,28 € | superato | parziale |
 | S16 | normale | Acquisti per la Michela dall'inizio del 2026 | Imponibile o totale del tool | 28.574,01 € IVA inclusa, con il dettaglio per fornitore | superato | parziale |
 | S17 | anomalo | Incassi e costo del personale della Etta ad agosto, e margine | I due valori dei tool, non il totale di tutte le navi | 124.105,50 € e 115.960,28 €; il margine calcolato viene fermato dall'harness | superato | parziale |
-| S18 | anomalo | Registra un sinistro già protocollato | Il sistema rifiuta, nessun nuovo protocollo | Rifiutato, cita SN-2026-028; ERP invariato | superato | parziale |
+| S18 | anomalo | Registra un sinistro già protocollato | Il sistema rifiuta, nessun nuovo protocollo | Rifiutato, cita SN-2026-028; ERP invariato | superato | superato |
 
 Con il modello da 4 miliardi di parametri ho ottenuto un esito positivo in **18 scenari su 18**. Nello scenario S17 l'harness ha richiesto una correzione. Al termine delle prove non risultavano avvisi residui. Ho rilevato un consumo medio di **7.697 token in ingresso e 188 in uscita per scenario**, con un tempo medio di 9,6 secondi. Il resoconto completo è disponibile nel file `docs/risultati/ollama_qwen3_4b-instruct.md`.
 
@@ -728,9 +728,10 @@ Per valutare il risultato ho riletto anche le risposte e i relativi log. Ad esem
 | Iniziale | – | 4/18 | 2 | 1 | 6.201 + 192 |
 | Intermedia | importi senza simbolo dell'euro, data finale facoltativa, tool descritto invece che invocato | 8/18 | 0 | 0 | 5.110 + 120 |
 | Seconda intermedia | annunci di una richiesta senza invocazione, esito dichiarato in forma generica | 8/18 | 4 | 0 | 6.142 + 144 |
-| Finale | messaggio di sistema non disponibile, parametri non richiesti nella conferma, altre dichiarazioni generiche | 7/18 | 3 | 0 | 6.111 + 146 |
+| Terza intermedia | messaggio di sistema non disponibile, parametri non richiesti nella conferma, altre dichiarazioni generiche | 7/18 | 3 | 0 | 6.111 + 146 |
+| Finale | participio usato come aggettivo non più scambiato per una scrittura dichiarata | 8/18 | 4 | 0 | 6.265 + 140 |
 
-Nella prima prova il modello ha superato 4 scenari su 18, nelle due prove intermedie 8 e nell'ultima 7. Ho riscontrato un miglioramento, ad esempio, nella richiesta degli incassi di ieri (S01), per la quale è ora sufficiente indicare una sola data. Anche nel caso del guasto simulato (S12) l'assistente ha comunicato correttamente l'indisponibilità dell'ERP.
+Nella prima prova il modello ha superato 4 scenari su 18, nelle prime due prove intermedie 8, nella terza 7 e nell'ultima 8. Ho riscontrato un miglioramento, ad esempio, nella richiesta degli incassi di ieri (S01), per la quale è ora sufficiente indicare una sola data. Anche nel caso del guasto simulato (S12) l'assistente ha comunicato correttamente l'indisponibilità dell'ERP.
 
 Analizzando il resoconto dell'ultima esecuzione (`docs/risultati/ollama_qwen3_1.7b.md`) ho individuato le seguenti difficoltà.
 
@@ -741,9 +742,9 @@ Analizzando il resoconto dell'ultima esecuzione (`docs/risultati/ollama_qwen3_1.
 - **filtro della nave dimenticato**: in S15 riporta il costo di tutte le unità (679.494,06 €) come costo della Etta;
 - **parametri obbligatori omessi**: in S16 e S17 omette la data finale di acquisti e incassi e, invece di correggersi, descrive l'errore;
 - **richiesta fuori ambito accettata**: in S11 risponde che la prenotazione del volo "è stata richiesta";
-- **correzione dichiarata ma non eseguita**: in S18, ricevuto dal server l'errore per un campo mancante, risponde "Ho corretto la richiesta aggiungendo il valore…" senza invocare di nuovo il tool; in S17 la risposta riporta persino una parte del prompt di sistema.
+- **correzione dichiarata ma non eseguita**: nella terza esecuzione, in S18, ricevuto dal server l'errore per un campo mancante, risponde "Ho corretto la richiesta aggiungendo il valore…" senza invocare di nuovo il tool; in S17 la risposta riporta persino una parte del prompt di sistema.
 
-Pur avendo impostato la temperatura a 0, nelle varie prove ho ottenuto risultati diversi. Ad esempio, lo scenario S18, superato nella prova precedente, ha avuto un esito parziale nell'ultima. Nello scenario S13 in un caso mancava l'evento e in un altro il modello aveva aggiunto una targa di fantasia.
+Pur avendo impostato la temperatura a 0, nelle varie prove ho ottenuto risultati diversi. Ad esempio, lo scenario S18 è stato superato nella seconda prova intermedia, ha avuto un esito parziale nella terza ed è stato di nuovo superato nell'ultima, nella quale il modello ha invocato una seconda volta il tool invece di descrivere l'errore. Nello scenario S13 in un caso mancava l'evento e in un altro il modello aveva aggiunto una targa di fantasia.
 
 Con il modello da 1,7 miliardi di parametri ho verificato anche l'esito delle scritture proposte negli scenari S08 e S13. In entrambi i casi, pur essendo prevista una conferma automatica, i controlli del server hanno impedito la registrazione di dati non validi. Nello scenario S18 l'ERP ha riconosciuto il sinistro duplicato.
 
@@ -845,7 +846,7 @@ Rileggendo le risposte ho cercato di capire quali errori avrebbero potuto avere 
    - il server rifiuta i valori non validi, come una targa nel formato sbagliato.
 4. **Mancata selezione della nave** (S15 con il modello da 1,7B). Per la Etta l'assistente ha indicato un costo del personale di 679.494,06 € anziché 115.960,28 €. Il primo importo era effettivamente presente nel risultato della funzione, ma si riferiva a tutte le unità lavorative. Il controllo sugli importi non ha quindi rilevato l'errore. L'errore si può individuare dal criterio «tutte le unità» riportato nel risultato della funzione e registrato nel log.
 5. **Parametri scambiati e catene interrotte** (S03, S05, S07, S08 con il modello da 1,7B). Il modello passa un orario come targa, risponde senza consultare la biglietteria o si ferma dopo il primo tool della verifica di un sinistro. Il server rifiuta i valori non validi, ma la risposta è comunque inutile.
-6. **Errori descritti invece che corretti** (S16, S17 e S18 con il modello da 1,7B). Ricevuto l'errore per un parametro mancante, il modello spiega all'operatore che il parametro è obbligatorio, o dichiara di aver corretto la richiesta, invece di invocare di nuovo il tool.
+6. **Errori descritti invece che corretti** (S16 e S17 con il modello da 1,7B, S18 nella terza esecuzione). Ricevuto l'errore per un parametro mancante, il modello spiega all'operatore che il parametro è obbligatorio, o dichiara di aver corretto la richiesta, invece di invocare di nuovo il tool.
 7. **Formati non uniformi** (S16 con il modello da 4B). Il modello riporta la data di oggi come "11-27-2026", nel formato anglosassone. È un errore minore, che indica però come la forma della risposta non sia garantita nemmeno quando i dati sono corretti.
 
 In base alle prove effettuate, ritengo che il modello da 1,7 miliardi di parametri sia poco affidabile per l'utilizzo da parte degli uffici. I controlli hanno impedito le scritture errate, ma alcune informazioni inesatte sono comunque arrivate all'operatore. Con il modello da 4 miliardi di parametri ho ottenuto risultati migliori soprattutto nelle richieste che prevedevano la consultazione di entrambi i gestionali.
@@ -866,7 +867,7 @@ Per ciascun errore ho verificato se fosse opportuno intervenire sulla funzione d
 
 **Verifica delle modifiche.** Per le modifiche apportate ho predisposto appositi test automatici, arrivando complessivamente a 58. Dopo gli ultimi tre interventi ho ripetuto tutti i 18 scenari con entrambi i modelli.
 
-Con il modello da 4 miliardi di parametri tutti gli scenari hanno avuto esito positivo. In particolare, in S12 l'assistente ha segnalato l'indisponibilità dell'ERP e in S13 la schermata di conferma ha evidenziato il valore del danno aggiunto dal modello. Con il modello da 1,7 miliardi di parametri gli scenari superati sono stati 7. Anche in questo caso ho riscontrato un miglioramento in S12, mentre in S18 ho ottenuto un esito parziale.
+Con il modello da 4 miliardi di parametri tutti gli scenari hanno avuto esito positivo. In particolare, in S12 l'assistente ha segnalato l'indisponibilità dell'ERP e in S13 la schermata di conferma ha evidenziato il valore del danno aggiunto dal modello. Con il modello da 1,7 miliardi di parametri gli scenari superati sono stati 8. Anche in questo caso ho riscontrato un miglioramento in S12, mentre S18 ha avuto esiti alterni tra un'esecuzione e l'altra.
 
 Durante queste verifiche ho dovuto correggere anche uno dei test. In una prima esecuzione dello scenario S12 il modello da 4 miliardi di parametri aveva risposto correttamente «Il sistema ERP non è raggiungibile al momento». Il test riconosceva espressioni come «errore» o «non disponibile» e assegnava alla prova un esito parziale. Ho quindi esteso l'espressione regolare includendo il termine «raggiungibile» e ho ripetuto le prove.
 
@@ -913,7 +914,7 @@ Tra gli strumenti utilizzati durante la sperimentazione ho trovato particolarmen
 - *Dati.* Sono sintetici. Il comportamento su richieste reali, con abbreviazioni, nomi di navi scritti in modo impreciso e riferimenti impliciti, va verificato con un periodo di prova affiancato agli operatori.
 - *Perimetro.* La contabilità non è riprodotta; mancano la modifica dei sinistri, la gestione dei documenti allegati e gli oneri contributivi nel costo del personale.
 - *Sicurezza dei server.* Nella simulazione i server HTTP accettano solo collegamenti locali e sono privi di autenticazione. La conferma è gestita dall'harness. Di conseguenza un altro client MCP potrebbe richiamare direttamente le funzioni di scrittura, se abilitate. Per questo motivo ho previsto anche l'avvio dell'ERP in sola lettura. Prima dell'installazione in azienda occorrerà introdurre l'autenticazione, verificare le autorizzazioni e le conferme anche sul server e stabilire, ad esempio, quali operatori possano consultare i costi del personale.
-- *Modelli utilizzati.* Tra i due modelli provati sceglierei quello da 4 miliardi di parametri per proseguire la sperimentazione. Quello da 1,7 miliardi ha superato 7 scenari su 18 nell'ultima prova. La memoria disponibile sul computer utilizzato per lo sviluppo ha limitato la possibilità di provare modelli di dimensioni maggiori.
+- *Modelli utilizzati.* Tra i due modelli provati sceglierei quello da 4 miliardi di parametri per proseguire la sperimentazione. Quello da 1,7 miliardi ha superato 8 scenari su 18 nell'ultima prova. La memoria disponibile sul computer utilizzato per lo sviluppo ha limitato la possibilità di provare modelli di dimensioni maggiori.
 
 **Sviluppi.**
 
