@@ -151,6 +151,7 @@ def test_turni_precedenti_valgono_per_i_dati_letti_non_per_le_scritture() -> Non
 def test_fatti_letti_non_sono_scritture_dichiarate() -> None:
     fonti = ['{"protocollo": "SN-2026-002", "numero_biglietto": "GL26020016646"}']
     assert not verifica_risposta("Il numero di biglietto associato è GL26020016646.", "?", fonti, [])
+    assert not verifica_risposta("Il numero di biglietto associato alla corsa è **GL26020016646**.", "?", fonti, [])
     assert not verifica_risposta("Il sinistro è stato registrato con protocollo SN-2026-002 il 17/01.", "?", fonti, [])
     assert verifica_risposta("Il sinistro è stato registrato con protocollo SN-2026-099.", "?", fonti, [])
     assert verifica_risposta("Ho registrato il sinistro SN-2026-002.", "?", fonti, [])

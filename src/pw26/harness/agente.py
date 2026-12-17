@@ -63,9 +63,9 @@ MESSAGGIO_CORREZIONE = (
     "che lo restituisce. Altrimenti riscrivi la risposta riportando solo ciò che risulta dai tool.")
 # La risposta afferma di aver modificato dati ("ho registrato", "è stato collegato"), non preceduto da "non"
 DICHIARA_SCRITTURA = re.compile(r"(?<!non )\b(è stat[ao]|sono stat[ei]|ho|abbiamo)\s+(\w+\s+)?(registrat|protocollat|collegat|inserit|creat|aggiornat|associat)\w*\b", re.I)
-# "biglietto collegato al sinistro", ma non l'uso come aggettivo: "il biglietto associato è GL..."
+# "biglietto collegato al sinistro", ma non l'uso come aggettivo: "il biglietto associato (alla corsa) è GL..."
 DICHIARA_SCRITTURA_NOMINALE = re.compile(r"\b(sinistro|protocollo|biglietto)(\s+n\.?)?(\s+SN-\d{4}-\d{3})?\s*:?\s+(registrat|protocollat|collegat|inserit|associat)\w*\b"
-                                         r"(?!\s+(è|era|risulta|corrisponde)\b)", re.I)
+                                         r"(?![^.;!?\n]{0,40}?\s(è|era|risulta|corrisponde)\b)", re.I)
 # participio coordinato nella stessa frase: "ho registrato il sinistro e collegato il biglietto"
 COORDINATA = re.compile(r"\be\s+(registrat|protocollat|collegat|associat|inserit)\w*", re.I)
 TOOL_PER_VERBO = {"registrat": "registra_sinistro", "protocollat": "registra_sinistro", "creat": "registra_sinistro",
