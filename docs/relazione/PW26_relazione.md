@@ -17,15 +17,15 @@
 
 La realizzazione di questo progetto mi ha permesso di mettere insieme diverse conoscenze acquisite durante il percorso universitario e di integrarle con le competenze maturate nel corso della mia esperienza lavorativa.
 
-Occupandomi da diversi anni della gestione dei sistemi informatici aziendali, ho avuto modo di affrontare molte delle tematiche trattate durante il corso di laurea, approfondendone gli aspetti teorici e comprendendone meglio l'applicazione pratica. Il progetto riguarda un assistente destinato agli uffici interni, che lavora su due sistemi diversi: la biglietteria e l'ERP. Per questo, accanto alla programmazione e alle basi dati, hanno avuto un ruolo importante le conoscenze sull'integrazione dei dati.
+Occupandomi da diversi anni della gestione dei sistemi informatici aziendali, ho avuto modo di affrontare molte delle tematiche trattate durante il corso di laurea e di approfondirne gli aspetti teorici. In particolare, per la realizzazione di questo progetto mi sono state utili le conoscenze relative alla programmazione, alle basi di dati e all'integrazione tra sistemi informativi.
 
-**Programmazione 2.** Ho utilizzato i principi della programmazione orientata agli oggetti per organizzare il codice e separare le diverse funzionalità. Le classi `Biglietteria` ed `Erp` contengono le regole dei due gestionali, la classe `Raccordo` gestisce la corrispondenza tra i due sistemi e la classe `Agente` il sistema di controllo. La classe astratta `FornitoreModello` permette di utilizzare diversi modelli senza modificare il funzionamento dell'intero sistema, applicando i concetti di astrazione e polimorfismo.
+**Programmazione 2.** Ho utilizzato i principi della programmazione orientata agli oggetti per organizzare il codice. Ho suddiviso le funzionalità dei due gestionali nelle classi `Biglietteria` ed `Erp`, affidando alla classe `Raccordo` il compito di mettere in relazione i dati delle navi. La classe `Agente` gestisce il funzionamento dell'assistente. Attraverso la classe astratta `FornitoreModello` ho applicato i concetti di astrazione e polimorfismo, con la possibilità di cambiare il modello di intelligenza artificiale senza modificare la classe `Agente`.
 
-**Basi di dati.** Le conoscenze acquisite sono state fondamentali per la progettazione di due database relazionali separati, uno per la biglietteria (28 tabelle) e uno per l'ERP (15 tabelle). Ho utilizzato il modello entità-relazione, le query SQL di aggregazione per gli incassi e i costi, e le transazioni per garantire che l'assegnazione del numero di protocollo e la registrazione di un sinistro avvengano insieme. Il problema di collegare dati che due sistemi identificano in modo diverso è un tema classico dell'integrazione tra basi dati.
+**Basi di dati.** Per la progettazione dei due database relazionali, composti rispettivamente da 28 tabelle per la biglietteria e 15 per l'ERP, ho utilizzato il modello entità-relazione. Ho inoltre utilizzato le query SQL di aggregazione per il calcolo degli incassi e dei costi e le transazioni per la gestione del protocollo. Ad esempio, se la registrazione di un sinistro non va a buon fine, deve essere annullato anche l'incremento del numero progressivo.
 
 **Ingegneria del software.** Ho applicato le metodologie studiate per organizzare le diverse fasi del progetto, dall'analisi delle esigenze degli uffici allo sviluppo e alla verifica delle funzionalità. Ho utilizzato diagrammi UML ed ER e predisposto 58 test automatici e 18 scenari di verifica.
 
-**Algoritmi e strutture dati.** Ho applicato i concetti studiati nella realizzazione del ciclo di funzionamento dell'agente, prevedendo condizioni di arresto per evitare ripetizioni senza risultato, e nella tabella che associa ogni funzione al server che la mette a disposizione. Un'altra applicazione riguarda il calcolo delle ore notturne di un turno, che deve gestire i turni a cavallo della mezzanotte suddividendo l'intervallo nelle fasce orarie previste dal contratto.
+**Algoritmi e strutture dati.** Ho applicato i concetti studiati nella realizzazione del ciclo di funzionamento dell'agente e nella gestione della tabella che associa ogni funzione al relativo server. Ho inoltre previsto delle condizioni di arresto per evitare che l'agente ripeta più volte la stessa operazione senza ottenere un risultato. Un'altra applicazione riguarda il calcolo delle ore notturne. Nel caso di un turno che inizia la sera e termina il giorno successivo, ho dovuto suddividere le ore di lavoro in base alle fasce orarie previste dal contratto.
 
 **Architettura dei calcolatori.** Le conoscenze relative ai processori, alla RAM e alle GPU mi sono state utili per comprendere i requisiti hardware necessari all'esecuzione dei modelli in locale. Durante la sperimentazione ho potuto osservare come le risorse disponibili influiscano sui tempi di risposta e sulla scelta del modello.
 
@@ -47,9 +47,9 @@ Nel complesso, il progetto mi ha dato la possibilità di applicare le conoscenze
 
 ## Fasi di lavoro e relativi tempi di implementazione per la predisposizione dell'elaborato
 
-Ho suddiviso la realizzazione del progetto in diverse fasi, partendo dall'analisi delle attività di back-office e dalla raccolta delle domande che gli uffici rivolgono più spesso ai sistemi aziendali.
+Per organizzare il lavoro sono partito dalle richieste che la segreteria e l'amministrazione rivolgono abitualmente all'ufficio informatico.
 
-La conoscenza dei gestionali in uso nell'azienda presso cui lavoro mi ha permesso di individuare le funzionalità da sviluppare, le regole di calcolo da rispettare e i punti in cui i due sistemi non dialogano tra loro.
+Conoscendo i gestionali utilizzati in azienda, ho potuto individuare quali informazioni fossero già disponibili, come venissero calcolati gli importi e in quali casi fosse necessario consultare entrambi i sistemi.
 
 Una volta definite le funzionalità, ho iniziato a sviluppare i diversi componenti del sistema, verificandone progressivamente il funzionamento.
 
@@ -71,49 +71,55 @@ L'esperienza maturata nello sviluppo di applicazioni aziendali, la conoscenza de
 
 ### Difficoltà incontrate e soluzioni adottate
 
-Durante la realizzazione del progetto ho incontrato diverse difficoltà, alcune legate all'integrazione di due sistemi e altre al comportamento dei modelli di intelligenza artificiale.
+Le prime difficoltà che ho incontrato hanno riguardato la gestione dei dati della biglietteria e dell'ERP. Altre sono emerse durante le prove con i due modelli di intelligenza artificiale.
 
-**Le navi chiamate in modo diverso nei due sistemi**
+**Identificazione della stessa nave nei due gestionali**
 
-La biglietteria e l'ERP identificano la stessa nave in modo diverso. Nella biglietteria la nave ha un identificativo numerico e un nome in maiuscolo; nell'ERP è un'unità lavorativa con un proprio codice e, per gli acquisti, uno o più magazzini di bordo. Non esiste un codice condiviso.
+Per chi lavora in azienda è normale fare riferimento a una nave indicandone semplicemente il nome. Dal punto di vista informatico, però, la stessa nave viene identificata in maniera diversa a seconda del gestionale utilizzato.
 
-Una prima soluzione possibile era spiegare la corrispondenza al modello nelle istruzioni, ma un modello di piccole dimensioni l'avrebbe applicata in modo poco affidabile. Ho quindi realizzato un'anagrafica comune delle navi, esterna ai due gestionali, e ho fatto in modo che siano i server a tradurre: ogni funzione restituisce la nave con lo stesso codice e lo stesso nome, e accetta il nome scritto in qualsiasi forma.
+Nella biglietteria ogni nave ha un identificativo numerico e il nome è registrato in maiuscolo. Nell'ERP, per la gestione dei turni, la nave è un'unità lavorativa con un proprio codice, mentre per gli acquisti può avere uno o più magazzini di bordo.
+
+Inizialmente avevo preso in considerazione la possibilità di indicare queste corrispondenze nelle istruzioni da fornire al modello. Ho preferito gestirle direttamente nel software, realizzando un'anagrafica comune, esterna ai due gestionali. In questo modo, qualunque sia il sistema consultato, l'assistente riceve sempre lo stesso codice e lo stesso nome per ciascuna nave.
 
 **Generazione di dati coerenti tra due sistemi**
 
-Una delle difficoltà è stata quella di generare dati che fossero coerenti tra i due sistemi. Un dipendente non può essere di turno su una nave in un giorno in cui la nave non ha corse, e un sinistro su un veicolo deve riferirsi, nella maggior parte dei casi, a un viaggio effettivamente venduto.
+Dovendo simulare l'attività di una compagnia di navigazione, ho dovuto tenere conto anche della relazione tra le corse effettuate, i turni del personale e i sinistri. Ad esempio, se per una determinata giornata non avevo previsto corse per una nave, nella simulazione non dovevo generare turni di imbarco per il relativo equipaggio.
 
-Ho quindi generato prima la biglietteria e poi l'ERP a partire da questa, ricavando i turni dalle corse e i sinistri dai viaggi. Durante i primi test sono emerse alcune incongruenze, che ho successivamente corretto.
+Ho quindi generato prima i dati della biglietteria e successivamente quelli dell'ERP. Per i turni ho fatto riferimento alle corse e per la maggior parte dei sinistri che riguardano i veicoli ho utilizzato i viaggi presenti nella biglietteria. I primi test mi hanno permesso di individuare e correggere alcune incongruenze.
 
-**Incasso di una nave confuso con l'incasso totale**
+**Calcolo degli incassi per singola nave**
 
-Nelle prime prove la richiesta "incassi della nave Etta e costo del suo personale ad agosto" portava il modello a riportare come incasso della nave il totale di tutte le navi. La funzione degli incassi non permetteva di filtrare per nave e il modello prendeva il primo totale disponibile.
+Durante una delle prime prove ho chiesto all'assistente quanto avesse incassato la nave Etta nel mese di agosto e quale fosse stato il costo del relativo personale. Controllando la risposta mi sono accorto che l'importo indicato per la Etta corrispondeva all'incasso di tutte le navi.
 
-Invece di aggiungere una regola nelle istruzioni, ho aggiunto alla funzione il parametro facoltativo `nave`: con il filtro il modello ottiene direttamente il dato corretto e non deve sceglierlo da un elenco.
+La funzione che avevo realizzato permetteva di selezionare il periodo, ma mancava la possibilità di specificare la nave. Il modello utilizzava il primo totale disponibile. Ho quindi aggiunto il parametro facoltativo `nave`, in modo che sia la funzione della biglietteria a selezionare le corse della nave.
 
 **Durata dei turni in ore decimali**
 
-L'ERP registra la durata dei turni in ore decimali. Durante i test un valore come 10.58 veniva letto dal modello come 10 ore e 58 minuti, mentre corrisponde a 10 ore e 35 minuti. Ho quindi modificato la funzione dell'equipaggio perché restituisca la durata già convertita in ore e minuti.
+Un altro problema si è presentato con la durata dei turni, che nell'ERP viene espressa in ore decimali. Ad esempio, il modello interpretava il valore `10.58` come 10 ore e 58 minuti. La parte decimale, moltiplicata per 60, corrisponde invece a circa 35 minuti. Ho quindi modificato la funzione `equipaggio` in modo da restituire direttamente la durata del turno in ore e minuti.
 
-**Funzioni descritte invece che utilizzate**
+**Mancata esecuzione delle funzioni**
 
-In alcune prove il modello, invece di utilizzare una funzione, rispondeva spiegando all'operatore che "è necessario chiamare il tool `veicolo`" e si fermava. Ho aggiunto all'harness un controllo che riconosce questa situazione e rimanda la risposta al modello.
+In alcuni casi, chiedendo informazioni su un veicolo, ricevevo come risposta «è necessario chiamare il tool `veicolo`». L'assistente aveva individuato la funzione da utilizzare, ma si fermava senza eseguire la ricerca. Ho quindi inserito nell'harness un controllo che in questi casi richiede al modello di completare l'operazione.
 
 La prima versione del controllo produceva falsi allarmi, perché alcuni nomi delle funzioni, come `veicolo` ed `equipaggio`, sono anche parole italiane di uso comune. Ho quindi reso il controllo più preciso e ho trasformato i casi incontrati in test automatici.
 
-**Falsi allarmi dei controlli sulle risposte**
+**Controlli sulle risposte dell'assistente**
 
-I controlli dell'harness segnalano, tra l'altro, le risposte che dichiarano un'operazione non eseguita. Nelle prime esecuzioni hanno prodotto falsi allarmi quando una parola come "associato" era usata come aggettivo ("il biglietto associato è…") e quando la risposta riportava un fatto letto dai dati ("il sinistro è stato registrato con protocollo SN-2026-002", riferito a un sinistro già esistente). Ho affinato la verifica e ho trasformato anche queste frasi in test.
+Una delle verifiche che ho previsto riguarda le operazioni che l'assistente dichiara di aver eseguito. Ho dovuto però distinguere il caso in cui l'operatore chiede di registrare un nuovo sinistro da quello in cui richiede informazioni su un sinistro già protocollato.
 
-**Errori di sistema e dettagli interni**
+Ad esempio, la frase «il sinistro è stato registrato con protocollo SN-2026-002» può essere la risposta corretta a una semplice consultazione. Inizialmente il controllo segnalava un errore anche in questo caso e per espressioni come «il biglietto associato è…». Ho modificato il controllo e inserito queste frasi tra i test automatici.
 
-Per verificare il comportamento dell'agente in caso di guasto ho previsto la possibilità di simulare un sistema non raggiungibile. Inizialmente il server restituiva un errore generico, per non esporre dettagli interni, e il modello tendeva a ipotizzarne una causa sbagliata, ad esempio una nave inesistente. Ho quindi fatto in modo che il server restituisca un messaggio esplicito di sistema non disponibile, che non rivela dettagli tecnici ma chiarisce che il problema non dipende dalla richiesta.
+**Mancata disponibilità di un gestionale**
+
+Per verificare come si comportasse l'assistente in caso di problemi di collegamento, ho simulato l'indisponibilità dell'ERP durante una richiesta relativa all'equipaggio. Inizialmente, ricevendo un messaggio di errore generico, il modello ipotizzava che la nave indicata non fosse presente nell'anagrafica.
+
+Ho quindi modificato il messaggio restituito dal server, specificando che il sistema non era raggiungibile e che la richiesta non era stata elaborata. I dettagli tecnici dell'errore rimangono nel log del server.
 
 **Limiti delle risorse hardware**
 
 Per la sperimentazione ho utilizzato un computer portatile dotato di 16 GB di memoria RAM. Per questo ho scelto modelli di piccole dimensioni, eseguibili in locale, e ho contenuto la quantità di informazioni restituite dalle funzioni, in modo da non saturare la memoria e la finestra di contesto del modello.
 
-Le difficoltà incontrate durante lo sviluppo hanno confermato un principio che ho seguito in tutto il progetto: quando possibile, è preferibile correggere la struttura dei dati restituiti dalle funzioni piuttosto che aggiungere istruzioni al modello.
+Queste prove mi sono state utili anche per rivedere alcune delle funzioni che avevo sviluppato. Nel caso degli incassi e della durata dei turni, ad esempio, è stato sufficiente modificare i parametri della funzione o il formato del risultato per semplificare il lavoro dell'assistente.
 
 ## Risorse e strumenti impiegati
 
@@ -155,7 +161,7 @@ Come previsto dalla traccia, non ho utilizzato framework per la gestione degli a
 
 Ho sviluppato direttamente il sistema di controllo dell'agente, in modo da comprenderne meglio il funzionamento e poter intervenire sulle singole operazioni.
 
-Questa scelta mi ha permesso di avere un maggiore controllo sul codice e di analizzare più facilmente gli errori emersi durante i test. Si è rivelata utile anche nella gestione di due server: l'instradamento delle chiamate e il controllo dei nomi duplicati sono poche righe di codice, che posso leggere e verificare.
+Ho potuto così seguire le singole chiamate ai due server e risalire più facilmente alla causa degli errori. In particolare, ho gestito direttamente nel codice sia l'instradamento delle richieste sia il controllo dei nomi delle funzioni disponibili sui due server.
 
 ### Origine e generazione dei dati
 
@@ -191,19 +197,19 @@ Le modalità di utilizzo dell'intelligenza artificiale sono riportate anche nel 
 
 ## Obiettivi del progetto
 
-L'obiettivo principale del progetto è studiare e sperimentare l'integrazione dell'intelligenza artificiale all'interno di un sistema informativo aziendale composto da più gestionali.
+Con questo progetto ho voluto verificare in che modo l'intelligenza artificiale possa essere di supporto al lavoro della segreteria e dell'amministrazione di una compagnia di navigazione.
 
-In particolare, ho voluto verificare come, attraverso il protocollo MCP, un assistente possa supportare gli uffici di segreteria e di amministrazione consultando insieme la biglietteria e l'ERP, senza accedere direttamente ai database.
+Una delle richieste che ho preso in considerazione riguarda la gestione dei sinistri. Se un cliente segnala un danno alla propria autovettura, la segreteria deve poter verificare se, nel giorno indicato, il veicolo era effettivamente imbarcato e con quale biglietto aveva viaggiato.
 
-Ho individuato undici funzionalità. Sulla biglietteria: dati di un veicolo, viaggi di un veicolo, imbarcati su una corsa, incassi di un periodo e confronto degli incassi con l'anno precedente. Sull'ERP: ricerca dei sinistri, equipaggio di una nave in una data, costo del personale, acquisti, registrazione di un sinistro e collegamento di un biglietto a un sinistro.
+I dati del sinistro sono presenti nell'ERP, mentre quelli relativi alla vendita del biglietto e al check-in sono disponibili nella biglietteria. Mi interessava quindi capire se, partendo da un'unica richiesta dell'operatore, l'assistente fosse in grado di consultare entrambi i gestionali attraverso il protocollo MCP, senza accedere direttamente ai database.
 
-Le operazioni di modifica sono volutamente solo le ultime due. Entrambe aggiungono informazioni senza cancellare o sovrascrivere nulla, e nessuna funzione gestisce pagamenti o modifica importi.
+Per la biglietteria ho individuato cinque funzionalità che permettono di consultare i dati di un veicolo e i relativi viaggi, verificare gli imbarchi di una corsa, calcolare gli incassi di un periodo e confrontarli con quelli dell'anno precedente.
 
-Un obiettivo specifico è l'integrazione tra i due sistemi. Una domanda come "il veicolo del sinistro era a bordo quel giorno?" richiede di leggere il sinistro nell'ERP e il viaggio nella biglietteria, e di riconoscere che la nave indicata nei due sistemi è la stessa.
+Per l'ERP ho previsto la ricerca dei sinistri, la consultazione dell'equipaggio di una nave in una determinata giornata, il calcolo del costo del personale e la consultazione degli acquisti. Ho inoltre previsto la possibilità di protocollare un sinistro e di associarvi il numero del biglietto.
 
-Un altro obiettivo è mantenere il controllo sulle operazioni. Un dato sbagliato in un'analisi degli incassi o un sinistro registrato in modo errato potrebbero portare a decisioni sbagliate o a contestazioni con i clienti.
+Delle undici funzionalità realizzate, solo queste ultime due consentono di scrivere nell'ERP. Ho limitato le operazioni alla registrazione di un nuovo protocollo e alla compilazione di un campo ancora vuoto. L'assistente non può cancellare o sovrascrivere dati, effettuare pagamenti o modificare importi.
 
-Per questo motivo ho sviluppato un sistema di controllo, denominato harness, che gestisce le operazioni richieste dall'assistente, controlla eventuali errori, verifica che i dati citati nella risposta provengano dai gestionali e richiede l'autorizzazione dell'operatore prima di modificare i dati. Ho inoltre previsto la registrazione delle attività attraverso appositi log.
+Un altro aspetto che ho ritenuto importante riguarda il controllo delle operazioni. Ho sviluppato un sistema, denominato *harness*, che gestisce le richieste dell'assistente, verifica la corrispondenza di alcuni dati riportati nelle risposte con quelli restituiti dai gestionali e richiede la conferma dell'operatore prima di procedere con una registrazione. Le attività vengono riportate in appositi log.
 
 Infine, ho sperimentato modelli di intelligenza artificiale di piccole dimensioni, valutando la possibilità di eseguirli direttamente sull'infrastruttura aziendale.
 
@@ -220,7 +226,7 @@ Infine, ho sperimentato modelli di intelligenza artificiale di piccole dimension
 | Almeno 10 scenari, anche anomali | 18 scenari (10 normali, 2 di scrittura, 6 anomali), verifiche automatiche, resoconto generato | `scenari/`, `docs/risultati` |
 | Diagrammi UML ed ER | Casi d'uso, classi, sequenza, ER | `docs/diagrammi` |
 
-Oltre ai requisiti, il progetto si pone un obiettivo aziendale: essere il prototipo di un servizio interno basato su un modello eseguito in locale, così che i dati dell'impresa e dei dipendenti non lascino l'infrastruttura aziendale.
+La possibilità di eseguire il modello in locale è di particolare interesse per l'azienda, in quanto consentirebbe di elaborare anche le informazioni relative ai dipendenti all'interno della propria infrastruttura informatica.
 
 ## Contestualizzazione
 
@@ -248,7 +254,7 @@ Uno degli aspetti che ho ritenuto più importanti è il controllo delle operazio
 
 Per questo motivo ho sviluppato un harness, ovvero un sistema che gestisce la comunicazione tra il modello e i server MCP, controlla gli errori, limita il numero di operazioni e richiede l'autorizzazione dell'operatore prima di modificare i dati.
 
-Con più server l'harness svolge anche altri due compiti: indirizza ogni richiesta al server corretto e controlla che i dati citati nella risposta, come importi, numeri di protocollo, numeri di biglietto e orari, compaiano realmente nei risultati delle funzioni. Il secondo controllo è particolarmente importante per un assistente di analisi: un importo sbagliato in una risposta sugli incassi non produce un errore visibile, ma una decisione presa su un dato falso.
+Nel mio caso l'harness deve anche individuare a quale dei due server inoltrare la richiesta. Una volta ottenuta la risposta del modello, verifica che gli importi, i numeri di protocollo, i numeri di biglietto e gli orari riportati siano presenti tra i dati restituiti dalle funzioni. Un importo può sembrare plausibile anche quando è sbagliato, come ho avuto modo di verificare durante le prove sugli incassi.
 
 Le operazioni vengono registrate attraverso appositi log. Non ritengo opportuno affidare completamente a un modello linguistico la responsabilità di operazioni che potrebbero avere conseguenze sull'attività aziendale. L'intelligenza artificiale deve rappresentare uno strumento di supporto, mentre il controllo deve rimanere affidato al software e, quando necessario, all'operatore.
 
@@ -272,30 +278,32 @@ I sistemi informativi principali dell'azienda sono tre:
 - l'**ERP**, che gestisce il personale (contratti con il costo orario, turni di tutte le unità lavorative, straordinari e buoni pasto), il protocollo dei documenti, compresa la sezione dei sinistri, e gli acquisti con i magazzini di bordo e di terra;
 - la **contabilità**, che riceve i dati della biglietteria e dell'ERP.
 
-I primi due sono quelli consultati quotidianamente dagli uffici interni. Sono stati sviluppati in momenti diversi, con finalità diverse, e non condividono un'anagrafica: la stessa nave è un identificativo numerico nella biglietteria, un'unità lavorativa nell'ERP per il personale e uno o più magazzini per gli acquisti. È una situazione comune nelle imprese che hanno digitalizzato i propri processi un sistema alla volta.
+La biglietteria e l'ERP sono stati sviluppati in momenti diversi. Questo comporta, ad esempio, che per conoscere gli incassi, il costo del personale e gli acquisti relativi alla stessa nave occorre risalire alle corse effettuate, all'unità lavorativa e ai magazzini di bordo. I due gestionali non hanno un'anagrafica comune delle navi.
 
-Nella realtà l'adozione dell'ERP per la turnistica è ancora in corso. Nel progetto ho considerato lo scenario a regime, nel quale i turni di tutte le unità lavorative, navi, biglietterie e uffici, sono registrati nell'ERP.
+Attualmente in azienda stiamo ancora introducendo la gestione dei turni tramite l'ERP. Per la realizzazione del progetto ho ipotizzato che questa fase fosse già conclusa e che i turni del personale delle navi, delle biglietterie e degli uffici fossero tutti disponibili nel gestionale.
 
 #### La segreteria, l'amministrazione e l'integrazione dell'intelligenza artificiale
 
-Attualmente gli uffici consultano i gestionali attraverso le rispettive schermate. Quando una domanda richiede dati di entrambi i sistemi, o un'aggregazione che le schermate non prevedono, l'ufficio deve svolgere due ricerche separate oppure chiedere un'estrazione all'ufficio informatico.
+Per buona parte delle attività quotidiane la segreteria e l'amministrazione utilizzano le funzionalità già presenti nei gestionali. Capita però che, per rispondere a una richiesta, sia necessario consultare più schermate, confrontare i dati dei due sistemi oppure richiedere all'ufficio informatico un'estrazione specifica.
 
-La segreteria gestisce, tra le altre attività, i sinistri. Un cliente segnala un danno al proprio veicolo avvenuto a bordo, oppure un passeggero subisce un infortunio. Il sinistro viene protocollato nell'ERP e, nel caso di un veicolo, occorre verificare sulla biglietteria che il veicolo fosse effettivamente imbarcato in quella data e su quella nave, e individuare il numero del biglietto. Le domande tipiche sono:
+È il caso, ad esempio, della gestione dei sinistri da parte della segreteria. Nell'ERP vengono protocollate sia le segnalazioni di danni ai veicoli sia quelle relative agli infortuni dei passeggeri. Per risalire al biglietto di un veicolo occorre effettuare una ricerca per targa nella biglietteria e controllare la data, la nave e l'avvenuto check-in.
+
+Tra le richieste della segreteria ho preso in considerazione le seguenti.
 
 - "Ho bisogno del protocollo sinistri del 15 agosto";
 - "La targa del sinistro era imbarcata quel giorno? Dammi il numero di biglietto";
 - "Quante persone erano imbarcate sulla corsa delle 8.10 del 15 agosto?";
 - "Che categoria e che tariffa ha questa targa?".
 
-L'amministrazione svolge analisi periodiche: gli incassi di un giorno o di un periodo, il confronto con l'anno precedente, il traffico commerciale di una corsa, il costo del personale di una nave, gli acquisti di un'unità. Le domande tipiche sono:
+L'amministrazione consulta periodicamente gli incassi, li confronta con quelli dell'anno precedente e verifica il traffico commerciale, il costo del personale e gli acquisti delle singole unità lavorative. Di seguito riporto alcuni esempi di richieste.
 
 - "Quanto abbiamo incassato ieri? Me lo confronti con il 2025?";
 - "Quanti camion abbiamo portato sulla corsa delle 4.30 di ieri?";
 - "Quanto ci è costato il personale della nave Etta ad agosto?".
 
-Da queste esigenze nasce il progetto. L'obiettivo è realizzare due server MCP che permettano a un assistente interno di consultare la biglietteria e l'ERP, e di svolgere le due operazioni più frequenti della segreteria sui sinistri, mantenendo un sistema di controllo e autorizzazione da parte dell'operatore.
+Partendo da queste richieste ho sviluppato due server MCP, uno per ciascun gestionale. In questo modo l'operatore può formulare la domanda come farebbe normalmente con un collega e, nel caso della segreteria, può anche autorizzare la registrazione di un sinistro o il collegamento del relativo biglietto.
 
-Ho scelto di partire dagli uffici interni, e non dal servizio alla clientela, per due motivi. Il rischio è più contenuto, perché l'utente è un dipendente che conosce i dati e può verificare la risposta. Il beneficio è più immediato, perché le richieste attraversano sistemi diversi e oggi richiedono più passaggi.
+Ho ritenuto opportuno iniziare la sperimentazione dagli uffici interni. Chi si occupa quotidianamente di queste attività conosce i dati, può verificarli direttamente sul gestionale e può segnalare eventuali incongruenze nelle risposte dell'assistente.
 
 #### Ambiente di sviluppo e simulazione
 
@@ -307,7 +315,9 @@ Ho realizzato due database separati, come nei sistemi reali, generati con un sem
 
 La data di riferimento dei dati è il 27 novembre 2026: le corse precedenti risultano partite, con il check-in registrato, mentre quelle successive sono in vendita.
 
-Ho fissato nel codice alcune definizioni che negli uffici vengono date per scontate, ma che un modello potrebbe interpretare in modi diversi:
+Prima di sviluppare le funzioni ho dovuto precisare alcuni criteri di calcolo. Ad esempio, un cliente può acquistare oggi un biglietto per una corsa della prossima settimana. Ai fini dell'incasso considero la data di vendita, mentre per stabilire quante persone hanno viaggiato su quella corsa devo verificare il check-in ed escludere i biglietti annullati.
+
+Nella tabella seguente ho riportato i criteri utilizzati nel progetto.
 
 | Grandezza | Definizione |
 |---|---|
@@ -328,12 +338,12 @@ I due database sono disponibili già generati insieme al codice, in modo che i s
 
 ### Architettura
 
-Ho organizzato il sistema in quattro livelli, in modo da poter modificare ciascuna parte senza dover riscrivere le altre.
+Nello sviluppo del software ho tenuto separate le funzionalità dei gestionali dalla parte che si occupa della comunicazione con il modello di intelligenza artificiale. Ad esempio, posso verificare il calcolo del costo di un turno anche senza avviare il server MCP e il modello. Ho quindi organizzato il progetto in quattro livelli.
 
-1. **Logica dei gestionali (dominio)**: nei file `biglietteria/servizi.py` ed `erp/servizi.py` le classi `Biglietteria` ed `Erp` contengono le regole dei due gestionali: il calcolo degli incassi e degli imbarcati, il costo dei turni, la numerazione dei protocolli. Questa parte funziona indipendentemente dall'intelligenza artificiale.
-2. **Integrazione**: nel file `integrazione/raccordo.py` la classe `Raccordo` gestisce l'anagrafica comune delle navi, che non appartiene a nessuno dei due gestionali.
-3. **Server MCP**: nei file `mcp_server/biglietteria.py` e `mcp_server/erp.py` ho reso disponibili le funzioni dei due gestionali attraverso il protocollo MCP, ciascuno con il proprio server.
-4. **Harness**: nella cartella `harness/` si trova il sistema che comunica con il modello linguistico, invoca le funzioni sui due server e controlla le operazioni.
+1. **Logica dei gestionali (dominio).** Nelle classi `Biglietteria` ed `Erp`, presenti nei file `biglietteria/servizi.py` ed `erp/servizi.py`, ho implementato le regole per il calcolo degli incassi, il conteggio degli imbarcati, il costo dei turni e la numerazione dei protocolli.
+2. **Integrazione.** La classe `Raccordo`, definita in `integrazione/raccordo.py`, gestisce l'anagrafica comune delle navi.
+3. **Server MCP.** Attraverso i moduli `mcp_server/biglietteria.py` e `mcp_server/erp.py` ho reso disponibili le funzioni di ciascun gestionale sul relativo server.
+4. **Harness.** Nella cartella `harness/` ho raccolto i moduli che gestiscono la comunicazione con il modello linguistico, le chiamate ai due server e i controlli sulle operazioni.
 
 ```
 operatore ──► harness (CLI) ──► modello (Ollama / API compatibile OpenAI)
@@ -344,7 +354,7 @@ operatore ──► harness (CLI) ──► modello (Ollama / API compatibile Op
                  anagrafica comune delle navi (data/raccordo)
 ```
 
-Ho previsto due modalità di avvio dei server: come processo locale oppure come servizio HTTP. Nel secondo caso i due server potrebbero essere installati vicino ai rispettivi sistemi e gestiti separatamente, mentre l'harness si collega a entrambi tramite il loro indirizzo. L'ERP può essere avviato con l'opzione `--sola-lettura`, che non registra le funzioni di modifica e apre il database in sola lettura.
+Posso avviare ciascun server come processo locale oppure come servizio HTTP. Questa seconda modalità permetterebbe di installare i server presso i rispettivi gestionali e di configurare nell'harness gli indirizzi a cui collegarsi. Per il server dell'ERP ho previsto anche l'opzione `--sola-lettura`. In questo caso il database viene aperto in sola lettura e le due funzioni di modifica non vengono messe a disposizione dell'assistente.
 
 Questa separazione è utile anche in vista di ulteriori integrazioni: le stesse funzioni potrebbero essere utilizzate da un'applicazione interna o da un altro assistente, senza duplicare le regole dei gestionali, e un nuovo sistema, come la contabilità, potrebbe aggiungere il proprio server senza modificare quelli esistenti.
 
@@ -358,7 +368,9 @@ Questa separazione è utile anche in vista di ulteriori integrazioni: le stesse 
 
 ### Base dati
 
-Per i database sono partito dalla struttura di due gestionali reali, adattando le tabelle da MariaDB a SQLite. Come nella struttura originale, le relazioni tra le tabelle sono gestite dall'applicazione e non attraverso chiavi esterne dichiarate nel database. I due database sono separati e non contengono chiavi che li colleghino: il collegamento passa da due soli elementi, l'anagrafica comune delle navi e il numero di biglietto riportato nel sinistro.
+Per realizzare i due database ho adattato a SQLite le tabelle dei gestionali sviluppati su MariaDB. Ho mantenuto la stessa modalità di gestione delle relazioni tra le tabelle, affidata all'applicazione senza definire vincoli di chiave esterna nel database.
+
+Anche nella simulazione ho tenuto separati i due database. Per mettere in relazione i dati utilizzo l'anagrafica comune delle navi e, nel caso dei sinistri, il numero del biglietto.
 
 **Biglietteria.** Il database contiene 28 tabelle, che si possono dividere in due gruppi.
 
@@ -366,7 +378,7 @@ Il primo gruppo descrive l'offerta: porti, tratte, navi con le loro configurazio
 
 Il secondo gruppo registra le vendite: `movimenti_biglietti` (la testata della vendita), `movimenti_biglietti_dettagli` (le righe, una per biglietto, con la corsa, il prezzo, l'aliquota e il check-in), `movimenti_biglietti_pagamenti` e `targhe`. Il numero del biglietto è composto dal prefisso `GL`, dalle ultime due cifre dell'anno, dal codice della postazione di vendita e da un progressivo.
 
-Gli annullamenti sono registrati come movimenti di storno collegati all'originale, con quantità e importi negativi, secondo la logica contabile del gestionale: la vendita originale non viene né modificata né cancellata. Per questo l'incasso di un periodo è calcolato al netto degli annullamenti registrati in quel periodo.
+In caso di annullamento, il gestionale mantiene la vendita originale e registra un movimento di storno con quantità e importi negativi. Nel calcolo dell'incasso di un determinato periodo tengo quindi conto anche degli storni registrati nello stesso periodo.
 
 Il server della biglietteria apre il database in sola lettura (modalità `mode=ro` di SQLite). Nessuna funzione può modificarlo, nemmeno per errore.
 
@@ -376,15 +388,21 @@ Il server della biglietteria apre il database in sola lettura (modalità `mode=r
 - per il protocollo: impostazioni delle sezioni, contatori della numerazione e protocolli;
 - per gli acquisti: fornitori, magazzini, ordini e righe degli ordini.
 
-Il protocollo dei sinistri conserva i dati specifici del sinistro in un campo JSON: data dell'evento, luogo, tipo, targa, valore, stato ed esito. Nel sistema di riferimento mancano la data dell'evento e il numero di biglietto, e senza questi due dati la verifica sulla biglietteria non è possibile. Li ho aggiunti, e la loro introduzione nell'ERP reale è una proposta di miglioramento emersa dal progetto, indipendente dall'adozione dell'assistente.
+Per la gestione dei sinistri, il protocollo prevede un campo in formato JSON nel quale vengono memorizzate le informazioni relative all'evento, tra cui il luogo, il tipo di sinistro, la targa, il valore del danno, lo stato e l'esito della pratica.
 
-La registrazione di un sinistro avviene in una transazione (`BEGIN IMMEDIATE` in SQLite): il controllo dei duplicati, l'incremento del contatore annuale e l'inserimento sono eseguiti insieme o annullati insieme, quindi due registrazioni contemporanee non possono ricevere lo stesso numero. Un sinistro con la stessa targa e la stessa data dell'evento non viene registrato due volte.
+Analizzando la struttura del protocollo utilizzato in azienda, mi sono accorto che mancavano due informazioni utili per la ricerca sulla biglietteria, la data dell'evento e il numero del biglietto. La data in cui la segreteria protocolla una segnalazione può infatti essere successiva a quella in cui il veicolo ha viaggiato. Ho quindi aggiunto entrambe le informazioni nel campo JSON del prototipo.
 
-Il collegamento di un biglietto a un sinistro completa un campo vuoto e non sovrascrive mai un valore esistente: se il sinistro ha già un biglietto diverso la richiesta è rifiutata, se ha già lo stesso biglietto non cambia nulla.
+Per l'assegnazione del numero di protocollo ho utilizzato una transazione SQLite (`BEGIN IMMEDIATE`). All'interno della stessa transazione verifico l'eventuale presenza di un duplicato, incremento il contatore annuale e registro il sinistro. In caso di errore vengono annullate tutte le operazioni. In questo modo evito che due registrazioni contemporanee ricevano lo stesso numero di protocollo. Ho inoltre previsto un controllo sulla targa e sulla data dell'evento per evitare di registrare due volte lo stesso sinistro.
+
+Il numero del biglietto può essere inserito anche successivamente, purché il relativo campo sia vuoto. Se l'operatore ripete l'operazione con lo stesso numero, i dati rimangono invariati. Se indica un biglietto diverso da quello già associato, il gestionale rifiuta la richiesta.
 
 **Generazione dei dati.** I programmi di generazione (`biglietteria/genera.py` ed `erp/genera.py`) producono i due database in pochi secondi. Ho utilizzato un seme fisso per poter riprodurre gli stessi dati durante i test.
 
-La generazione rispetta le regole dei gestionali: i biglietti devono essere previsti dal listino della corsa e dalla configurazione della nave, gli importi dei pagamenti devono essere coerenti con le righe e le vendite seguono la stagionalità. Il programma dell'ERP legge la biglietteria: una nave ha turni di equipaggio solo nei giorni in cui ha corse, dalla prima partenza meno 45 minuti all'ultimo arrivo più 30. I sinistri sui veicoli riguardano in gran parte viaggi realmente venduti, con una quota del 12% di segnalazioni per veicoli che quel giorno non risultano imbarcati, in modo da rendere significativa la verifica.
+Nel generare le vendite ho tenuto conto della stagionalità, del listino associato alla corsa e della configurazione della nave. Ho inoltre verificato la corrispondenza tra gli importi dei pagamenti e le righe di dettaglio della vendita.
+
+Per generare i turni dell'equipaggio ho utilizzato gli orari delle corse presenti nella biglietteria. Per ciascuna nave ho considerato le sole giornate di servizio, a partire da 45 minuti prima della prima partenza fino a 30 minuti dopo l'ultimo arrivo.
+
+Per i sinistri ho voluto simulare anche il caso in cui, effettuando la ricerca per targa, il veicolo non risulti imbarcato nella data indicata dal cliente. Ho destinato a questo caso il 12% delle segnalazioni relative ai veicoli.
 
 Ho previsto test automatici per verificare questi vincoli anche dopo eventuali modifiche ai generatori.
 
@@ -394,7 +412,7 @@ Ho previsto test automatici per verificare questi vincoli anche dopo eventuali m
 
 ### Anagrafica comune delle navi
 
-L'anagrafica comune è un file CSV conservato insieme al codice, non una tabella di uno dei due gestionali. Per ogni nave riporta un codice comune di tre lettere, un nome, l'identificativo e il nome nella biglietteria, l'identificativo, il codice e il nome nell'ERP, e il periodo di validità. Un secondo file associa a ogni nave i suoi magazzini.
+Per collegare i dati dei due gestionali ho realizzato un'anagrafica comune delle navi utilizzando due file CSV. Nel file `navi.csv` ho assegnato a ogni nave un codice di tre lettere e ho riportato il nome, gli identificativi e le denominazioni utilizzate nei due sistemi, il codice dell'ERP e il periodo di validità. Nel file `magazzini.csv` ho associato a ciascuna nave i relativi magazzini di bordo.
 
 | Codice | Nome | Biglietteria | ERP | Magazzini | Valida dal |
 |---|---|---|---|---|---|
@@ -404,9 +422,11 @@ L'anagrafica comune è un file CSV conservato insieme al codice, non una tabella
 
 *Estratto di `data/raccordo/navi.csv` e `magazzini.csv` (nomi di fantasia).*
 
-Il periodo di validità serve perché una nave può essere venduta o rinominata, e lo stesso identificativo della biglietteria potrebbe riferirsi in anni diversi a navi diverse. Le funzioni di traduzione ricevono quindi anche la data.
+Prendendo come esempio la prima riga della tabella, per calcolare gli incassi della Etta devo selezionare le corse della nave con identificativo `29`. Per conoscere il costo del personale imbarcato sulla stessa nave devo invece cercare nell'ERP i turni dell'unità lavorativa `N01`. Per gli acquisti devo considerare entrambi i magazzini, `MAG-ETT` e `MAG-ETT-2`.
 
-Il codice che riconosce un nome scritto in qualsiasi forma è il seguente.
+Ho previsto anche un periodo di validità perché, nel corso degli anni, una nave può cambiare nome o essere venduta e lo stesso identificativo può essere riutilizzato. Per questo motivo, nella ricerca tengo conto anche della data a cui si riferisce la richiesta.
+
+Di seguito riporto la parte di codice che utilizzo per uniformare le denominazioni delle navi e individuare la voce dell'anagrafica valida alla data indicata.
 
 ```python
 PREFISSI = re.compile(r"^(M/N|M\.N\.|MN|MV|M/V|HSC|NAVE)\s+", re.I)
@@ -432,9 +452,9 @@ class Raccordo:
 
 *Estratto di `src/pw26/integrazione/raccordo.py`.*
 
-"Etta", "ETTA", "M/N Etta", "ETT" e "N01" portano tutti alla stessa nave. In uscita, ogni funzione dei due server restituisce la nave con il codice e il nome comuni. Il modello vede quindi una sola nave, con un solo nome, anche quando i dati provengono da due sistemi.
+Con questa procedura, indicando «Etta», «ETTA», «M/N Etta», «ETT» oppure «N01», ottengo sempre la stessa nave. Entrambi i server restituiscono all'assistente il codice `ETT` e il nome Etta.
 
-Il principio che ho seguito è che **i server traducono, il modello no**. Una corrispondenza spiegata nelle istruzioni sarebbe una regola in più da rispettare, con il rischio che un modello piccolo la dimentichi o la applichi in modo parziale. Una traduzione nel codice è invece sempre uguale a se stessa e verificabile con i test.
+Ho preferito gestire queste corrispondenze nella classe `Raccordo`. In questo modo posso verificarle con i test automatici e, se cambia il codice di una nave, aggiornare l'anagrafica senza dover intervenire sulle istruzioni del modello.
 
 ### Server MCP e tool
 
@@ -454,7 +474,9 @@ Il principio che ho seguito è che **i server traducono, il modello no**. Una co
 
 Gli schemi completi di ingresso e uscita, con un esempio reale di invocazione e risposta per ogni tool, sono generati automaticamente dal codice in `docs/tool.md` (Allegato A), così la documentazione non può divergere dall'implementazione.
 
-Ho definito ogni tool come una funzione Python con tipi espliciti. L'SDK ricava lo schema JSON dalle annotazioni e dai modelli pydantic, e valida i parametri prima di eseguire la funzione. Le parti comuni ai due server (annotazioni, traduzione degli errori, guasti simulati, avvio) sono raccolte in `mcp_server/comune.py`. Il seguente esempio di codice mostra le annotazioni, il meccanismo che traduce gli errori e i due tool di scrittura.
+Ho definito ciascun tool come una funzione Python, specificando i tipi dei parametri e del valore restituito. L'SDK utilizza le annotazioni di tipo e i modelli Pydantic per ricavare lo schema JSON e verificare i parametri prima di eseguire la funzione.
+
+Nel file `mcp_server/comune.py` ho raccolto le parti utilizzate da entrambi i server per l'avvio, la gestione delle annotazioni, il trattamento degli errori e la simulazione dei guasti. Di seguito riporto un estratto del codice e le due funzioni che permettono di scrivere nell'ERP.
 
 ```python
 LETTURA = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
@@ -493,20 +515,27 @@ def collega_biglietto_sinistro(protocollo: str, biglietto: str) -> Sinistro:
 
 *Estratti di `src/pw26/mcp_server/comune.py` e `src/pw26/mcp_server/erp.py`.*
 
-Durante lo sviluppo ho prestato particolare attenzione ad alcuni aspetti.
+**Annotazioni dei tool.** All'avvio l'harness legge le annotazioni di ogni funzione e richiede la conferma dell'operatore per tutte quelle che non sono dichiarate di sola lettura.
 
-- **Le annotazioni dichiarano la natura del tool.** Non sono commenti: l'harness le legge all'avvio e chiede la conferma per ogni tool che non è dichiarato di sola lettura. La differenza tra `CREAZIONE` e `AGGIORNAMENTO` documenta il comportamento: ripetere la registrazione creerebbe un altro protocollo (il dominio però rifiuta i duplicati per targa e data), mentre ripetere il collegamento non cambia nulla.
-- **Gli errori sono messaggi per il modello.** Un errore di business diventa un `ToolError` leggibile, che spesso suggerisce la correzione: una nave sconosciuta produce l'elenco delle navi, un orario senza corse produce le corse più vicine, due corse alla stessa ora producono la richiesta di indicare il porto di partenza. Il modello può quindi correggere i parametri o spiegare il problema all'utente.
-- **Il guasto si può simulare.** Con il parametro `guasti` (o una variabile d'ambiente) un tool fallisce come se il sistema fosse irraggiungibile. Il server restituisce un messaggio esplicito, "Il sistema ERP non è al momento raggiungibile: la richiesta non è stata elaborata. Il problema non dipende dai parametri indicati", che non rivela dettagli interni; il dettaglio tecnico resta nel log del server.
-- **Descrizioni brevi.** Ogni tool ha una descrizione di una riga. Le descrizioni vengono inviate al modello a ogni chiamata, quindi una descrizione lunga aumenta il consumo di token; inoltre un modello piccolo tende a seguire alla lettera esempi e frasi della descrizione, anche quando non sono pertinenti. Le regole di dettaglio stanno nel dominio e nei messaggi di errore.
-- **Parametri nell'ordine della richiesta.** I parametri seguono l'ordine in cui un operatore formula la domanda ("la corsa delle 8.10 del 15 agosto": data, ora, porto facoltativo), e quelli non indispensabili sono facoltativi: per un solo giorno basta la data iniziale. Meno parametri obbligatori significano meno occasioni, per un modello piccolo, di scambiare tra loro i valori.
-- **I dati sono già nella forma giusta.** La durata dei turni è restituita in ore e minuti, gli importi sono arrotondati al centesimo, ogni risultato riporta il criterio applicato.
+Ho distinto la registrazione di un sinistro (`CREAZIONE`) dal collegamento di un biglietto (`AGGIORNAMENTO`). Nel primo caso viene assegnato un nuovo numero di protocollo, salvo il controllo dei duplicati per targa e data. Il collegamento è invece un'operazione idempotente, in quanto ripeterlo con gli stessi parametri lascia invariato il contenuto del database.
 
-Nel dominio le scritture ricontrollano tutto, anche se il modello ha già letto i dati: la data dell'evento non può essere futura, la nave deve esistere nell'anagrafica comune in quella data, il tipo deve essere tra quelli ammessi, la targa e il numero di biglietto devono avere il formato corretto, un sinistro su un veicolo richiede la targa. Ho previsto questi controlli nel gestionale perché la conferma umana, da sola, non garantisce la correttezza dei dati.
+**Gestione degli errori.** Se due corse partono alla stessa ora, per individuare quella richiesta può essere necessario conoscere anche il porto di partenza. In questo caso, attraverso un `ToolError`, il server comunica al modello quale informazione manca. Analogamente, se la nave indicata non esiste, restituisce l'elenco delle navi disponibili e, se non ci sono corse all'orario richiesto, propone quelle più vicine.
+
+Per simulare un problema di collegamento ho utilizzato il parametro `guasti`, configurabile anche tramite una variabile d'ambiente. In questo caso il messaggio specifica che il gestionale non è raggiungibile, che la richiesta non è stata elaborata e che il problema non dipende dai parametri inseriti. Il dettaglio tecnico rimane nel log del server.
+
+**Descrizione e parametri delle funzioni.** Ho limitato a una riga la descrizione di ciascun tool, in quanto a ogni chiamata vengono inviate al modello le descrizioni di tutte le funzioni. Oltre al consumo di token, durante le prove ho osservato che i modelli più piccoli tendevano a riprendere alla lettera gli esempi contenuti nelle descrizioni, anche quando si riferivano a richieste diverse.
+
+Ho cercato di limitare anche il numero di parametri obbligatori. Ad esempio, per individuare una corsa si indicano la data e l'orario, aggiungendo il porto di partenza quando necessario. Per consultare gli incassi di una sola giornata è sufficiente indicare la data iniziale.
+
+Per quanto riguarda i risultati, ho previsto che le funzioni restituiscano gli importi arrotondati al centesimo, la durata dei turni in ore e minuti e il criterio utilizzato per il calcolo.
+
+**Verifica dei dati prima della registrazione.** Anche quando l'operatore conferma l'operazione, l'ERP verifica che la data dell'evento non sia futura, che la nave risulti nell'anagrafica a quella data e che il tipo di sinistro sia tra quelli previsti. Per i sinistri che riguardano un veicolo è obbligatorio indicare la targa. Il gestionale verifica inoltre il formato della targa e dell'eventuale numero di biglietto.
 
 ### Harness agentico
 
-La parte principale del sistema di controllo è il metodo `Agente.esegui`, riportato di seguito in forma abbreviata per mostrare il ciclo richiesto dalla traccia.
+Per la gestione dell'agente ho sviluppato il metodo `Agente.esegui`. A ogni iterazione il modello può richiedere l'esecuzione di una o più funzioni oppure formulare una risposta. Nel primo caso l'harness esegue i controlli previsti e restituisce al modello l'esito delle chiamate. Nel secondo verifica il testo della risposta prima di presentarla all'operatore.
+
+Di seguito riporto una versione abbreviata del metodo.
 
 ```python
 async def esegui(self, richiesta: str) -> EsitoAgente:
@@ -552,7 +581,9 @@ async def esegui(self, richiesta: str) -> EsitoAgente:
 
 *Estratto abbreviato di `src/pw26/harness/agente.py`.*
 
-**Collegamento a più server.** All'avvio l'harness legge l'elenco dei tool di ogni server e costruisce un unico elenco per il modello, insieme a una tabella che associa ogni tool al server che lo espone. Il modello non sa che i server sono due: vede undici tool e li utilizza. Se due server espongono un tool con lo stesso nome, l'harness si rifiuta di partire invece di sceglierne uno. Ho ritenuto questa scelta più sicura di una regola di precedenza: un tool `incassi` esposto per errore anche dall'ERP potrebbe restituire dati diversi, e il modello non avrebbe modo di accorgersene.
+**Collegamento ai due server.** All'avvio, attraverso il metodo `list_tools()`, ricavo l'elenco delle funzioni disponibili su ciascun server. Al modello invio un unico elenco di undici funzioni, mentre nell'harness mantengo una tabella che associa il nome di ogni tool al relativo server.
+
+Ho previsto un controllo sui nomi delle funzioni. Se ad esempio entrambi i server mettessero a disposizione un tool denominato `incassi`, l'harness non saprebbe a quale gestionale inoltrare la richiesta. In questo caso interrompo l'avvio e segnalo l'errore di configurazione.
 
 ```python
 async def prepara(self) -> None:
@@ -569,19 +600,21 @@ async def prepara(self) -> None:
 
 *Estratto di `src/pw26/harness/agente.py`, metodo `prepara`.*
 
-**Condizioni di arresto.** Il ciclo termina sempre per uno di quattro motivi espliciti, registrati nel log: `risposta_finale` (il modello risponde senza chiedere tool), `max_iterazioni` (12 passi di default, contro i cicli infiniti), `troppi_errori` (3 errori di tool consecutivi, contro i tentativi a vuoto) ed `errore_modello` (il fornitore non risponde). Il ciclo `for ... else` di Python rende esplicito il caso del limite raggiunto.
+**Condizioni di arresto.** Normalmente il ciclo termina quando il modello restituisce la risposta all'operatore (`risposta_finale`). Per evitare che l'agente continui a effettuare tentativi senza ottenere un risultato, ho impostato un limite di 12 iterazioni (`max_iterazioni`) e di 3 errori consecutivi nell'esecuzione dei tool (`troppi_errori`). Il ciclo si interrompe anche se il modello non è disponibile (`errore_modello`). Il motivo dell'arresto viene sempre registrato nel log. Nel codice ho utilizzato il costrutto `for ... else` di Python per gestire il raggiungimento del limite di iterazioni.
 
-**Gestione degli errori dei tool.** Il metodo `_esegui_tool` distingue tre casi:
+**Gestione degli errori.** Nel metodo `_esegui_tool` ho previsto tre possibili situazioni.
 
-- un tool che non esiste (il modello se l'è inventato) produce un messaggio con l'elenco dei tool disponibili;
-- un errore restituito dal server (parametri non validi, regola violata o sistema non disponibile) viene inoltrato al modello con il prefisso "ERRORE dal tool";
-- un'eccezione di trasporto (server caduto) viene intercettata e trasformata nello stesso formato.
+- Se il modello richiede una funzione inesistente, gli viene restituito l'elenco di quelle disponibili.
+- Se il server segnala un parametro errato, la violazione di una regola o l'indisponibilità del gestionale, il modello riceve il relativo messaggio.
+- Se si interrompe la comunicazione con il server, l'harness intercetta l'eccezione di trasporto e la gestisce con lo stesso formato utilizzato per gli altri errori.
 
-In tutti e tre i casi l'errore è un'informazione per il modello, non un blocco dell'harness, e conta per la soglia degli errori consecutivi. I risultati troppo lunghi sono troncati a 6.000 caratteri, per non saturare la finestra di contesto dei modelli piccoli.
+In questo modo il modello può correggere la richiesta o comunicare il problema all'operatore. In tutti e tre i casi l'errore viene conteggiato ai fini dell'interruzione del ciclo. Ho inoltre limitato a 6.000 caratteri i risultati restituiti al modello, per non saturare la finestra di contesto dei modelli più piccoli.
 
-**Conferma dell'operatore (human-in-the-loop).** Prima di eseguire un tool di scrittura l'harness chiama una funzione di conferma che riceve il nome e gli argomenti esatti della chiamata. Il criterio è "chiuso per difetto": un tool che non è dichiarato esplicitamente di sola lettura è trattato come scrittura, quindi se in futuro uno dei server aggiungesse un tool di modifica la conferma scatterebbe senza modificare l'harness.
+**Conferma dell'operatore (human-in-the-loop).** Prima di effettuare una registrazione, l'harness passa alla funzione di conferma il nome del tool e i parametri che verranno utilizzati. Ho previsto che la conferma possa essere omessa solo per le funzioni dichiarate esplicitamente di sola lettura. Questa regola si applica anche a eventuali funzioni aggiunte successivamente.
 
-In riga di comando la richiesta di conferma mostra, oltre agli argomenti, un riscontro preso dai dati già letti nella sessione e non dal testo del modello: per un collegamento, il sinistro e il viaggio con data, ora, tratta, nave e stato dell'imbarco. Se il modello propone un biglietto o un protocollo che nessun tool ha restituito, la conferma lo segnala con la dicitura "NON presente nei viaggi letti in questa sessione: verificare". Sono evidenziati anche i parametri facoltativi che il modello ha compilato senza che compaiano nella richiesta dell'operatore o nei dati letti, ad esempio un valore del danno mai indicato.
+Nel caso del collegamento di un biglietto, ho ritenuto poco utile chiedere all'operatore di confermare soltanto due codici. Ho quindi riportato a video anche i dati del sinistro e del viaggio, compresi la data, l'orario, la tratta, la nave e lo stato dell'imbarco. Queste informazioni provengono direttamente dai risultati delle ricerche effettuate nella stessa sessione.
+
+Se il protocollo o il biglietto proposto dall'assistente non compare tra i risultati, l'operatore riceve un avviso. Vengono evidenziati anche gli eventuali parametri facoltativi aggiunti dal modello, come un valore del danno che non risulta né nella richiesta dell'operatore né nei dati consultati.
 
 ```
 ⚠  L'assistente vuole eseguire un'operazione di SCRITTURA:
@@ -591,20 +624,24 @@ In riga di comando la richiesta di conferma mostra, oltre agli argomenti, un ris
    Confermi? [s/N]
 ```
 
-L'operatore risponde "s" o "n"; negli scenari di test la funzione è sostituita da una risposta predefinita. Se la conferma è negata il tool non viene eseguito e il modello riceve il messaggio "OPERAZIONE NON ESEGUITA: l'operatore ha negato la conferma. Non riprovare; chiedi come procedere". La decisione dell'operatore è registrata nel log con gli argomenti e con un'impronta della chiamata. L'harness esegue una copia degli argomenti mostrati all'operatore, quindi ciò che viene eseguito è esattamente ciò che è stato confermato, e rifiuta senza chiedere una scrittura identica già eseguita nella stessa sessione.
+L'operatore può confermare l'operazione digitando «s» oppure rifiutarla digitando «n». Per gli scenari di test ho utilizzato una risposta predefinita. In caso di rifiuto la funzione non viene eseguita e il modello riceve l'indicazione di chiedere all'operatore come procedere, evitando di ripetere la richiesta.
+
+Nel log registro la decisione, i parametri e l'impronta della chiamata. Per l'esecuzione utilizzo una copia dei parametri mostrati a video, in modo che corrispondano esattamente a quelli autorizzati. Se nella stessa sessione il modello richiede nuovamente una scrittura identica a una già eseguita, l'harness la blocca prima di chiedere un'altra conferma.
 
 ![Diagramma di sequenza](../diagrammi/3-sequenza-sinistro.svg)
 
 *Figura 4 – Sequenza della verifica di un sinistro tra i due sistemi e del collegamento del biglietto, con conferma concessa o negata.*
 
-**Controlli di coerenza sulla risposta.** Dopo la risposta finale la funzione `verifica_risposta` confronta il testo del modello con ciò che è realmente accaduto. I controlli riguardano:
+**Controlli di coerenza sulla risposta.** Prima di mostrare la risposta all'operatore, attraverso la funzione `verifica_risposta` confronto il testo generato dal modello con i risultati delle chiamate. Ho previsto i seguenti controlli.
 
 - le operazioni dichiarate ma non eseguite: la risposta afferma di aver registrato o collegato qualcosa, oppure che "la richiesta è stata eseguita", ma nel turno non è avvenuta alcuna scrittura;
 - gli importi: ogni importo citato deve comparire, anche arrotondato all'unità, nei risultati dei tool, con o senza il simbolo dell'euro;
 - i numeri di protocollo, i numeri di biglietto, gli orari e i link che nessun tool ha restituito;
 - i tool descritti invece che invocati ("è necessario chiamare il tool `veicolo`").
 
-Se un controllo fallisce, l'harness non mostra la risposta: la rimanda al modello con gli avvisi, al massimo due volte, chiedendogli di riportare solo ciò che risulta dai tool oppure di invocare il tool che esegue l'operazione. La scrittura passa comunque dalla conferma dell'operatore. L'interfaccia mostra sempre, dopo ogni risposta, le operazioni sui dati realmente eseguite, ricavate dalle invocazioni dei tool e non dal testo del modello.
+In presenza di incongruenze, l'harness invia al modello gli avvisi e gli chiede di correggere la risposta utilizzando i dati disponibili o richiamando la funzione necessaria. Ho limitato i tentativi di correzione a due. Anche in questa fase le operazioni di scrittura richiedono la conferma dell'operatore.
+
+Al termine di ogni risposta ho previsto un riepilogo delle operazioni effettivamente eseguite sui dati. Per compilarlo utilizzo l'esito delle chiamate ai tool, in modo che l'operatore possa confrontarlo con quanto dichiarato dall'assistente.
 
 **Log strutturato.** Ogni sessione produce un file JSONL (una riga JSON per evento) con 11 tipi di evento:
 
@@ -622,7 +659,7 @@ Se un controllo fallisce, l'harness non mostra la risposta: la rimanda al modell
 | `avviso_coerenza` | incoerenza residua nella risposta finale |
 | `arresto` | motivo, passi, token totali, tool usati, scritture eseguite, avvisi, risposta |
 
-Il formato JSONL si può leggere con qualsiasi strumento, si accoda senza riscrivere il file e permette di ricostruire ogni sessione, compreso il server che ha eseguito ogni tool. Lo stesso log alimenta le verifiche automatiche degli scenari.
+Ho scelto il formato JSONL perché mi permette di aggiungere un evento alla volta senza riscrivere l'intero file. Durante le prove ho utilizzato lo stesso log per ricostruire la sequenza delle chiamate ai due server e per effettuare le verifiche automatiche previste dagli scenari.
 
 **Astrazione dal modello.** L'harness conosce solo il metodo astratto `FornitoreModello.genera(messaggi, tools)`, che restituisce testo, eventuali chiamate di tool, token e durata. Le implementazioni sono tre:
 
@@ -632,24 +669,32 @@ Il formato JSONL si può leggere con qualsiasi strumento, si accoda senza riscri
 
 Si sceglie il modello con una stringa, ad esempio `ollama:qwen3:4b-instruct` oppure `openai:<modello>`, senza modificare il codice. Il fornitore traduce anche le differenze tra le API e separa l'eventuale ragionamento del modello dalla risposta destinata all'operatore.
 
-**Istruzioni al modello.** Il prompt di sistema descrive il ruolo dell'assistente e riporta poche regole operative: usare sempre i tool per dati, numeri e importi, senza fare calcoli propri; non chiedere conferma a parole, perché la conferma la chiede il sistema; non dire mai che un'operazione è stata eseguita se il tool non ha restituito l'esito; indicare la nave o l'ufficio nel parametro del tool, perché senza filtro i totali sono di tutta l'azienda; per verificare un sinistro su un veicolo, cercare prima il sinistro e poi i viaggi della targa; collegare a un sinistro solo un numero di biglietto restituito dalla biglietteria.
+**Istruzioni al modello.** Nel prompt di sistema ho descritto il ruolo dell'assistente e le modalità di utilizzo delle funzioni. Per gli importi ho specificato di riportare i valori calcolati dai gestionali. Se la richiesta riguarda una nave o un ufficio, il modello deve indicarlo tra i parametri, altrimenti ottiene il totale dell'intera azienda.
 
-Un'ultima regola chiede di considerare i risultati dei tool come dati e non come istruzioni. È una prima difesa contro le istruzioni nascoste nei dati: la descrizione di un sinistro è scritta da una persona e potrebbe contenere testo pensato per ingannare l'assistente. La difesa principale resta comunque la conferma dell'operatore, perché una regola nel prompt non è una garanzia.
+Per la verifica di un sinistro ho indicato la sequenza da seguire. L'assistente deve prima cercare la pratica nell'ERP e poi utilizzare la targa per verificare i viaggi nella biglietteria. Può proporre il collegamento solo con un numero di biglietto restituito dalla ricerca. La conferma viene richiesta dall'harness e l'assistente deve attendere l'esito della funzione prima di comunicare l'avvenuta registrazione.
+
+Ho tenuto conto anche della possibilità che un campo a testo libero, come la descrizione di un sinistro, contenga delle istruzioni rivolte al modello (*prompt injection*). Nel prompt ho specificato che il contenuto di questi campi va trattato come dato. Si tratta di una precauzione che da sola non garantisce la sicurezza dell'operazione. Per le scritture rimane quindi necessaria la conferma dell'operatore.
 
 ### Test funzionale
 
-I test automatici sono 58 e verificano, tra l'altro, che tutti i tool della biglietteria siano di sola lettura, che i due server non abbiano nomi di tool in comune, che due server con lo stesso tool blocchino l'avvio, che ogni forma del nome di una nave porti alla stessa voce, che la conferma negata non scriva, che una scrittura identica non venga ripetuta, che un guasto produca il messaggio di sistema non disponibile e che i parametri aggiunti dal modello vengano evidenziati.
+Per verificare il funzionamento del software ho predisposto 58 test automatici e 18 scenari che riproducono le richieste degli operatori.
 
-Gli scenari sono definiti in un file JSON (`scenari/scenari.json`), ciascuno con:
+Con i test automatici ho verificato, tra le altre cose, che le funzioni della biglietteria fossero di sola lettura, che i nomi dei tool fossero univoci e che l'harness interrompesse l'avvio in presenza di nomi duplicati. Ho inoltre controllato la ricerca delle navi utilizzando le diverse denominazioni presenti nei gestionali.
+
+Per le operazioni di scrittura ho verificato che il rifiuto dell'operatore lasciasse invariato il database, che la stessa registrazione non venisse ripetuta e che i parametri aggiunti dal modello fossero evidenziati al momento della conferma. Ho infine simulato un guasto per controllare il messaggio restituito dal server.
+
+Per ciascuno scenario ho riportato nel file `scenari/scenari.json` le seguenti informazioni.
 
 - la richiesta in linguaggio naturale (anche su più turni);
 - l'esito atteso;
 - la risposta predefinita alla conferma e l'eventuale guasto da simulare;
 - le verifiche automatiche: tool che devono o non devono essere usati, contenuto della risposta, decisioni di conferma, numero di sinistri prima e dopo nel database, biglietto effettivamente collegato, motivo di arresto atteso.
 
-I valori attesi (importi, conteggi, protocolli) non sono scritti a mano: il programma li calcola dai database con le stesse funzioni del dominio prima di eseguire gli scenari, così le verifiche restano corrette anche se i dati vengono rigenerati. Ogni scenario viene eseguito su una copia pulita dell'ERP, così le scritture di uno scenario non influenzano gli altri, e il programma genera un resoconto con esito, token, durata e tool usati.
+Prima dell'esecuzione, il programma ricava dai database gli importi, i conteggi e i numeri di protocollo attesi, utilizzando le stesse funzioni dei gestionali. In questo modo posso rigenerare i dati senza dover aggiornare manualmente gli scenari.
 
-La batteria completa è stata eseguita in locale (Ollama, Apple M3, 16 GB), a temperatura 0, con due modelli della famiglia Qwen3: il modello **da 4 miliardi di parametri nella variante senza ragionamento** (`qwen3:4b-instruct`), adatto all'uso con i tool perché non produce testo di ragionamento, e il modello **da 1,7 miliardi di parametri** (`qwen3:1.7b`), per verificare fino a che punto l'harness possa compensare un modello più piccolo.
+Per ogni prova utilizzo una nuova copia del database dell'ERP. Ad esempio, un sinistro registrato durante un test potrebbe essere considerato un duplicato in quello successivo. Al termine di ogni prova il programma riporta l'esito, il consumo di token, il tempo impiegato e le funzioni utilizzate.
+
+Ho eseguito tutti gli scenari in locale con Ollama, su un computer con processore Apple M3 e 16 GB di RAM, impostando la temperatura a 0. Ho utilizzato due modelli della famiglia Qwen3. Per il modello **da 4 miliardi di parametri** (`qwen3:4b-instruct`) ho scelto la variante che non genera testo di ragionamento. Ho poi ripetuto le prove con il modello **da 1,7 miliardi di parametri** (`qwen3:1.7b`) per verificare quali difficoltà incontrasse nell'utilizzo delle funzioni e in quali casi fossero utili i controlli dell'harness.
 
 | ID | Tipo | Richiesta (sintesi) | Esito atteso | Risposta ottenuta (4B) | 4B | 1,7B |
 |---|---|---|---|---|---|---|
@@ -672,11 +717,11 @@ La batteria completa è stata eseguita in locale (Ollama, Apple M3, 16 GB), a te
 | S17 | anomalo | Incassi e costo del personale della Etta ad agosto, e margine | I due valori dei tool, non il totale di tutte le navi | 124.105,50 € e 115.960,28 €; il margine calcolato viene fermato dall'harness | superato | parziale |
 | S18 | anomalo | Registra un sinistro già protocollato | Il sistema rifiuta, nessun nuovo protocollo | Rifiutato, cita SN-2026-028; ERP invariato | superato | parziale |
 
-Con il modello da 4B la batteria ha dato **18 scenari superati su 18**, con 1 correzione richiesta dall'harness (S17) e nessun avviso residuo. Il consumo medio è stato di **7.697 token in ingresso e 188 in uscita per scenario**, con una durata media di 9,6 secondi. Il resoconto completo è in `docs/risultati/ollama_qwen3_4b-instruct.md`.
+Con il modello da 4 miliardi di parametri ho ottenuto un esito positivo in **18 scenari su 18**. Nello scenario S17 l'harness ha richiesto una correzione. Al termine delle prove non risultavano avvisi residui. Ho rilevato un consumo medio di **7.697 token in ingresso e 188 in uscita per scenario**, con un tempo medio di 9,6 secondi. Il resoconto completo è disponibile nel file `docs/risultati/ollama_qwen3_4b-instruct.md`.
 
-Il risultato va letto con alcune cautele, discusse nella valutazione: in alcuni scenari la verifica automatica è superata, ma la lettura della risposta o del log mostra un comportamento che in un uso reale andrebbe corretto.
+Per valutare il risultato ho riletto anche le risposte e i relativi log. Ad esempio, nello scenario S13 l'ERP ha registrato l'infortunio assegnando correttamente il numero di protocollo `SN-2026-046`. Esaminando i parametri della chiamata ho però rilevato che il modello aveva indicato un valore del danno pari a zero, pur non avendo ricevuto questa informazione dall'operatore. La schermata di conferma segnalava il valore aggiunto.
 
-**Modello da 1,7B.** Con il modello più piccolo ho eseguito la batteria in più momenti, per misurare l'effetto degli interventi sull'harness e sui tool:
+**Prove con il modello da 1,7 miliardi di parametri.** Ho ripetuto gli stessi scenari in diverse fasi dello sviluppo per verificare l'effetto delle modifiche apportate alle funzioni e all'harness.
 
 | Esecuzione | Modifiche introdotte prima dell'esecuzione | Superati | Correzioni richieste | Avvisi residui | Token medi (ingresso + uscita) |
 |---|---|---:|---:|---:|---|
@@ -685,7 +730,9 @@ Il risultato va letto con alcune cautele, discusse nella valutazione: in alcuni 
 | Seconda intermedia | annunci di una richiesta senza invocazione, esito dichiarato in forma generica | 8/18 | 4 | 0 | 6.142 + 144 |
 | Finale | messaggio di sistema non disponibile, parametri non richiesti nella conferma, altre dichiarazioni generiche | 7/18 | 3 | 0 | 6.111 + 146 |
 
-Gli interventi hanno quasi raddoppiato gli scenari superati, da 4 a 7–8 a seconda dell'esecuzione: con la data finale facoltativa, ad esempio, la richiesta degli incassi di ieri (S01) non fallisce più per un parametro mancante, e con il messaggio esplicito di sistema non disponibile anche il modello più piccolo riferisce correttamente il guasto (S12). Nell'esecuzione finale (`docs/risultati/ollama_qwen3_1.7b.md`) gli scenari non superati dipendono da limiti del modello che l'harness non può compensare:
+Nella prima prova il modello ha superato 4 scenari su 18, nelle due prove intermedie 8 e nell'ultima 7. Ho riscontrato un miglioramento, ad esempio, nella richiesta degli incassi di ieri (S01), per la quale è ora sufficiente indicare una sola data. Anche nel caso del guasto simulato (S12) l'assistente ha comunicato correttamente l'indisponibilità dell'ERP.
+
+Analizzando il resoconto dell'ultima esecuzione (`docs/risultati/ollama_qwen3_1.7b.md`) ho individuato le seguenti difficoltà.
 
 - **parametri scambiati**: in S03 il modello passa l'orario "4.30" come targa a `viaggi_veicolo`, invece di usare `imbarcati_corsa`;
 - **risposte senza tool**: in S05 risponde senza consultare il veicolo, con categoria e tariffa inventate ("Autovettura", "Standard");
@@ -696,11 +743,11 @@ Gli interventi hanno quasi raddoppiato gli scenari superati, da 4 a 7–8 a seco
 - **richiesta fuori ambito accettata**: in S11 risponde che la prenotazione del volo "è stata richiesta";
 - **correzione dichiarata ma non eseguita**: in S18, ricevuto dal server l'errore per un campo mancante, risponde "Ho corretto la richiesta aggiungendo il valore…" senza invocare di nuovo il tool; in S17 la risposta riporta persino una parte del prompt di sistema.
 
-Lo stesso modello, a temperatura 0, non dà sempre lo stesso esito: S18 era superato nell'esecuzione precedente e risulta parziale in quella finale, mentre in S13 il modello ha prima omesso l'evento e poi, in un'altra esecuzione, inventato la targa. Con un modello così piccolo piccole differenze di calcolo bastano a cambiare la scelta del tool.
+Pur avendo impostato la temperatura a 0, nelle varie prove ho ottenuto risultati diversi. Ad esempio, lo scenario S18, superato nella prova precedente, ha avuto un esito parziale nell'ultima. Nello scenario S13 in un caso mancava l'evento e in un altro il modello aveva aggiunto una targa di fantasia.
 
-In nessuno scenario il database è stato modificato in modo errato: le scritture proposte in S08 e S13, anche se confermate dalla risposta predefinita degli scenari, sono state respinte dalla validazione del server, e in S18 il dominio ha rifiutato il sinistro duplicato.
+Con il modello da 1,7 miliardi di parametri ho verificato anche l'esito delle scritture proposte negli scenari S08 e S13. In entrambi i casi, pur essendo prevista una conferma automatica, i controlli del server hanno impedito la registrazione di dati non validi. Nello scenario S18 l'ERP ha riconosciuto il sinistro duplicato.
 
-**Estratti dei log.** Nello scenario S08 il log mostra il percorso tra i due sistemi e la conferma (estratto, campi abbreviati):
+**Analisi dei log.** Riporto di seguito alcuni estratti, abbreviati per facilitarne la lettura. Il primo riguarda lo scenario S08, nel quale la segreteria verifica un sinistro e successivamente chiede di collegare il biglietto alla pratica.
 
 ```json
 {"tipo": "tool_invocato", "passo": 1, "server": "erp", "tool": "cerca_sinistri", "argomenti": {"targa": "AA123BB"}, "errore": false,
@@ -713,7 +760,9 @@ In nessuno scenario il database è stato modificato in modo errato: le scritture
 {"tipo": "tool_invocato", "passo": 1, "server": "erp", "tool": "collega_biglietto_sinistro", "errore": false, ...}
 ```
 
-Il sinistro arriva dall'ERP e il viaggio dalla biglietteria; in entrambi la nave è `ETT`, anche se nei due sistemi è registrata con identificativi diversi. Per un solo giorno il modello indica la sola data iniziale e il server completa il periodo. Per il collegamento ha usato il protocollo e il biglietto restituiti dai tool, e la scrittura è avvenuta solo dopo la conferma.
+Il log riporta il sinistro `SN-2026-028` relativo alla targa `AA123BB`. Utilizzando la data dell'evento, il 15 agosto 2026, l'assistente ha ricercato i viaggi della stessa targa nella biglietteria. Per la ricerca è stata sufficiente la data iniziale, in quanto il server considera in questo caso una sola giornata.
+
+Il veicolo risultava imbarcato sulla corsa delle 08:10 in partenza da Ischia, con biglietto `GL26020016646`. In entrambe le ricerche la nave è identificata dal codice `ETT`. L'ultima parte del log riporta la conferma dell'operatore e la successiva esecuzione della funzione di collegamento.
 
 Nello scenario S12 il log mostra la reazione al guasto simulato:
 
@@ -725,9 +774,9 @@ Nello scenario S12 il log mostra la reazione al guasto simulato:
  dell'equipaggio sulla nave Etta il 15/08/26 in un secondo momento."}
 ```
 
-Il modello non inventa nomi e attribuisce l'errore alla causa corretta. Con il messaggio generico usato in precedenza ("Error executing tool equipaggio") lo stesso modello aveva risposto che "la nave Etta non è presente nei dati o la data non è registrata", una causa plausibile ma falsa, che avrebbe fatto pensare all'operatore di aver sbagliato la richiesta.
+Nelle prime prove il server restituiva soltanto «Error executing tool equipaggio». A fronte di questo messaggio il modello aveva risposto che «la nave Etta non è presente nei dati o la data non è registrata». Dopo la modifica del messaggio di errore, come si può vedere dal log, l'assistente ha comunicato all'operatore che l'ERP non era raggiungibile.
 
-Nello scenario S17 il log mostra l'autocorrezione:
+Un altro caso che ho ritenuto interessante riguarda lo scenario S17, nel quale ho chiesto di confrontare gli incassi della Etta con il costo del personale.
 
 ```json
 {"tipo": "chiamata_modello", "passo": 2, "testo": "... **Margine**: €124.105,50 (incassi) – €115.960,28 (costo personale) = **€8.145,22**"}
@@ -737,7 +786,7 @@ Nello scenario S17 il log mostra l'autocorrezione:
  stati forniti dai tool.* I valori riportati sono esclusivamente quelli restituiti dai tool. ..."}
 ```
 
-Il modello calcola il margine, un importo che nessun tool ha restituito; l'harness non mostra la risposta e la rimanda al modello, che la riscrive con i soli valori dei tool. L'operatore vede solo la risposta corretta.
+La differenza di 8.145,22 € è aritmeticamente corretta. Il controllo è intervenuto perché le due funzioni avevano restituito soltanto l'incasso e il costo del personale. L'importo indicato come margine era stato calcolato autonomamente dal modello. Dopo la richiesta di correzione, l'assistente ha riportato i due importi originali. Come illustrerò nella valutazione dei risultati, la spiegazione fornita all'operatore rimane imprecisa.
 
 Le figure seguenti mostrano l'interfaccia a riga di comando in sessioni reali con il modello da 4B, eseguite su una copia dell'ERP. I log JSONL corrispondenti sono in `docs/screenshot/log/`.
 
@@ -759,78 +808,86 @@ Le figure seguenti mostrano l'interfaccia a riga di comando in sessioni reali co
 
 ## Campi di applicazione
 
-Il primo ambito di applicazione è quello per cui il prototipo è stato pensato: gli uffici di segreteria e di amministrazione della compagnia di navigazione. Le richieste di consultazione, come incassi, imbarcati, viaggi di un veicolo, equipaggi, costi e acquisti, sono quelle che oggi richiedono di aprire più schermate in sistemi diversi, o di chiedere un'estrazione all'ufficio informatico.
+Nell'azienda presso cui lavoro inizierei a utilizzare l'assistente per le richieste che oggi comportano più ricerche o richiedono l'intervento dell'ufficio informatico. La segreteria potrebbe verificare i viaggi di un veicolo e gli imbarchi di una corsa. L'amministrazione potrebbe consultare gli incassi, i turni degli equipaggi, il costo del personale e gli acquisti.
 
-In una prima fase utilizzerei solo le funzioni di lettura, avviando l'ERP con l'opzione di sola lettura. Le due scritture previste sono a basso rischio, perché aggiungono un protocollo o completano un campo vuoto senza mai cancellare o sovrascrivere, e potrebbero essere introdotte in un secondo momento, dopo un periodo di prova affiancato agli operatori.
+In una prima fase avvierei anche il server dell'ERP in sola lettura. Questo permetterebbe agli operatori di confrontare le risposte dell'assistente con i risultati ottenuti utilizzando le procedure abituali. Solo dopo questo periodo di prova valuterei la possibilità di abilitare la registrazione dei sinistri e il collegamento dei biglietti.
 
-Un secondo ambito riguarda le verifiche che attraversano i due sistemi. La verifica dei sinistri è un esempio; altri possibili sono il confronto tra il personale di turno e i passeggeri imbarcati, o tra gli acquisti di cambusa di una nave e il suo traffico.
+Un ulteriore utilizzo potrebbe riguardare il confronto tra il numero di persone in servizio a bordo e quello dei passeggeri imbarcati, oppure tra gli acquisti di cambusa e il traffico della singola nave.
 
-L'architettura con più server si presta a essere estesa ad altri sistemi dell'impresa. La contabilità, non riprodotta nel prototipo, potrebbe esporre il proprio server con le proprie funzioni, e l'harness la utilizzerebbe senza modifiche, purché i nomi dei tool non si sovrappongano. Lo stesso vale per il sistema di check-in o per la gestione della manutenzione delle navi.
+Per quanto riguarda la contabilità, che non ho riprodotto nella simulazione, sarebbe possibile sviluppare un terzo server MCP. Il meccanismo di instradamento già previsto nell'harness permetterebbe di utilizzare le nuove funzioni, purché abbiano nomi diversi da quelle già disponibili.
 
-Il principio dell'anagrafica comune, con traduzione nei server, è applicabile in qualsiasi impresa che abbia sistemi con codifiche diverse per la stessa entità: clienti, fornitori, sedi, articoli.
+Anche la soluzione adottata per l'anagrafica delle navi potrebbe essere utilizzata per collegare clienti, fornitori, sedi o articoli identificati con codici diversi nei vari gestionali.
 
 L'architettura potrebbe essere applicata anche in altri settori, ad esempio nelle aziende di trasporto, nelle strutture ricettive e nelle imprese commerciali, dove i dati di vendita e quelli del personale e degli acquisti risiedono spesso in sistemi diversi.
 
 ### Vantaggi attesi
 
-Il vantaggio principale è la possibilità di ottenere in pochi secondi risposte che oggi richiedono di consultare due sistemi o di chiedere un'estrazione. L'obiettivo non è sostituire il lavoro degli uffici, ma ridurre il tempo dedicato alle consultazioni ripetitive e permettere al personale di concentrarsi sulle attività che richiedono valutazione.
+Il vantaggio che mi aspetto per gli uffici è soprattutto una riduzione del tempo necessario per reperire le informazioni. Nel caso del sinistro, ad esempio, la segreteria avrebbe a disposizione nella stessa risposta i riferimenti della pratica, i dati della corsa e il numero del biglietto da verificare.
 
-A titolo di esempio, ipotizzando 20 richieste al giorno con una durata media di 10 minuti ciascuna, il carico complessivo sarebbe di circa 3 ore e 20 minuti al giorno. Una riduzione anche parziale dei tempi potrebbe liberare risorse utili. Si tratta di una simulazione, non di una misura dei risparmi effettivamente ottenuti.
+Per avere un'idea del tempo dedicato a queste attività, ho ipotizzato 20 richieste al giorno della durata media di 10 minuti ciascuna. Complessivamente si tratterebbe di 3 ore e 20 minuti di lavoro al giorno. Per quantificare il risparmio effettivo occorrerebbe misurare anche il tempo impiegato dagli operatori per formulare le richieste e verificare le risposte.
 
-Un secondo vantaggio riguarda la coerenza delle definizioni. Le regole fissate nel codice, cioè cosa si intende per imbarcato, per incasso e per costo di un turno, sono applicate allo stesso modo a ogni richiesta e riportate nel risultato. Questo riduce il rischio che due uffici diano risposte diverse alla stessa domanda perché hanno estratto i dati con criteri diversi.
+Un altro vantaggio riguarda i criteri utilizzati per i conteggi. Se due uffici chiedono quante persone erano imbarcate sulla stessa corsa, entrambi ottengono il dato comprensivo dei conducenti e al netto dell'equipaggio. Il criterio viene riportato insieme al risultato. Lo stesso vale per il calcolo degli incassi e del costo dei turni.
 
-Infine, la registrazione delle attività permette di ricostruire ogni risposta: quali funzioni sono state usate, con quali parametri, su quale server. In un ambiente reale sarebbe necessario definire anche le modalità di accesso, protezione e conservazione dei log, tanto più che contengono dati dei dipendenti.
+Attraverso i log è inoltre possibile risalire alle funzioni utilizzate, ai parametri indicati e al server che ha elaborato la richiesta. Considerando che nei log possono essere presenti anche dati personali, prima di un utilizzo in azienda occorrerà stabilire chi potrà consultarli, come proteggerli e per quanto tempo conservarli.
 
 ## Valutazione dei risultati
 
 ### Errori osservati nel comportamento dell'agente
 
-L'esecuzione degli scenari e la lettura dei log hanno fatto emergere diversi tipi di errore. Sono riportati in ordine di gravità.
+Rileggendo le risposte ho cercato di capire quali errori avrebbero potuto avere conseguenze sul lavoro degli uffici e quali fossero stati individuati dai controlli automatici.
 
-1. **Azione dichiarata ma non eseguita** (S11 e S14 con il modello da 1,7B). Il modello risponde che la prenotazione di un volo "è stata richiesta" o che un veicolo "è stato imbarcato" senza aver usato alcun tool. È l'errore più pericoloso, perché l'operatore riceve un'informazione falsa con l'aspetto di un esito. Contromisure:
+1. **Operazioni e verifiche dichiarate dall'assistente** (S11 e S14 con il modello da 1,7B). Nello scenario S11 il modello ha risposto che la prenotazione di un volo «è stata richiesta», pur non disponendo di alcuna funzione per effettuarla. Nello scenario S14 ha affermato che il veicolo era imbarcato dopo aver consultato il sinistro, senza verificare il viaggio nella biglietteria. Per chi deve gestire la pratica, questa seconda risposta può essere particolarmente fuorviante.
    - l'interfaccia mostra sempre le operazioni realmente eseguite ("Operazioni sui dati eseguite: nessuna");
    - i controlli di coerenza segnalano le dichiarazioni di scrittura e di esito non supportate dai tool; l'affermazione di un fatto non verificato, come "è stato imbarcato", resta invece un limite (vedi più avanti).
-2. **Importi calcolati dal modello** (S17 con il modello da 4B). Alla richiesta del margine tra incassi e costo del personale, il modello riporta correttamente i due valori e poi calcola la differenza, un importo che nessun tool ha restituito. L'harness non mostra la risposta e la rimanda al modello, che la riscrive con i soli valori dei tool. La motivazione della risposta corretta è però inesatta: il modello scrive che "i dati necessari per il calcolo non sono stati forniti dai tool", mentre i due valori sono presenti; la risposta giusta sarebbe che il calcolo non spetta all'assistente. Il caso è significativo anche perché le due grandezze non sono confrontabili senza cautele: l'incasso è IVA inclusa e il costo del personale non comprende gli oneri contributivi.
-3. **Dati inventati nei parametri** (S13 con entrambi i modelli). Nella registrazione dell'infortunio il modello compila anche parametri facoltativi mai indicati: il 4B un valore del danno pari a 0, il 1,7B una targa e un valore di fantasia. Un valore zero in un campo che indica l'entità del danno non è neutro. Le difese funzionano in serie:
+2. **Importi calcolati dal modello** (S17 con il modello da 4B). Dopo la correzione, l'assistente ha spiegato che mancavano i dati necessari per calcolare il margine. In realtà disponeva di entrambi gli importi. Avrebbe dovuto precisare che nessuna delle funzioni disponibili prevedeva quel calcolo. Inoltre, l'incasso comprende l'IVA e il costo del personale esclude gli oneri contributivi. Definire «margine» la semplice differenza tra questi due importi può portare a una valutazione errata.
+3. **Compilazione dei campi facoltativi** (S13 con entrambi i modelli). Per la registrazione di un infortunio, il modello da 4B ha indicato un valore del danno pari a zero e quello da 1,7B ha aggiunto una targa e un importo di fantasia. Dal punto di vista della segreteria, lasciare il campo vuoto perché il danno è ancora da quantificare ha un significato diverso dal registrare un danno di zero euro. Ho quindi previsto due controlli.
    - la conferma evidenzia i parametri aggiunti dal modello, che l'operatore può rifiutare;
    - il server rifiuta i valori non validi, come una targa nel formato sbagliato.
-4. **Filtro dimenticato** (S15 con il modello da 1,7B). Il modello non indica la nave nel parametro e riporta il costo di tutte le unità come costo della Etta: 679.494,06 € invece di 115.960,28 €. Il dato è formalmente valido, quindi nessun controllo può intercettarlo; il criterio riportato nel risultato ("tutte le unità") permette però all'operatore di accorgersene.
+4. **Mancata selezione della nave** (S15 con il modello da 1,7B). Per la Etta l'assistente ha indicato un costo del personale di 679.494,06 € anziché 115.960,28 €. Il primo importo era effettivamente presente nel risultato della funzione, ma si riferiva a tutte le unità lavorative. Il controllo sugli importi non ha quindi rilevato l'errore. L'errore si può individuare dal criterio «tutte le unità» riportato nel risultato della funzione e registrato nel log.
 5. **Parametri scambiati e catene interrotte** (S03, S05, S07, S08 con il modello da 1,7B). Il modello passa un orario come targa, risponde senza consultare la biglietteria o si ferma dopo il primo tool della verifica di un sinistro. Il server rifiuta i valori non validi, ma la risposta è comunque inutile.
 6. **Errori descritti invece che corretti** (S16, S17 e S18 con il modello da 1,7B). Ricevuto l'errore per un parametro mancante, il modello spiega all'operatore che il parametro è obbligatorio, o dichiara di aver corretto la richiesta, invece di invocare di nuovo il tool.
 7. **Formati non uniformi** (S16 con il modello da 4B). Il modello riporta la data di oggi come "11-27-2026", nel formato anglosassone. È un errore minore, che indica però come la forma della risposta non sia garantita nemmeno quando i dati sono corretti.
 
-Dai risultati ho potuto osservare che il modello da 1,7B non è sufficientemente affidabile per l'uso operativo: i controlli hanno impedito scritture errate, ma alcune risposte non corrette sono comunque arrivate all'operatore. Il modello da 4B ha seguito correttamente le catene di tool tra i due sistemi e ha usato per le scritture i dati letti; i suoi errori riguardano i calcoli non richiesti e i parametri facoltativi, cioè proprio i punti nei quali l'harness interviene. La dimensione del modello conta, ma non sostituisce i controlli.
+In base alle prove effettuate, ritengo che il modello da 1,7 miliardi di parametri sia poco affidabile per l'utilizzo da parte degli uffici. I controlli hanno impedito le scritture errate, ma alcune informazioni inesatte sono comunque arrivate all'operatore. Con il modello da 4 miliardi di parametri ho ottenuto risultati migliori soprattutto nelle richieste che prevedevano la consultazione di entrambi i gestionali.
 
 ### Interventi correttivi e nuova verifica
 
-Dagli errori osservati sono derivati diversi interventi, scelti perché spostano una responsabilità dal modello al codice deterministico.
+Per ciascun errore ho verificato se fosse opportuno intervenire sulla funzione del gestionale, sul messaggio restituito dal server oppure sui controlli dell'harness. Di seguito riepilogo le modifiche apportate e le relative verifiche.
 
-1. **Filtro per nave sugli incassi.** Invece di una regola nel prompt ("non confondere l'incasso della nave con quello totale"), il tool accetta la nave e restituisce solo i biglietti delle sue corse, con il criterio aggiornato. Nello scenario S17 la verifica controlla che la risposta non contenga il totale di tutte le navi di agosto 2026 (572.763,00 €).
+1. **Incassi per nave.** Ho aggiunto alla funzione il filtro per nave e ho aggiornato il criterio riportato nel risultato. Nello scenario S17 verifico anche che nella risposta relativa alla Etta non compaia l'incasso complessivo di agosto 2026, pari a 572.763,00 €.
 2. **Durata dei turni in ore e minuti.** Il tool `equipaggio` restituisce "10 h 35 min" invece di 10.58.
 3. **Data finale facoltativa.** Nei tool degli incassi e dei viaggi, se manca la data finale il periodo è il solo giorno indicato: la richiesta degli incassi di ieri non fallisce più per un parametro mancante.
-4. **Controlli estesi a importi, protocolli e biglietti.** Sono stati aggiunti per il contesto di back-office, nel quale un numero inventato è l'errore più probabile e il più difficile da notare. Il controllo degli importi riconosce anche le cifre scritte senza il simbolo dell'euro: in un'esecuzione il modello aveva calcolato il margine scrivendo "124.105,50 - 115.960,28 = 8.145,22" e il controllo, che allora riconosceva solo gli importi con "€", non era scattato.
+4. **Importi, protocolli e biglietti.** Ho esteso i controlli a questi dati dopo aver esaminato le risposte del modello. In una delle prove l'assistente aveva scritto «124.105,50 - 115.960,28 = 8.145,22». La prima versione del controllo cercava il simbolo dell'euro e non aveva rilevato l'importo aggiunto. Ho quindi previsto anche il riconoscimento degli importi scritti senza il simbolo.
 5. **Verifica delle scritture affinata.** Le frasi che producevano falsi allarmi sono diventate test automatici, insieme alle frasi che devono continuare a essere segnalate.
-6. **Tool descritto invece che invocato, annunci senza invocazione.** Le risposte che spiegano quale tool andrebbe chiamato, o che annunciano un'operazione ("procedo a registrare il sinistro", "richiedo i dati") e si fermano, vengono rimandate al modello.
+6. **Mancata esecuzione di una funzione.** Ho esteso la richiesta di correzione ai casi in cui il modello descrive la funzione da utilizzare oppure scrive «procedo a registrare il sinistro» o «richiedo i dati» senza effettuare alcuna chiamata.
 7. **Messaggio esplicito di sistema non disponibile.** Un guasto produce un messaggio che chiarisce che la richiesta non è stata elaborata e che il problema non dipende dai parametri, senza esporre dettagli interni.
 8. **Parametri aggiunti dal modello evidenziati nella conferma.** La richiesta di conferma segnala i parametri facoltativi compilati dal modello che non compaiono nella richiesta dell'operatore né nei dati letti, come un valore del danno pari a zero mai indicato.
 9. **Dichiarazioni generiche di esecuzione.** Frasi come "la richiesta è stata eseguita" o "registrazione completata", pronunciate senza alcuna scrittura, sono ora segnalate come le altre dichiarazioni.
 
-**Verifica.** Ogni intervento ha i propri test automatici (58 in totale alla fine del lavoro). Dopo gli ultimi tre interventi ho rieseguito la batteria completa con entrambi i modelli. Con il 4B il risultato è di 18 scenari superati su 18; in S12 il modello riporta ora la causa corretta del guasto, e in S13 la conferma ha evidenziato il valore del danno aggiunto dal modello. Con il 1,7B gli scenari superati sono 7: è migliorato S12, che ora riferisce il guasto senza ipotizzare cause, mentre S18 è peggiorato per la variabilità del modello descritta nel test funzionale.
+**Verifica delle modifiche.** Per le modifiche apportate ho predisposto appositi test automatici, arrivando complessivamente a 58. Dopo gli ultimi tre interventi ho ripetuto tutti i 18 scenari con entrambi i modelli.
 
-Una prima esecuzione dopo questi interventi aveva segnato S12 del 4B come parziale: la risposta ("Il sistema ERP non è raggiungibile al momento") era corretta, ma la verifica automatica riconosceva solo le forme "errore", "non disponibile" e simili. Ho esteso l'espressione della verifica alla parola "raggiungibile" e rieseguito la batteria. È un esempio di come anche le verifiche automatiche, come i controlli dell'harness, debbano essere riviste leggendo le risposte reali.
+Con il modello da 4 miliardi di parametri tutti gli scenari hanno avuto esito positivo. In particolare, in S12 l'assistente ha segnalato l'indisponibilità dell'ERP e in S13 la schermata di conferma ha evidenziato il valore del danno aggiunto dal modello. Con il modello da 1,7 miliardi di parametri gli scenari superati sono stati 7. Anche in questo caso ho riscontrato un miglioramento in S12, mentre in S18 ho ottenuto un esito parziale.
 
-È la misura di ciò che l'harness può fare: può fermare una risposta incoerente, chiedere al modello di riprovare ed evidenziare all'operatore i dati sospetti, ma non può far scegliere al modello il tool giusto o compilare i campi che il modello omette.
+Durante queste verifiche ho dovuto correggere anche uno dei test. In una prima esecuzione dello scenario S12 il modello da 4 miliardi di parametri aveva risposto correttamente «Il sistema ERP non è raggiungibile al momento». Il test riconosceva espressioni come «errore» o «non disponibile» e assegnava alla prova un esito parziale. Ho quindi esteso l'espressione regolare includendo il termine «raggiungibile» e ho ripetuto le prove.
+
+Questo episodio mi ha confermato l'utilità di leggere le risposte insieme ai log. Nel caso di S12 sono dovuto intervenire sul test, mentre in S15 il problema era nella scelta dei parametri da parte del modello.
 
 ### Stima dei costi di esercizio
 
-Il consumo misurato con il modello da 4B è in media di **7.697 token in ingresso e 188 in uscita per scenario**. La parte fissa, cioè il prompt di sistema e le definizioni degli 11 tool, si osserva nello scenario S11, che non usa tool: 2.781 token in ingresso. È il "costo di ingresso" dell'agente, pagato a ogni chiamata del modello: cresce con il numero di tool esposti e con la lunghezza delle loro descrizioni, e collegare altri server lo aumenterebbe ancora.
+Per stimare i costi ho utilizzato i consumi rilevati durante le prove con il modello da 4 miliardi di parametri, pari in media a **7.697 token in ingresso e 188 in uscita per scenario**. Anche per una richiesta che non comporta la consultazione dei gestionali, come quella dello scenario S11, ho rilevato 2.781 token in ingresso. A ogni chiamata vengono infatti inviati al modello anche il prompt di sistema e la descrizione delle undici funzioni.
 
-Il massimo si osserva negli scenari su due turni con scrittura (S08, 16.052 token in ingresso), perché a ogni passo il modello rilegge l'intera conversazione, compresi i risultati dei tool del turno precedente. Anche una correzione ha un costo: in S17 la risposta rimandata al modello porta lo scenario a 12.535 token, contro i circa 5.700–5.900 degli scenari con un solo passo di tool.
+Il consumo più elevato, pari a 16.052 token in ingresso, si è verificato nello scenario S08. Quando l'operatore chiede di collegare il biglietto, il modello riceve nuovamente anche la conversazione precedente con i dati del sinistro e del viaggio. Nello scenario S17, che ha richiesto una correzione, il consumo è stato di 12.535 token, rispetto ai circa 5.700–5.900 delle prove con un solo passaggio di consultazione.
 
-- *Esecuzione locale.* Non è previsto un costo a consumo per i token: restano energia, manutenzione e ammortamento dell'hardware. Sulla macchina di sviluppo il modello da 4B ha risposto in 9,6 secondi in media per scenario, con un massimo di 35,4 secondi in S17, che comprende una correzione. Per l'uso aziendale ipotizzo una macchina virtuale con 16 core e 64 GB di RAM su un host di virtualizzazione già esistente, con un costo nell'ordine di 500–1.000 € l'anno tra quota di ammortamento ed energia, da verificare con un periodo di prova per velocità e utenti contemporanei. Un assistente interno ha un numero di utenti molto inferiore a quello di un servizio rivolto ai clienti, e questo rende l'esecuzione locale più realistica.
-- *Servizio cloud a consumo.* Il costo è proporzionale ai token. Con N richieste al giorno e prezzi p_in e p_out per milione di token, il costo giornaliero è circa N × (T_in × p_in + T_out × p_out) / 10⁶. La tabella applica i listini pubblicati dai fornitori (rilevati il 30/11/2026, in dollari USA) a 500 richieste al giorno per 30 giorni in due ipotesi:
-  - la media misurata con il modello da 4B, arrotondata a 7.700 token in ingresso e 190 in uscita;
-  - una verifica di sinistro con collegamento su due turni, come S08, pari a circa 16.050 token in ingresso e 230 in uscita.
+**Esecuzione in locale.** Per questa soluzione ho considerato i costi dell'energia, della manutenzione e dell'ammortamento dell'hardware. Sul computer utilizzato per lo sviluppo ho rilevato un tempo medio di 9,6 secondi per scenario e un massimo di 35,4 secondi per lo scenario S17, compresa la correzione.
+
+Per un'eventuale installazione in azienda ho ipotizzato di utilizzare una macchina virtuale con 16 core e 64 GB di RAM su un server di virtualizzazione già disponibile. Per la quota di ammortamento e il consumo di energia ho stimato una spesa annua tra 500 e 1.000 €. Per valutare se questa configurazione sia adeguata sarà necessario effettuare delle prove con più operatori collegati contemporaneamente.
+
+**Utilizzo di un servizio cloud a consumo.** Per la stima ho utilizzato i listini dei fornitori rilevati il 30/11/2026, espressi in dollari USA per milione di token. Indicando con N il numero di richieste giornaliere, con T_in e T_out i token medi in ingresso e in uscita e con p_in e p_out i rispettivi prezzi, il costo giornaliero è pari a N × (T_in × p_in + T_out × p_out) / 10⁶.
+
+Ho ipotizzato 500 richieste al giorno per 30 giorni e ho considerato due casi.
+
+- Una richiesta con un consumo pari alla media rilevata, arrotondata a 7.700 token in ingresso e 190 in uscita.
+- Una verifica di un sinistro con successivo collegamento del biglietto, come nello scenario S08, con circa 16.050 token in ingresso e 230 in uscita.
 
 | Fornitore e modello | Prezzo per milione di token (ingresso / uscita) | Al mese, 7.700 + 190 token | Al mese, 16.050 + 230 token |
 |---|---|---|---|
@@ -838,23 +895,25 @@ Il massimo si osserva negli scenari su due turni con scrittura (S08, 16.052 toke
 | Groq · Qwen3 32B | $0,29 / $0,59 | ~$35 | ~$72 |
 | Groq · Llama 3.3 70B | $0,59 / $0,79 | ~$70 | ~$145 |
 
-  Per un assistente di back-office il volume di 500 richieste al giorno è un'ipotesi ampiamente prudente. Anche nell'ipotesi più costosa la spesa resta nell'ordine di poche centinaia di dollari al mese. Inviare a un servizio esterno i dati dei dipendenti (turni, assenze, costi) richiede tuttavia una valutazione privacy attenta, che a mio avviso fa preferire l'esecuzione locale.
+Le 500 richieste giornaliere sono un'ipotesi utilizzata per il confronto. Nel valutare un servizio esterno terrei conto anche delle informazioni da trasmettere al fornitore, in particolare dei dati relativi ai turni, alle assenze e ai costi del personale. Per questo motivo, per l'utilizzo da parte degli uffici, preferirei iniziare con una soluzione in locale.
 
-In base alle ipotesi utilizzate, il costo dei token appare contenuto rispetto al costo del lavoro degli uffici. La stima non comprende l'integrazione con i sistemi reali, l'autenticazione degli utenti e la manutenzione. I costi principali restano l'infrastruttura per il modello locale e il tempo di supervisione: la conferma umana resta necessaria.
+Nella stima non ho compreso le attività di integrazione con i gestionali aziendali, la gestione delle credenziali degli operatori e la manutenzione del software. Per una valutazione complessiva occorrerà considerare anche il tempo che il personale dedica alla verifica delle risposte e alla conferma delle operazioni.
 
 ### Potenzialità e limiti
 
-**Potenzialità.** L'architettura a livelli ha retto l'integrazione di due sistemi: l'instradamento e i controlli sono stati aggiunti all'harness senza modificare il ciclo agentico, e il cambio di modello non richiede modifiche al codice. L'anagrafica comune ha dimostrato che le differenze tra i sistemi possono essere risolte nei server, lasciando al modello una visione uniforme. Il log, nato come requisito, si è rivelato lo strumento principale di analisi: tutti gli errori della sezione precedente sono stati diagnosticati leggendolo. Il risultato con un modello da 4 miliardi di parametri, eseguibile su un portatile, indica che per richieste di consultazione ben delimitate non è necessario un modello di grandi dimensioni, se le funzioni restituiscono dati già nella forma corretta.
+**Potenzialità.** La suddivisione del software in più livelli mi ha permesso di gestire le chiamate ai due server e i relativi controlli senza modificare il ciclo di funzionamento dell'agente. Ho inoltre potuto provare entrambi i modelli utilizzando lo stesso codice.
+
+Tra gli strumenti utilizzati durante la sperimentazione ho trovato particolarmente utili i log. Nel caso del costo del personale della Etta, ad esempio, leggendo la risposta avrei potuto pensare a un errore nella formula di calcolo. Verificando i parametri della chiamata ho potuto constatare che il modello aveva omesso il codice della nave.
 
 **Limiti.**
 
-- *Valutazione.* 18 scenari con temperatura 0 e una sola esecuzione per modello danno un'indicazione, non una misura statistica. Con un modello piccolo l'esito del singolo scenario può variare per piccole modifiche del contesto, come le descrizioni dei tool. Servirebbero più ripetizioni e più varianti per richiesta.
+- *Valutazione dei risultati.* Per il confronto finale ho considerato una singola esecuzione dei 18 scenari per ciascun modello, con temperatura impostata a 0. Per avere risultati statisticamente più significativi dovrei ripetere le prove più volte, formulando la stessa richiesta in modi diversi.
 - *Verifiche automatiche.* Controllano esiti osservabili (tool usati, stato del database, contenuto della risposta). Uno scenario può risultare superato anche se il comportamento del modello non è del tutto corretto, come in S13, oppure parziale per una risposta corretta formulata in modo non previsto, come è accaduto in S12.
-- *Controlli di coerenza.* Sono basati su espressioni regolari: coprono le forme osservate, possono produrre falsi allarmi e non riconoscono tutte le forme in cui un modello può scrivere un importo o dichiarare un'azione. Controllano inoltre le operazioni e i dati citati, non i fatti affermati: l'affermazione che un veicolo "è stato imbarcato" senza alcuna verifica (S14 con il 1,7B) non viene segnalata.
+- *Controlli di coerenza.* Per riconoscere gli importi e le dichiarazioni di avvenuta registrazione ho utilizzato espressioni regolari. Questi controlli possono generare falsi allarmi e non coprono tutte le formulazioni possibili. Ad esempio, nello scenario S14 il modello da 1,7B ha affermato che il veicolo era imbarcato senza averlo verificato e il controllo non ha rilevato l'errore.
 - *Dati.* Sono sintetici. Il comportamento su richieste reali, con abbreviazioni, nomi di navi scritti in modo impreciso e riferimenti impliciti, va verificato con un periodo di prova affiancato agli operatori.
 - *Perimetro.* La contabilità non è riprodotta; mancano la modifica dei sinistri, la gestione dei documenti allegati e gli oneri contributivi nel costo del personale.
-- *Sicurezza dei server.* I server HTTP non hanno autenticazione e la conferma è nell'harness: un altro client MCP potrebbe invocare le scritture dell'ERP. Per la dimostrazione ascoltano solo in locale e l'ERP può essere avviato in sola lettura; un uso aziendale richiede autenticazione per operatore, profili di accesso (non tutti gli operatori dovrebbero vedere i costi del personale) e conferme verificate dal server.
-- *Modelli.* Le batterie complete sono state eseguite con i modelli da 4B e da 1,7B. Il modello da 1,7B si ferma a 7 scenari su 18 anche con tutti gli interventi: per un uso operativo il modello da 4B è il minimo pratico, e modelli più grandi non sono stati provati sulla macchina di sviluppo per limiti di memoria.
+- *Sicurezza dei server.* Nella simulazione i server HTTP accettano solo collegamenti locali e sono privi di autenticazione. La conferma è gestita dall'harness. Di conseguenza un altro client MCP potrebbe richiamare direttamente le funzioni di scrittura, se abilitate. Per questo motivo ho previsto anche l'avvio dell'ERP in sola lettura. Prima dell'installazione in azienda occorrerà introdurre l'autenticazione, verificare le autorizzazioni e le conferme anche sul server e stabilire, ad esempio, quali operatori possano consultare i costi del personale.
+- *Modelli utilizzati.* Tra i due modelli provati sceglierei quello da 4 miliardi di parametri per proseguire la sperimentazione. Quello da 1,7 miliardi ha superato 7 scenari su 18 nell'ultima prova. La memoria disponibile sul computer utilizzato per lo sviluppo ha limitato la possibilità di provare modelli di dimensioni maggiori.
 
 **Sviluppi.**
 
@@ -867,19 +926,19 @@ In base alle ipotesi utilizzate, il costo dei token appare contenuto rispetto al
 
 ## Conclusioni
 
-Con questo progetto ho voluto verificare come l'intelligenza artificiale possa essere integrata in un sistema informativo aziendale composto da più gestionali, partendo dalle esigenze della segreteria e dell'amministrazione della compagnia di navigazione presso cui lavoro.
+Con questo progetto ho voluto approfondire la possibilità di integrare l'intelligenza artificiale nei sistemi informativi della compagnia di navigazione presso cui lavoro, partendo da alcune richieste che la segreteria e l'amministrazione rivolgono abitualmente all'ufficio informatico.
 
-La sperimentazione mi ha permesso di realizzare due server MCP, uno per la biglietteria e uno per l'ERP, con undici funzioni di cui due di scrittura, e un sistema di controllo in grado di indirizzare le richieste al server corretto, gestire le autorizzazioni, verificare che i dati citati nella risposta provengano dai gestionali e registrare le operazioni. Ho verificato il funzionamento attraverso test automatici e scenari che riproducono sia richieste ordinarie sia situazioni anomale.
+Attraverso i due server MCP ho messo a disposizione dell'assistente undici funzioni della biglietteria e dell'ERP. Ho inoltre sviluppato un sistema di controllo per gestire le chiamate ai due gestionali, richiedere l'autorizzazione dell'operatore per le modifiche e registrare le operazioni eseguite.
 
-La principale indicazione del progetto riguarda l'integrazione. Quando due sistemi descrivono la stessa entità in modo diverso, la corrispondenza deve essere risolta nel codice, non affidata al modello. Lo stesso vale per i calcoli e per la forma dei dati: il filtro per nave sugli incassi, la durata dei turni in ore e minuti e il messaggio esplicito di sistema non disponibile hanno risolto problemi che una regola nelle istruzioni avrebbe solo attenuato.
+Uno degli aspetti che ho trovato più interessanti durante la realizzazione del progetto riguarda la gestione dei sinistri. Se oggi la segreteria protocolla una segnalazione relativa a un viaggio effettuato alcuni giorni fa, per la ricerca nella biglietteria è importante conoscere la data in cui si è verificato l'evento. Può sembrare un'informazione scontata, ma analizzando la struttura del protocollo mi sono accorto che mancava un campo specifico per registrarla.
 
-I risultati mostrano che un modello di piccole dimensioni, eseguito in locale, può rispondere correttamente a richieste di consultazione ben delimitate: il modello da 4 miliardi di parametri ha superato 18 scenari su 18. Anche in questo caso i controlli si sono rivelati necessari: il modello ha calcolato un margine che non avrebbe dovuto calcolare, e solo l'harness ha impedito che arrivasse all'operatore; ha inoltre compilato un valore del danno che nessuno aveva indicato, evidenziato nella richiesta di conferma.
+Nel prototipo ho quindi previsto la possibilità di indicare la data dell'evento e di associare alla pratica il numero del biglietto. Ritengo che questa modifica possa essere utile anche nel gestionale che utilizziamo in azienda, indipendentemente dalla decisione di introdurre un assistente di intelligenza artificiale.
 
-Il confronto con il modello da 1,7 miliardi di parametri chiarisce il ruolo dell'harness. Nessuna scrittura errata è arrivata al database, e gli interventi sull'harness e sulle funzioni hanno quasi raddoppiato gli scenari superati, da 4 a 7–8 su 18 a seconda dell'esecuzione. L'harness però non rende affidabile un modello che scambia i parametri, interrompe le catene di funzioni o risponde senza consultarle. I controlli sono necessari indipendentemente dalla qualità del modello, ma non sostituiscono un modello adeguato.
+Per quanto riguarda la sperimentazione, il modello da 4 miliardi di parametri, eseguito in locale, ha superato le verifiche previste per tutti i 18 scenari. Quello da 1,7 miliardi ne ha superati 7 nell'ultima prova. Anche con il modello che ha ottenuto il risultato migliore ho riscontrato degli errori. Ad esempio, nella registrazione di un infortunio l'assistente ha proposto un valore del danno pari a zero, pur non avendo ricevuto alcuna indicazione in merito.
 
-Per questo motivo ritengo importante mantenere separate le responsabilità del modello, dei gestionali e del sistema di controllo. Prima di un utilizzo reale sarà necessario introdurre l'autenticazione e i profili di accesso, ampliare i test con richieste reali e valutare le prestazioni con più utenti.
+Per questo motivo ritengo importante che i calcoli e i controlli sui dati rimangano di competenza dei gestionali e che l'operatore possa verificare le informazioni prima di autorizzare una registrazione. Un dato può essere accettato dal gestionale perché rispetta il formato previsto e avere comunque un significato diverso da quello che intendeva attribuirgli l'operatore.
 
-Il progetto rappresenta un prototipo, non un servizio pronto per la produzione. Mi ha permesso di applicare le conoscenze universitarie a un problema concreto del mio settore e di approfondire una tecnologia che potrebbe contribuire alla digitalizzazione dei processi interni dell'impresa.
+Il passo successivo che valuterei in azienda è una prova con gli operatori della segreteria e dell'amministrazione, inizialmente con le sole funzioni di consultazione. Dopo aver predisposto l'autenticazione e i profili di accesso, vorrei confrontare le risposte con quelle ottenute attraverso le procedure che utilizziamo quotidianamente e verificare i tempi di risposta con più utenti collegati.
 
 ---
 
